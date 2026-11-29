@@ -78,6 +78,13 @@ se toma el primer día que dan las dos fichas, y si tampoco, nada. Estos se han 
   El 1298 de la tricolor de 2004–2021 sí pertenece al calendario solar (1919).
 - **AS**: 17-4-1960, día en que se izó la bandera territorial de Samoa Estadounidense, según la historia de
   su bandera; las fuentes traídas daban por error el 27 de abril.
+- **BY**: se conserva **1995-06-07** para la adopción de la enseña roja y verde. Para la ampliación del
+  ornamento se muestra solo **2012**: [World Atlas](https://www.worldatlas.com/flags/belarus) cita el
+  10-2-2012 como introducción y [FOTW](https://www.crwflags.com/fotw/flags/by.html) sitúa la publicación
+  de la modificación del estándar el 20-2-2012; la fuente normativa primaria no quedó disponible para
+  resolver qué día corresponde a «como es hoy». La ficha explica la diferencia entre la bandera estatal
+  y la blanca-roja-blanca empleada por la oposición; la interpretación de los colores se atribuye a la
+  presidencia, no se presenta como un consenso.
 - **ES**: la fecha leída del catálogo, **28-5-1785**, corresponde a la elección de los pabellones de guerra
   y mercante para los barcos de Carlos III, **no** a la adopción de la bandera nacional actual. Se muestra
   **13-10-1843** para la unificación de su uso en el Ejército, según
@@ -144,6 +151,11 @@ se toma el primer día que dan las dos fichas, y si tampoco, nada. Estos se han 
   fueron enseñas de los rebeldes, no sustituyeron a las del Gobierno
   ([FOTW](https://www.crwflags.com/fotw/flags/ve-hist4.html)).
 - **DK**: se quita; la fecha de las fichas (15-6-1219) es la de la leyenda.
+- **FO**: `1940-04-25` fue el reconocimiento británico del Merkið **para barcos**, no la adopción de la enseña territorial en tierra. [El portal oficial feroés](https://www.faroeislands.fo/the-big-picture/national-symbols/flag/) distingue ese hito de la ley de autogobierno de **1948**, que reconoció la bandera también en tierra. En `adopted` se muestra solo **1948**; la cronología conserva y clasifica los tres acontecimientos.
+- **FR**: se quita el diseñador Jacques-Louis David: [el Elíseo](https://www.elysee.fr/la-presidence/le-drapeau-francais) presenta esa atribución como leyenda, no como hecho acreditado. La corrección se hereda por las fichas que muestran la bandera de Francia.
+- **IM**: se quita el 1-12-1932 como día de adopción; no se ha localizado una norma que lo pruebe. [Britannica](https://www.britannica.com/topic/flag-of-the-Isle-of-Man) documenta uso gubernamental desde el 8-7-1929 y normalización en 1966; [FOTW](https://www.crwflags.com/fotw/flags/im.html) cita una adopción terrestre en 1971, pero [su ficha del pabellón civil](https://www.crwflags.com/fotw/flags/im_civen.html) habla de autorización terrestre en 1968 y de un pabellón marítimo diferente en 1971. La historia escrita distingue los hechos sin atribuirles una adopción diaria segura.
+- **IS**: `1944-06-17` era la sanción de la ley republicana, **no** el primer reconocimiento pleno de la bandera ni su fecha de vigencia. [La historia oficial](https://www.government.is/topics/governance-and-national-symbols/icelandic-national-flag/history/) explica el permiso limitado de 1915 y el reconocimiento del paño como bandera del reino soberano el **1-12-1918**; la [ley 34/1944](https://www.government.is/library/04-Legislation/Flag%20Act,%20No%20341944%20of%2017th%20June.pdf) se sancionó el 17-6 pero entró en vigor el **24-8-1944**. `adopted` se refiere al reconocimiento nacional de 1918; `changed: 1944` recoge solo el año en que [Britannica](https://www.britannica.com/topic/flag-of-Iceland) sitúa el oscurecimiento del azul, que no aparece descrito como cambio de dibujo en la traducción oficial de la ley. La cronología distingue los tres hechos y la discrepancia sobre el tono.
+- **LI**: se corrige `adopted: 1982` a **1937** (solo año): el [informe gubernamental 7/1982](https://bua.regierung.li/bua/Services/pdf/bua1982_007.pdf?nr=7&year=1982), apartado II.2, documenta los acuerdos de junio de 1937 que añadieron el sombrero dorado a la bicolor azul y roja. La [ley 58/1982](https://www.gesetze.li/chrono/html/1982058000?sort_col=lgblid&sort_dir=asc) codifica el dibujo y 3:5, pero no acredita una modificación del sombrero en 1982. Ese hito de la historia se corrige sin borrar los otros.
 - **AR**: proporción 9:14, la oficial (Wikidata y la ficha en inglés dan 5:8).
 - **KP**: se quita el diseñador (atribución discutida). La proporción 20:33 es la de las dos fichas, que
   cuentan el cambio de marzo de 2026; Wikidata aún da 1:2.

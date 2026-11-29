@@ -382,7 +382,9 @@ test.describe('«¿De dónde es?»', () => {
     await expect(field).toHaveValue('');
     // The name of another flag of the group: a miss, with that flag beside.
     const second = await shown(page);
-    const other = EUROPE.find((c) => c.id !== second.id && !['RO', 'MC', 'TD', 'ID'].includes(c.id) && !['RO', 'MC'].includes(second.id))!;
+    // The randomly chosen question can itself be Romania or Monaco: exclude their lookalikes
+    // as the *answer we type*, not as the question, or there is no candidate at all.
+    const other = EUROPE.find((c) => c.id !== second.id && !['RO', 'MC', 'TD', 'ID'].includes(c.id))!;
     await field.fill(other.n.es);
     await page.keyboard.press('Enter');
     await expect(verdict(page)).toContainText(`Era ${second.n.es}.`);

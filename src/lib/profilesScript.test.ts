@@ -505,8 +505,13 @@ describe('the sheet of a country nobody has written of', () => {
     expect(wrong({ CC: { flag: { ratio: '1,5' } } })).toContain('CC: the proportions of its flag are not two numbers: 1,5');
     expect(wrong({ CC: { flag: { adopted: 'ayer' } } })).toContain('CC: the day its flag was adopted on is not a day or a year: ayer');
     expect(wrong({ CC: { flag: { adopted: '1960-02-30' } } })).toContain('is not a day or a year');
-    expect(wrong({ CC: { flag: { changed: '1950-01-01' } } })).toContain('which is not a day after the one it was adopted on');
+    expect(wrong({ CC: { flag: { changed: '1950-01-01' } } })).toContain('which is not a day or year after the one it was adopted on');
+    expect(wrong({ AA: { flag: { changed: '1950' } } })).toContain('which is not a day or year after the one it was adopted on');
+    expect(wrong({ AA: { flag: { changed: 'ayer' } } })).toContain('which is not a day or year after the one it was adopted on');
     expect(wrong({ BB: { flag: { changed: '1950-01-01' } } })).toContain('BB: its flag is said to be as it is since');
+    const yearOnly = run({}, { fixes: { AA: { flag: { changed: '1990' } } } });
+    expect(yearOnly.code).toBe(0);
+    expect(yearOnly.sheet('AA').flag?.changed).toBe('1990');
     expect(wrong({ CC: { official: { fr: 'République' } } })).toContain('CC: its official name is not a text in a language of the game');
     expect(wrong({ CC: { official: { es: ' Cc ' } } })).toContain('its official name');
     expect(wrong({ CC: { motto: { text: '' } } })).toContain('CC: its motto has no words');

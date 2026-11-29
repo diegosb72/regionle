@@ -7,8 +7,9 @@ import { open, seed } from './helpers';
  * (screens/FlagProfile.tsx). Every country with a flag has one: with what the game knows of it and what
  * Wikidata and Wikipedia say of it and of its flag, with how Wikipedia begins to tell of both and
  * a photograph at its head; all have sourced territorial histories and either a researched illustrated
- * chronology or documented flag milestones. Five polar territories have authored introductions instead
- * of Wikipedia excerpts; Brazil retains its complete handwritten sheet. One sheet leads to another.
+ * chronology or documented flag milestones. Reviewed territories and the European T1 batch have separately
+ * sourced introductions instead of Wikipedia excerpts; Brazil retains its complete handwritten sheet.
+ * One sheet leads to another.
  */
 
 interface Photo {
@@ -1362,7 +1363,12 @@ test.describe('the sheet of a country without a complete handwritten account', (
         await expect(sheet.locator('.fp-times ol > li'), id).toHaveCount(said.times!.length);
         await expect(sheet.locator('.fp-flown'), id).toHaveCount(0);
         await expect(sheet.locator('.fp-hero img'), id).toHaveAttribute('src', /photos\//);
-        await expect(sheet.locator('section.fp-about.fp-lead'), id).toBeVisible();
+        if (said.about) {
+          // T1 replaces the borrowed Wikipedia excerpt with a separately sourced account.
+          await expect(sheet.locator('section.fp-about.fp-lead'), id).toHaveCount(0);
+          await expect(sheet.locator('section.fp-about p:not(.fp-sources)'), id).toHaveText(said.about.es);
+          await expect(sheet.locator('section.fp-about .fp-sources a').first(), id).toHaveAttribute('href', said.sources!.about![0].url);
+        } else await expect(sheet.locator('section.fp-about.fp-lead'), id).toBeVisible();
         await expect(sheet.locator('.fp-times h4').first(), id).toHaveText(said.times![0].name.es);
         await expect(sheet.locator('.fp-times li.fp-now'), id).toHaveCount(1);
         await expect(sheet.locator('.fp-times .fp-note'), id).toContainText(said.timeNote?.es ?? 'Una selección de enseñas históricas');
@@ -1637,7 +1643,7 @@ test.describe('the sheet of a country without a complete handwritten account', (
     await expect(sheet.locator('.fp-flag-facts dd').first()).toContainText('7 de abril de 1981');
     await expect(sheet.locator('.fp-flagsec .fp-lead')).toHaveCount(0);
     await expect(sheet.locator('.fp-flagsec .fp-more a')).toHaveAttribute('href', sheetFile('JE').readFlag!.es!);
-    await expect(sheet.locator('.fp-times .fp-when').first()).toHaveText('Desde al menos la década de 1830 hasta 1981');
+    await expect(sheet.locator('.fp-times .fp-when').first()).toHaveText('Desde la década de 1820 hasta 1981');
     await openSheet(page, '/banderas/paises/RW');
     await expect(sheet.locator('.fp-flag-facts dd').first()).toContainText('31 de diciembre de 2001');
     await expect(sheet.locator('.fp-flagsec .fp-lead')).toHaveCount(0);
@@ -1925,15 +1931,15 @@ test.describe('the sheet of a country without a complete handwritten account', (
     await expect(sheet.locator('.fp-flag-big')).toHaveAttribute('src', /flags\/re\.svg$/);
     await expect(sheet.locator('.fp-glance .fp-owner a')).toHaveText('Francia');
     const flagFacts = sheet.locator('.fp-flag-facts');
-    await expect(flagFacts.locator('dt')).toHaveText(['Es la de', 'Adoptada', 'Proporción', 'Colores', 'Diseño de']);
-    await expect(flagFacts.locator('dd')).toHaveText(['Francia', '15 de febrero de 1794', /^2:3\s+de alto por ancho/, 'rojo, azul, blanco', 'Jacques-Louis David']);
-    // What is told of it is how the page of the flag of France begins, and it is there that it goes on.
-    await expect(sheet.locator('.fp-flagsec .fp-lead p:not(.fp-from)')).toHaveText(sheetFile('FR').flag!.lead!.es!);
-    await expect(sheet.locator('.fp-flagsec .fp-lead p:not(.fp-from)').first()).toHaveText(/^La bandera de Francia /);
-    const more = sheet.locator('.fp-flagsec .fp-from a').last();
-    await expect(more).toHaveText('Seguir leyendo');
+    await expect(flagFacts.locator('dt')).toHaveText(['Es la de', 'Adoptada', 'Proporción', 'Colores']);
+    await expect(flagFacts.locator('dd')).toHaveText(['Francia', '15 de febrero de 1794', /^2:3\s+de alto por ancho/, 'rojo, azul, blanco']);
+    // France's reviewed account is inherited, not passed off as a Wikipedia quotation. The
+    // unverifiable attribution to Jacques-Louis David was removed from both sets of facts.
+    await expect(sheet.locator('.fp-flagsec .fp-lead')).toHaveCount(0);
+    await expect(sheet.locator('.fp-flagsec .fp-flag-in > div > p').first()).toHaveText(sheetFile('FR').flag!.text!.es[0]);
+    await expect(sheet.locator('.fp-flagsec .fp-sources a').first()).toHaveAttribute('href', sheetFile('FR').sources!.flag![0].url);
+    const more = sheet.locator('.fp-flagsec .fp-more a');
     await expect(more).toHaveAttribute('href', 'https://es.wikipedia.org/wiki/Bandera_de_Francia');
-    await expect(more).toHaveAccessibleName('Seguir leyendo sobre la bandera de Francia en Wikipedia');
     // Of the territory, what its own page begins with.
     await expect(sheet.locator('section.fp-about.fp-lead p:not(.fp-from)').first()).toHaveText(/^Reunión /);
     // Of the territory itself, its own page.
@@ -1941,8 +1947,9 @@ test.describe('the sheet of a country without a complete handwritten account', (
     // Whose flag it is leads to the sheet of that country, which says the same of it.
     await flagFacts.locator('.fp-owner a').click();
     await expect(title(sheet)).toHaveText('Francia');
-    await expect(flagFacts.locator('dt')).toHaveText(['Adoptada', 'Proporción', 'Colores', 'Diseño de']);
-    await expect(flagFacts.locator('dd')).toHaveText(['15 de febrero de 1794', /^2:3\s+de alto por ancho/, 'rojo, azul, blanco', 'Jacques-Louis David']);
+    await expect(flagFacts.locator('dt')).toHaveText(['Adoptada', 'Proporción', 'Colores']);
+    await expect(flagFacts.locator('dd')).toHaveText(['15 de febrero de 1794', /^2:3\s+de alto por ancho/, 'rojo, azul, blanco']);
+    await expect(sheet.locator('.fp-flagsec .fp-flag-in > div > p').first()).toHaveText(sheetFile('FR').flag!.text!.es[0]);
     await expect(page.locator('.crash')).toHaveCount(0);
   });
 
@@ -2016,10 +2023,12 @@ test.describe('the sheet of a country without a complete handwritten account', (
     // A territory, and one that flies the flag of its country.
     await openSheet(page, '/banderas/paises/RE');
     await expect(sheet.locator('.fp-glance .fp-facts dt').first()).toHaveText('Depends on');
-    await expect(sheet.locator('.fp-flag-facts dt')).toHaveText(['It is that of', 'Adopted', 'Proportions', 'Colours', 'Designed by']);
+    await expect(sheet.locator('.fp-flag-facts dt')).toHaveText(['It is that of', 'Adopted', 'Proportions', 'Colours']);
     await expect(sheet.locator('.fp-flag-facts .fp-owner a')).toHaveText('France');
-    await expect(sheet.locator('.fp-flagsec .fp-lead p:not(.fp-from)').first()).toHaveText(/^The national flag of France /);
-    await expect(sheet.locator('.fp-flagsec .fp-from a').last()).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Flag_of_France');
+    await expect(sheet.locator('.fp-flagsec .fp-lead')).toHaveCount(0);
+    await expect(sheet.locator('.fp-flagsec .fp-flag-in > div > p').first()).toHaveText(sheetFile('FR').flag!.text!.en[0]);
+    await expect(sheet.locator('.fp-flagsec .fp-sources a').first()).toHaveAttribute('href', sheetFile('FR').sources!.flag![0].url);
+    await expect(sheet.locator('.fp-flagsec .fp-more a')).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Flag_of_France');
     // Nothing of it is left in the other language.
     await expect(sheet.locator('article.fp')).not.toContainText(/Depende de|Adoptada|Es la de|Limita con|habitantes|Francia/);
   });
@@ -2155,4 +2164,73 @@ test.describe('the sheet of a country without a complete handwritten account', (
     await expect(sheet).toHaveCount(0);
     await expect(page).toHaveURL(/#\/banderas\/paises$/);
   });
+});
+
+/** The first 17 of Chepin's 124 assigned sheets, not a claim about the other person's batch. */
+const T1_GROUPS = [
+  ['AL', 'BA', 'BY', 'CZ', 'DE', 'DK', 'EE', 'FO', 'FR'],
+  ['GI', 'HR', 'IM', 'IS', 'JE', 'LI', 'MC', 'MT'],
+] as const;
+
+test.describe('Chepin’s T1 sheets as seen by readers', () => {
+  for (const [batch, ids] of T1_GROUPS.entries()) {
+    test(`shows the sourced prose and the earlier illustrations in Spanish, group ${batch + 1}`, async ({ page }) => {
+      await seed(page);
+      for (const id of ids) {
+        const file = sheetFile(id);
+        const sheet = await openSheet(page, `/banderas/paises/${id}`);
+        await expect(sheet.locator('.fp-about p:not(.fp-sources)'), id).toHaveText(file.about!.es);
+        await expect(sheet.locator('.fp-history p:not(.fp-sources)'), id).toHaveText(file.history!.es);
+        await expect(sheet.locator('.fp-flag-in > div > p').first(), id).toHaveText(file.flag!.text!.es[0]);
+        await expect(sheet.locator('.fp-parts dt'), id).toHaveText(file.flag!.parts!.map((part) => part.es[0]));
+        await expect(sheet.locator('.fp-lead'), id).toHaveCount(0);
+        await expect(sheet.locator('.fp-about .fp-sources a'), id).toHaveCount(file.sources!.about!.length);
+        await expect(sheet.locator('.fp-flagsec .fp-sources a'), id).toHaveCount(file.sources!.flag!.length);
+        await expect(sheet.locator('.fp-history .fp-sources a'), id).toHaveCount(file.sources!.history!.length);
+        const head = sheet.locator('.fp-hero');
+        await expect(head.locator('figcaption'), id).toContainText(file.photos![0].es);
+        await expect.poll(() => drawn(head.locator('img')), { message: `${id} hero` }).toBe(true);
+        await expect(sheet.locator('.fp-photos figure'), id).toHaveCount(file.photos!.length - 1);
+        if (file.times) {
+          await expect(sheet.locator('.fp-times ol > li'), id).toHaveCount(file.times.length);
+          await expect(sheet.locator('.fp-times .fp-when').first(), id).toHaveText(file.times[0].when?.es ?? /.+/);
+          await expect(sheet.locator('.fp-flag-history'), id).toHaveCount(0);
+        } else {
+          await expect(sheet.locator('.fp-flag-history li'), id).toHaveCount(file.flagHistory!.length);
+          await expect(sheet.locator('.fp-flag-history .fp-sources a'), id).toHaveCount(file.sources!.flagHistory!.length);
+        }
+        await expect(page.locator('.crash'), id).toHaveCount(0);
+      }
+    });
+
+    test(`keeps the bilingual accounts, artwork, credits and layout usable on a phone, group ${batch + 1} @movil`, async ({ page }) => {
+      await seed(page, { lang: 'en' });
+      for (const id of ids) {
+        const file = sheetFile(id);
+        const sheet = await openSheet(page, `/flags/countries/${id}`);
+        await expect(sheet.locator('.fp-about p:not(.fp-sources)'), id).toHaveText(file.about!.en);
+        await expect(sheet.locator('.fp-history p:not(.fp-sources)'), id).toHaveText(file.history!.en);
+        await expect(sheet.locator('.fp-flag-in > div > p').first(), id).toHaveText(file.flag!.text!.en[0]);
+        await expect(sheet.locator('.fp-parts dt'), id).toHaveText(file.flag!.parts!.map((part) => part.en[0]));
+        await expect(sheet.locator('.fp-about .fp-sources a').first(), id).toHaveAttribute('href', file.sources!.about![0].url);
+        await expect(sheet.locator('.fp-flagsec .fp-sources a').first(), id).toHaveAttribute('href', file.sources!.flag![0].url);
+        await expect(sheet.locator('.fp-hero figcaption'), id).toContainText(file.photos![0].en);
+        const gallery = sheet.locator('.fp-photos figure');
+        await expect(gallery, id).toHaveCount(file.photos!.length - 1);
+        const first = gallery.first();
+        await first.locator('img').scrollIntoViewIfNeeded();
+        await expect.poll(() => drawn(first.locator('img')), { message: `${id} gallery` }).toBe(true);
+        await expect(first.locator('figcaption'), id).toContainText(file.photos![1].en);
+        await expect(first.locator('.fp-credit'), id).toContainText(`${file.photos![1].by} · ${file.photos![1].licence} · Wikimedia Commons`);
+        if (file.times) {
+          await expect(sheet.locator('.fp-times ol > li'), id).toHaveCount(file.times.length);
+          const earlier = sheet.locator('.fp-times .fp-time-flag img').first();
+          await earlier.scrollIntoViewIfNeeded();
+          await expect.poll(() => drawn(earlier), { message: `${id} earlier flag` }).toBe(true);
+        } else await expect(sheet.locator('.fp-flag-history li'), id).toHaveCount(file.flagHistory!.length);
+        expect(await sheet.locator('.dlg-box').evaluate((el) => el.scrollWidth - el.clientWidth), id).toBeLessThanOrEqual(0);
+        await expect(page.locator('.crash'), id).toHaveCount(0);
+      }
+    });
+  }
 });

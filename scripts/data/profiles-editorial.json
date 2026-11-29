@@ -1,5 +1,5 @@
 {
-  "_": "Presentaciones y explicaciones de banderas originales, bilingües y con fuentes, revisadas por tandas. Solo superpone about, flag.text/parts y sus fuentes a las fichas generadas: no sustituye fotos, escudos, datos ni cronologías. La investigación que sustenta el piloto P0 de Chepin está en scripts/data/profiles-research/. AQ y la explicación de la bandera de UG ya estaban contrastadas en profiles-fixes.json; no se duplican aquí.",
+  "_": "Presentaciones y explicaciones de banderas originales, bilingües y con fuentes, revisadas por tandas. Solo superpone about, flag.text/parts y sus fuentes a las fichas generadas: no sustituye fotos, escudos, datos ni cronologías. La investigación que sustenta el piloto P0 y las fichas T1 de Chepin se conserva en scripts/data/profiles-research/. AQ y la explicación de la bandera de UG ya estaban contrastadas en profiles-fixes.json; no se duplican aquí.",
   "ES": {
     "about": {
       "es": [
@@ -164,6 +164,670 @@
       "flag": [
         { "title": { "es": "Alta Comisión de Sri Lanka: partes de la bandera y dibujo de 1950", "en": "Sri Lanka High Commission: flag elements and 1950 design" }, "url": "https://www.hc-wellington.gov.lk/en/country-profile" },
         { "title": { "es": "Encyclopædia Britannica: adopción de 1951 y versión de las hojas de 1972", "en": "Encyclopaedia Britannica: 1951 adoption and account of the leaves in 1972" }, "url": "https://www.britannica.com/topic/flag-of-Sri-Lanka" }
+      ]
+    }
+  },
+  "AL": {
+    "about": {
+      "es": [
+        "Albania se extiende por la costa occidental de los Balcanes, entre el Adriático y el Jónico. En el norte se alzan los Alpes albaneses; más al sur, ciudades como Berat y Gjirokastër conservan patrimonio arquitectónico muy distinto del paisaje costero.",
+        "Es una república parlamentaria cuya lengua oficial es el albanés. Su capital, Tirana, se encuentra tierra adentro, mientras que ciudades como Vlorë miran al mar."
+      ],
+      "en": [
+        "Albania stretches along the western Balkan coast, between the Adriatic and Ionian seas. The Albanian Alps rise in the north; farther south, towns such as Berat and Gjirokastër preserve architectural heritage quite different from the coastal landscape.",
+        "It is a parliamentary republic whose official language is Albanian. Its capital, Tirana, lies inland, while towns such as Vlorë face the sea."
+      ]
+    },
+    "flag": {
+      "text": {
+        "es": [
+          "La bandera nacional es roja con un águila negra de dos cabezas. El águila remite al emblema de la familia de Skanderbeg, usado como símbolo albanés mucho antes del Estado actual; reapareció con la independencia de 1912. La Constitución define el dibujo, pero no asigna a sus colores un significado particular.",
+          "Durante el régimen socialista se añadió una estrella sobre el águila. Se retiró en 1992 y una ley de 2002 precisó las proporciones de la enseña. Las imágenes históricas de la cronología son versiones documentadas de distintas épocas, no pruebas de que cada bandera tuviera exactamente el mismo contorno de águila."
+        ],
+        "en": [
+          "The national flag is red with a black double-headed eagle. The eagle recalls the emblem of Skanderbeg's family, used as an Albanian symbol long before the present state; it reappeared with independence in 1912. The constitution defines the design but assigns no particular meaning to its colours.",
+          "Under socialist rule a star was added above the eagle. It was removed in 1992, and a 2002 law specified the flag's proportions. Historical drawings in the timeline show documented versions from different eras, not proof that every flag had exactly the same eagle outline."
+        ]
+      },
+      "parts": [
+        { "es": ["El águila bicéfala", "Emblema ligado a la familia de Skanderbeg y a la independencia albanesa; la Constitución la sitúa en el centro del paño."], "en": ["The double-headed eagle", "An emblem associated with Skanderbeg's family and Albanian independence; the constitution places it at the centre of the flag."] }
+      ]
+    },
+    "sources": {
+      "about": [
+        { "title": { "es": "Agencia Nacional de Turismo: costas, Alpes y ciudades patrimoniales", "en": "National Tourism Agency: coasts, Alps and heritage towns" }, "url": "https://akt.gov.al/en/Albania-Egypt-cooperation-for-tourism-promotion-and-development-2/" },
+        { "title": { "es": "Agencia Nacional de Turismo: Tirana, Vlorë, Berat y Gjirokastër", "en": "National Tourism Agency: Tirana, Vlorë, Berat and Gjirokastër" }, "url": "https://akt.gov.al/en/itinerare/udhetim-11-ditesh-ne-shqiperi/" },
+        { "title": { "es": "Constitución albanesa, artículos 1 y 14: república, lengua y capital", "en": "Albanian constitution, Articles 1 and 14: republic, language and capital" }, "url": "https://president.al/wp-content/uploads/2023/09/kushtetuta.pdf" }
+      ],
+      "flag": [
+        { "title": { "es": "Constitución albanesa, artículo 14: bandera nacional", "en": "Albanian constitution, Article 14: national flag" }, "url": "https://president.al/wp-content/uploads/2023/09/kushtetuta.pdf" },
+        { "title": { "es": "Ley 8926/2002, artículo 3: forma y proporción de la bandera (copia del Parlamento)", "en": "Act 8926/2002, Article 3: flag shape and proportions (Parliament copy)" }, "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Ligji_8926_22.07.2002.pdf" },
+        { "title": { "es": "Flags of the World: emblema de Skanderbeg y versiones de 1912 a 2002", "en": "Flags of the World: Skanderbeg's emblem and designs from 1912 to 2002" }, "url": "https://www.crwflags.com/fotw/flags/al.html" },
+        { "title": { "es": "Flags of the World: enseñas reales y variantes de 1934–1939", "en": "Flags of the World: royal flags and 1934–1939 variants" }, "url": "https://www.crwflags.com/fotw/flags/al_k1934.html" }
+      ]
+    }
+  },
+  "BA": {
+    "about": {
+      "es": [
+        "Bosnia y Herzegovina ocupa una región montañosa del sureste europeo, recorrida por ríos como el Neretva y el Drina. Tiene una corta salida al Adriático y ciudades como Sarajevo y Mostar, donde el paisaje y la arquitectura muestran tradiciones diversas.",
+        "Su organización incluye la Federación de Bosnia y Herzegovina, la República Srpska y el distrito de Brčko, con instituciones compartidas a escala estatal. Su capital es Sarajevo."
+      ],
+      "en": [
+        "Bosnia and Herzegovina occupies a mountainous part of south-eastern Europe, crossed by rivers such as the Neretva and Drina. It has a short Adriatic coast and cities such as Sarajevo and Mostar, where landscape and architecture reflect diverse traditions.",
+        "Its administrative structure includes the Federation of Bosnia and Herzegovina, Republika Srpska and Brčko District, alongside shared state institutions. Its capital is Sarajevo."
+      ]
+    },
+    "flag": {
+      "text": {
+        "es": [
+          "Tras la guerra, las instituciones no lograron acordar una nueva bandera común. Una comisión propuso varios diseños y el alto representante Carlos Westendorp eligió en febrero de 1998 el paño azul con triángulo amarillo y estrellas blancas. La Asamblea Parlamentaria incorporó después la enseña a su legislación.",
+          "La ley describe el triángulo y la hilera de estrellas; el boletín de la Oficina del Alto Representante explicó que los vértices aluden a los tres pueblos constituyentes, el dorado al sol como esperanza y el azul y las estrellas a Europa. No representan un número fijo de regiones: la fila de estrellas continúa más allá de los bordes."
+        ],
+        "en": [
+          "After the war, the institutions could not agree on a new shared flag. A commission proposed several designs, and High Representative Carlos Westendorp chose the blue field with a yellow triangle and white stars in February 1998. The Parliamentary Assembly later incorporated the flag into its legislation.",
+          "The law describes the triangle and row of stars; a bulletin from the Office of the High Representative explained that the corners refer to the three constituent peoples, gold to the sun as a sign of hope, and blue and the stars to Europe. They do not stand for a fixed number of regions: the row of stars continues beyond the edges."
+        ]
+      },
+      "parts": [
+        { "es": ["El triángulo amarillo", "La Oficina del Alto Representante lo relacionó con los tres pueblos constituyentes; el dorado, con el sol y la esperanza."], "en": ["The yellow triangle", "The Office of the High Representative associated it with the three constituent peoples and its gold colour with the sun and hope."] },
+        { "es": ["El azul y las estrellas", "La misma explicación oficial los relaciona con Europa. La ley fija la posición de las estrellas, no un número simbólico de regiones."], "en": ["Blue and the stars", "The same official explanation links them to Europe. The law defines the stars' arrangement, not a symbolic count of regions."] }
+      ]
+    },
+    "sources": {
+      "about": [
+        { "title": { "es": "Agencia de Estadística: territorio y estructura administrativa", "en": "Agency for Statistics: territory and administrative structure" }, "url": "https://bhas.gov.ba/data/Publikacije/Bilteni/2013/NUM_00_2013_TB_1_EN.pdf" },
+        { "title": { "es": "UNESCO: valle del Neretva y patrimonio de Mostar", "en": "UNESCO: Neretva valley and Mostar's heritage" }, "url": "https://whc.unesco.org/en/list/946/" },
+        { "title": { "es": "Comisión bosnia de monumentos nacionales: montañas Dináricas de Blidinje", "en": "Bosnian Commission for National Monuments: Blidinje in the Dinaric Mountains" }, "url": "https://whc.unesco.org/en/tentativelists/5281/" }
+      ],
+      "flag": [
+        { "title": { "es": "Oficina del Alto Representante: elección y simbolismo de la bandera en 1998", "en": "Office of the High Representative: choice and symbolism of the flag in 1998" }, "url": "https://www.ohr.int/ohr_archive/ohr-bulletin-65-06-february-1998-4/" },
+        { "title": { "es": "Asamblea Parlamentaria: ley de la bandera, artículos 2 a 4", "en": "Parliamentary Assembly: Flag Act, Articles 2 to 4" }, "url": "https://parlament.ba/law/DownloadDocument?lawDocumentId=39682910-7bc4-4b7e-a326-5d6c59109acd&langTag=bs" },
+        { "title": { "es": "Asamblea Parlamentaria: leyes de símbolos promulgadas tras el periodo provisional", "en": "Parliamentary Assembly: symbols legislation following the provisional period" }, "url": "https://www.parlament.ba/Content/Read/184?title=Parlamentarnaskup%C5%A1tinaBosneiHercegovineod1996.dodanas&lang=en" },
+        { "title": { "es": "Flags of the World: rueda de prensa de 1998 sobre las estrellas continuas", "en": "Flags of the World: 1998 briefing about the continuing row of stars" }, "url": "https://www.crwflags.com/fotw/flags/ba.html" },
+        { "title": { "es": "Flags of the World: bandera republicana de los lirios, 1992–1998", "en": "Flags of the World: republic's lily flag, 1992–1998" }, "url": "https://www.crwflags.com/fotw/flags/ba-1992.html" }
+      ]
+    }
+  },
+  "BY": {
+    "about": {
+      "es": [
+        "Belarús se extiende por una llanura interior de Europa oriental. Los bosques, los humedales, los ríos y los lagos ocupan una parte importante de su paisaje; al norte se concentran numerosos lagos de origen glacial.",
+        "Minsk es su capital. El bosque de Belavézhskaya Pushcha y el castillo de Mir muestran dos facetas distintas de su patrimonio natural y arquitectónico."
+      ],
+      "en": [
+        "Belarus stretches across an inland plain in eastern Europe. Forests, wetlands, rivers and lakes shape much of its landscape; many glacial lakes are concentrated in the north.",
+        "Minsk is its capital. Belavezhskaya Pushcha forest and Mir Castle show two different aspects of its natural and architectural heritage."
+      ]
+    },
+    "flag": {
+      "text": {
+        "es": [
+          "La enseña oficial que aparece en el juego combina una franja roja sobre otra verde con un motivo ornamental rojo y blanco junto al asta. Tras el referéndum de 1995 sustituyó a la bandera blanca-roja-blanca que había sido oficial desde la independencia de 1991; el nuevo diseño se basó en la bandera de la república soviética, sin la estrella, la hoz ni el martillo. El ornamento se ensanchó en 2012; las fuentes discrepan sobre el día y por eso se indica solo el año.",
+          "La presidencia atribuye al rojo ideas como valor, al verde esperanza y al bordado la tradición popular. Son interpretaciones oficiales, no las únicas compartidas en el país: la antigua tricolor blanca-roja-blanca también se ha usado como símbolo de la oposición, especialmente desde 2020. No es la bandera estatal que dibuja esta ficha."
+        ],
+        "en": [
+          "The official flag shown in the game combines a red stripe above a green one with red-and-white ornament at the hoist. After the 1995 referendum it replaced the white-red-white flag that had been official since independence in 1991; the new design drew on the Soviet republic's flag but omitted its star, hammer and sickle. The ornament was widened in 2012; sources disagree on the day, so only the year is given.",
+          "The presidency associates red with qualities such as courage, green with hope and the embroidery with folk tradition. These are official interpretations, not the only views held in the country: the former white-red-white flag has also served as an opposition symbol, especially since 2020. It is not the state flag drawn on this sheet."
+        ]
+      },
+      "parts": [
+        { "es": ["Rojo y verde", "La presidencia atribuye al rojo el valor y al verde la esperanza, entre otros significados; esta explicación expresa la posición oficial."], "en": ["Red and green", "The presidency associates red with courage and green with hope, among other meanings; this is the official account."] },
+        { "es": ["El motivo bordado", "La franja blanca con ornamento rojo procede de un diseño textil tradicional; el gobierno lo relaciona con la cultura popular y la cosecha. En 2012 se ensanchó el motivo."], "en": ["The embroidered pattern", "The white band with red ornament draws on traditional textile design; the government links it to folk culture and harvests. The motif was widened in 2012."] }
+      ]
+    },
+    "sources": {
+      "about": [
+        { "title": { "es": "Portal presidencial: naturaleza, bosques, humedales y lagos de Belarús", "en": "Presidential portal: Belarusian forests, wetlands and lakes" }, "url": "https://president.gov.by/en/president/detjam/nature" },
+        { "title": { "es": "UNESCO: conjunto del castillo de Mir", "en": "UNESCO: Mir Castle Complex" }, "url": "https://whc.unesco.org/en/list/625/" }
+      ],
+      "flag": [
+        { "title": { "es": "Presidencia de Belarús: descripción y usos legales de la enseña", "en": "Belarusian presidency: legal flag description and uses" }, "url": "https://president.gov.by/en/gosudarstvo/simvolika/flag" },
+        { "title": { "es": "Presidencia de Belarús: interpretación oficial de colores y bordado", "en": "Belarusian presidency: official interpretation of colours and ornament" }, "url": "https://president.gov.by/en/president/detjam/flag" },
+        { "title": { "es": "Flags of the World: publicación de la revisión del ornamento en febrero de 2012", "en": "Flags of the World: publication of the ornament revision in February 2012" }, "url": "https://www.crwflags.com/fotw/flags/by.html" },
+        { "title": { "es": "Flags of the World: la tricolor de 1918 y 1991–1995", "en": "Flags of the World: the 1918 and 1991–1995 tricolour" }, "url": "https://www.crwflags.com/fotw/flags/by_1991.html" },
+        { "title": { "es": "Flags of the World: bordado de la república soviética desde 1951", "en": "Flags of the World: Soviet republic's embroidery from 1951" }, "url": "https://www.crwflags.com/fotw/flags/su-by.html" },
+        { "title": { "es": "World Atlas: sitúa la introducción el 10 de febrero de 2012", "en": "World Atlas: dates the introduction to 10 February 2012" }, "url": "https://www.worldatlas.com/flags/belarus" },
+        { "title": { "es": "Instituto Bielorruso de Estudios Estratégicos: la tricolor en la oposición", "en": "Belarusian Institute for Strategic Studies: the tricolour in opposition" }, "url": "https://belinstitute.com/index.php/en/blog/rebirth-symbol" }
+      ]
+    }
+  },
+  "CZ": {
+    "about": {
+      "es": [
+        "Chequia es un país sin litoral de Europa central que reúne las tierras históricas de Bohemia, Moravia y parte de Silesia. El Moldava atraviesa Bohemia y Praga; las montañas Krkonoše y Šumava forman parte de su variado relieve.",
+        "Su capital es Praga. El país tiene catorce regiones administrativas, una de ellas la propia capital, pero esas divisiones no deben confundirse con las tres tierras históricas."
+      ],
+      "en": [
+        "Czechia is a landlocked country in central Europe encompassing the historical lands of Bohemia, Moravia and part of Silesia. The Vltava crosses Bohemia and Prague; the Krkonoše and Šumava ranges are part of its varied terrain.",
+        "Its capital is Prague. The country has fourteen administrative regions, including the capital itself, which should not be confused with its three historical lands."
+      ]
+    },
+    "flag": {
+      "text": {
+        "es": [
+          "El blanco y rojo pertenecían a la tradición de los territorios checos. La Checoslovaquia creada en 1918 utilizó primero esas dos franjas y en 1920 añadió una cuña azul, entre otras razones para distinguir la enseña de la de Polonia. El dibujo fue obra de Jaroslav Kursa.",
+          "Chequia mantuvo esa bandera al separarse de Eslovaquia en 1993, pese a que la ley de disolución prohibía a los sucesores usar símbolos federales. La ley checa fija blanco arriba, rojo abajo y un triángulo azul hasta la mitad del paño; no atribuye a cada color una virtud oficial. Durante la ocupación nazi, el protectorado utilizó otra tricolor y la resistencia exterior mantuvo la de 1920."
+        ],
+        "en": [
+          "White and red belonged to the tradition of the Czech lands. Czechoslovakia, founded in 1918, first used those two stripes and added a blue wedge in 1920, partly to distinguish its flag from Poland's. Jaroslav Kursa designed the new flag.",
+          "Czechia retained that flag after separating from Slovakia in 1993, although the dissolution law barred successors from using federal symbols. Czech law specifies white above red and a blue triangle reaching halfway across the cloth; it assigns no official virtue to each colour. During Nazi occupation the protectorate used another tricolour, while the resistance abroad kept the 1920 design."
+        ]
+      },
+      "parts": [
+        { "es": ["La cuña azul", "Se incorporó al blanco y rojo de las tierras checas en la enseña de Checoslovaquia de 1920. La ley de 1993 la sitúa desde el asta hasta la mitad del paño."], "en": ["The blue wedge", "It was added to the Czech lands' white and red in Czechoslovakia's 1920 flag. The 1993 law places it from the hoist to the cloth's midpoint."] }
+      ]
+    },
+    "sources": {
+      "about": [
+        { "title": { "es": "Constitución checa: Bohemia, Moravia, Silesia y Praga", "en": "Czech constitution: Bohemia, Moravia, Silesia and Prague" }, "url": "https://vlada.gov.cz/en/za-premierema-vladou/constitution-of-the-czech-republic-new-8073/" },
+        { "title": { "es": "Oficina de Estadística checa: relieve, ríos y regiones", "en": "Czech Statistical Office: terrain, rivers and regions" }, "url": "https://csu.gov.cz/produkty-archiv/10n1-05-2005-area_and_climate___methodology" }
+      ],
+      "flag": [
+        { "title": { "es": "Gobierno checo: historia de la bandera, 1918–1993", "en": "Czech government: history of the flag, 1918–1993" }, "url": "https://vlada.gov.cz/en/clenove-vlady/historie-minulych-vlad/historie-statni-vlajky/the-czech-republics-national-flag-19198/" },
+        { "title": { "es": "Ley checa 3/1993, art. 4: dibujo de la bandera", "en": "Czech Act 3/1993, Section 4: flag design" }, "url": "https://www.zakonyprolidi.cz/cs/1993-3" },
+        { "title": { "es": "Ley de disolución 542/1992, art. 3.2: símbolos federales", "en": "Dissolution Act 542/1992, Article 3(2): federal symbols" }, "url": "https://www.zakonyprolidi.cz/cs/1992-542" }
+      ]
+    }
+  },
+  "DE": {
+    "about": {
+      "es": [
+        "Alemania se extiende por Europa central, desde las costas del mar del Norte y del Báltico hasta las estribaciones de los Alpes. Sus paisajes también incluyen los valles del Rin y del Mosela y las tierras boscosas del interior.",
+        "Es una república federal con dieciséis estados federados, llamados Länder, cada uno con parlamento y gobierno propios. Su capital es Berlín."
+      ],
+      "en": [
+        "Germany stretches across central Europe from the North Sea and Baltic coasts to the foothills of the Alps. Its landscapes also include the Rhine and Moselle valleys and wooded inland regions.",
+        "It is a federal republic with sixteen constituent states, called Länder, each with its own parliament and government. Its capital is Berlin."
+      ]
+    },
+    "flag": {
+      "text": {
+        "es": [
+          "Las franjas negra, roja y dorada se asociaron en el siglo XIX con el movimiento por la unidad y las libertades; se usaron en 1848 y en la República de Weimar. No existe un significado histórico demostrado para cada color por separado: importa la tricolor como conjunto.",
+          "La Ley Fundamental de 1949 estableció esos colores para la bandera federal. Alemania Oriental empleó la misma tricolor, pero añadió su emblema en 1959; tras la reunificación de 1990 la enseña sin emblema pasó a representar a todo el país. Los pabellones mercantes de otras épocas y la bandera de la RDA no son variantes sucesivas de la bandera federal actual."
+        ],
+        "en": [
+          "The black, red and gold stripes became associated in the nineteenth century with the movement for unity and civil liberties; they were used in 1848 and in the Weimar Republic. There is no established historical meaning for each colour separately: the tricolour as a whole matters.",
+          "The 1949 Basic Law set those colours for the federal flag. East Germany used the same tricolour but added its emblem in 1959; after reunification in 1990 the plain flag represented the whole country. Earlier merchant ensigns and the GDR flag are not successive versions of today's federal flag."
+        ]
+      },
+      "parts": [
+        { "es": ["Negro, rojo y dorado", "El Parlamento vincula estos tres colores juntos a los movimientos de unidad y libertad; la Ley Fundamental los recoge en su artículo 22 sin asignarles significados individuales."], "en": ["Black, red and gold", "Parliament links these three colours together to movements for unity and freedom; Article 22 of the Basic Law names them without assigning individual meanings."] }
+      ]
+    },
+    "sources": {
+      "about": [
+        { "title": { "es": "Gobierno federal: costas, Alpes y dieciséis Länder", "en": "Federal Government: coasts, Alps and sixteen Länder" }, "url": "https://www.bundesregierung.de/statisch/nato/Webs/Breg/nato/EN/Welcome-to-Germany/Welcome-to-Germany__content_layoutVariant-Druckansicht.html" }
+      ],
+      "flag": [
+        { "title": { "es": "Bundestag: origen y evolución del negro, rojo y dorado", "en": "Bundestag: the origins and history of black, red and gold" }, "url": "https://www.bundestag.de/en/parliament/symbols/flag" },
+        { "title": { "es": "Ley Fundamental, artículos 22 y 145: colores y promulgación de 1949", "en": "Basic Law, Articles 22 and 145: colours and 1949 promulgation" }, "url": "https://www.gesetze-im-internet.de/englisch_gg/englisch_gg.html" },
+        { "title": { "es": "Flags of the World: pabellón mercante de la ocupación, 1946–1950", "en": "Flags of the World: occupation-era merchant ensign, 1946–1950" }, "url": "https://www.crwflags.com/fotw/flags/de1945.html" }
+      ]
+    }
+  },
+  "DK": {
+    "about": {
+      "es": [
+        "Dinamarca se extiende por la península de Jutlandia y numerosas islas entre el mar del Norte y el Báltico. Las costas, las llanuras y los paisajes de brezales y hayas caracterizan gran parte del territorio europeo del país.",
+        "Copenhague se encuentra en la isla de Selandia. El Reino de Dinamarca comprende también las Islas Feroe y Groenlandia, que cuentan con sus propias instituciones de autogobierno; no son partes de Jutlandia."
+      ],
+      "en": [
+        "Denmark extends across the Jutland peninsula and numerous islands between the North and Baltic seas. Coasts, lowlands, heath and beech woods characterise much of its European territory.",
+        "Copenhagen is on the island of Zealand. The Kingdom of Denmark also includes the Faroe Islands and Greenland, each with its own self-governing institutions; neither is part of Jutland."
+      ]
+    },
+    "flag": {
+      "text": {
+        "es": [
+          "El Dannebrog que dibuja el juego es rectangular: una cruz blanca desplazada hacia el asta atraviesa un campo rojo. La cruz se documenta como emblema de los reyes daneses desde mediados del siglo XIV. La historia de una bandera caída del cielo durante una batalla en 1219 es una leyenda, no la fecha comprobada de adopción de este paño.",
+          "Fue primero un símbolo regio y luego se extendió su uso popular; tras la prohibición de 1834, volvió a permitirse su uso privado a mediados del siglo XIX. La variante de cola de golondrina empleada por instituciones y la familia real no es el rectángulo que muestra esta ficha."
+        ],
+        "en": [
+          "The Dannebrog drawn in the game is rectangular: a white cross offset towards the hoist runs across a red field. The cross is documented as an emblem of Danish kings from around the mid-fourteenth century. The story of a flag falling from the sky during a battle in 1219 is a legend, not the verified adoption date of this cloth.",
+          "Once a royal symbol, it later became widely used by the public; after a ban in 1834, private use was permitted again in the mid-nineteenth century. The swallow-tailed version flown by institutions and the royal family is not the rectangular flag shown here."
+        ]
+      },
+      "parts": [
+        { "es": ["La cruz blanca", "Forma parte del diseño danés documentado desde el siglo XIV; su desplazamiento hacia el asta caracteriza la familia de cruces nórdicas. La leyenda de 1219 no permite fechar el primer paño."], "en": ["The white cross", "It belongs to the Danish design documented since the fourteenth century; its position towards the hoist is characteristic of the Nordic-cross family. The 1219 legend cannot date the first flag."] }
+      ]
+    },
+    "sources": {
+      "about": [
+        { "title": { "es": "Portal oficial de Dinamarca: Jutlandia, islas y paisajes", "en": "Denmark's official portal: Jutland, islands and landscapes" }, "url": "https://denmark.dk/people-and-culture/nature/" },
+        { "title": { "es": "Unión Europea: Feroe y Groenlandia, territorios autónomos del reino", "en": "European Union: Faroes and Greenland, autonomous parts of the kingdom" }, "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/denmark_en" }
+      ],
+      "flag": [
+        { "title": { "es": "Portal oficial de Dinamarca: historia documentada y leyenda del Dannebrog", "en": "Denmark's official portal: documented Dannebrog and its legend" }, "url": "https://denmark.dk/people-and-culture/dannebrog-800-years/" },
+        { "title": { "es": "Embajada danesa en Estonia: uso documentado desde el XIV y permiso privado de 1854", "en": "Danish Embassy in Estonia: documented use since the fourteenth century and 1854 private permission" }, "url": "https://um.dk/estland/en/denmark-and-estonia/national-symbols/danish-national-flag" }
+      ]
+    }
+  },
+  "EE": {
+    "about": {
+      "es": [
+        "Estonia se asoma al mar Báltico, con costas en el golfo de Finlandia y numerosas islas al oeste. Bosques y turberas alternan con lagos y pequeñas ciudades.",
+        "Tallin es la capital. El paisaje insular y los humedales de Soomaa muestran que el país no se reduce a su casco urbano medieval."
+      ],
+      "en": [
+        "Estonia faces the Baltic Sea, with shores on the Gulf of Finland and many islands to the west. Forests and bogs alternate with lakes and small towns.",
+        "Tallinn is the capital. The island scenery and the wetlands of Soomaa show that the country is more than its medieval urban centre."
+      ]
+    },
+    "flag": {
+      "text": {
+        "es": [
+          "La tricolor azul, negra y blanca nació como distintivo estudiantil: el primer paño fue consagrado en Otepää en 1884. Se convirtió en bandera estatal por decisión del Gobierno provisional el 21 de noviembre de 1918, después de proclamarse la independencia. Fue prohibida bajo la ocupación soviética; reapareció en público antes de su readopción oficial el 7 de agosto de 1990 y de la restauración de la independencia en 1991.",
+          "La ley actual dispone tres franjas iguales en ese orden y proporción 7:11. La Oficina del Gobierno recoge lecturas del azul como cielo, del negro como tierra y del blanco como nieve o esperanza, pero advierte que los primeros estudiantes no dejaron un significado definitivo para cada color; esas asociaciones no son definiciones legales."
+        ],
+        "en": [
+          "The blue, black and white tricolour began as a student emblem: the first flag was consecrated at Otepää in 1884. The Provisional Government made it the state flag on 21 November 1918, after independence had been declared. Banned under Soviet occupation, it returned to public view before official readoption on 7 August 1990 and the restoration of independence in 1991.",
+          "The current law sets three equal stripes in that order, with a 7:11 ratio. The Government Office records readings of blue as sky, black as soil and white as snow or hope, but notes that the first students left no definitive meaning for each colour; those associations are not legal definitions."
+        ]
+      },
+      "parts": [
+        { "es": ["Azul, negro y blanco", "El Gobierno recuerda que los estudiantes eligieron los colores en 1881 sin fijar por escrito una interpretación única. Cielo, suelo y nieve son asociaciones posteriores, no una asignación de la ley."], "en": ["Blue, black and white", "The government notes that students chose these colours in 1881 without recording a single definitive interpretation. Sky, soil and snow are later associations, not meanings assigned by law."] }
+      ]
+    },
+    "sources": {
+      "about": [
+        { "title": { "es": "Visit Estonia: islas, turberas, bosques y lago Võrtsjärv", "en": "Visit Estonia: islands, bogs, woods and Lake Võrtsjärv" }, "url": "https://visitestonia.com/en/what-to-do/top-nature-tour-destinations-in-estonia" },
+        { "title": { "es": "Visit Estonia: el golfo de Finlandia y el litoral septentrional", "en": "Visit Estonia: the Gulf of Finland and the northern coast" }, "url": "https://visitestonia.com/en/what-to-do/the-beautiful-views-along-the-klint-road" }
+      ],
+      "flag": [
+        { "title": { "es": "Oficina del Gobierno: consagración de 1884, adopción de 1918 y cautela sobre el simbolismo", "en": "Government Office: 1884 consecration, 1918 adoption and caution on symbolism" }, "url": "https://www.riigikantselei.ee/en/el140" },
+        { "title": { "es": "Ley de la bandera, arts. 1–2: disposición y proporción 7:11", "en": "Flag Act, sections 1–2: arrangement and 7:11 ratio" }, "url": "https://www.riigiteataja.ee/en/eli/530012023002/consolide" },
+        { "title": { "es": "Flags of the World: readopción formal en 1990", "en": "Flags of the World: formal readoption in 1990" }, "url": "https://www.crwflags.com/fotw/flags/ee.html" }
+      ]
+    }
+  },
+  "FO": {
+    "about": {
+      "es": [
+        "Las Islas Feroe forman un archipiélago de dieciocho islas en el Atlántico nororiental, entre Escocia e Islandia. Acantilados, montañas y fiordos marcan su costa; Tórshavn es la capital.",
+        "Tienen instituciones y lengua feroesas propias y ejercen un amplio autogobierno dentro del Reino de Dinamarca. No forman parte de la Unión Europea, a diferencia de la Dinamarca continental."
+      ],
+      "en": [
+        "The Faroe Islands form an archipelago of eighteen islands in the north-east Atlantic, between Scotland and Iceland. Cliffs, mountains and fjords shape their coast; Tórshavn is the capital.",
+        "They have their own Faroese language and institutions and exercise extensive self-government within the Kingdom of Denmark. Unlike mainland Denmark, they are not part of the European Union."
+      ]
+    },
+    "flag": {
+      "text": {
+        "es": [
+          "El Merkið es una cruz nórdica roja ribeteada de azul sobre blanco, creada por estudiantes feroeses en Copenhague y izada en las islas por primera vez en 1919. Las autoridades británicas la reconocieron el 25 de abril de 1940 para los barcos feroeses; la autonomía de 1948 extendió el reconocimiento a la bandera en tierra. Es una enseña feroesa, no el Dannebrog de Dinamarca.",
+          "El gobierno feroés relaciona el blanco con la espuma marina y el cielo, y el rojo y azul con la tradición nórdica. La ley de la bandera fija la proporción en 8:11 y prohíbe añadir insignias: su descripción jurídica prevalece sobre el «normalmente 5:7» de la página divulgativa oficial."
+        ],
+        "en": [
+          "Merkið has a red Nordic cross edged in blue on white. Faroese students created it in Copenhagen, and it was first flown in the islands in 1919. British authorities recognised it for Faroese ships on 25 April 1940; home rule in 1948 extended recognition to the flag on land. This is the Faroese flag, not Denmark's Dannebrog.",
+          "The Faroese government connects white with sea foam and sky, and red and blue with Nordic tradition. The Flag Act sets an 8:11 ratio and forbids added badges: its legal description takes precedence over the ‘usually 5:7’ of the official explanatory page."
+        ]
+      },
+      "parts": [
+        { "es": ["Cruz roja perfilada en azul", "Sigue la tradición de las cruces nórdicas; el gobierno relaciona el rojo y el azul con los vínculos culturales de las islas con otros pueblos nórdicos."], "en": ["Red cross edged in blue", "It follows the Nordic-cross tradition; the government associates red and blue with the islands' cultural links to other Nordic peoples."] },
+        { "es": ["Fondo blanco", "La explicación oficial lo asocia con la espuma del mar y el cielo, además de con el cristianismo y sus diseñadores."], "en": ["White field", "The official account associates it with sea foam and sky, as well as Christianity and the flag's designers."] }
+      ]
+    },
+    "sources": {
+      "about": [
+        { "title": { "es": "Portal oficial feroés: dieciocho islas, paisaje, capital y lengua", "en": "Official Faroese portal: eighteen islands, landscape, capital and language" }, "url": "https://www.faroeislands.fo/home" },
+        { "title": { "es": "Gobierno feroés: autogobierno dentro del Reino de Dinamarca", "en": "Faroese government: self-government within the Kingdom of Denmark" }, "url": "https://www.faroeislands.fo/government-politics" },
+        { "title": { "es": "Gobierno feroés: no adhesión a la Comunidad Europea en 1973", "en": "Faroese government: no accession to the European Community in 1973" }, "url": "https://www.faroeislands.fo/the-big-picture/history-of-the-faroe-islands/historical-timeline" }
+      ],
+      "flag": [
+        { "title": { "es": "Gobierno feroés: primera izada, uso marítimo en 1940 y uso terrestre en 1948", "en": "Faroese government: first hoisting, 1940 maritime and 1948 land recognition" }, "url": "https://www.faroeislands.fo/the-big-picture/national-symbols/flag/" },
+        { "title": { "es": "Løgting, Ley 42/1959, §1: geometría y proporción 8:11", "en": "Løgting, Act 42/1959, section 1: geometry and 8:11 ratio" }, "url": "https://www.logir.fo/Logtingslog/42-fra-17-07-1959-um-flaggid-sum-broytt-vid-logtingslog-nr-109-fra-29-desember" }
+      ]
+    }
+  },
+  "FR": {
+    "about": {
+      "es": [
+        "La Francia metropolitana se extiende entre el Atlántico, el canal de la Mancha y el Mediterráneo, con los Alpes y los Pirineos en parte de sus fronteras. París es la capital.",
+        "La República también comprende territorios de ultramar en los océanos Atlántico, Índico y Pacífico. Algunos son departamentos y otros tienen formas distintas de autonomía; no todos comparten el mismo régimen territorial."
+      ],
+      "en": [
+        "Metropolitan France extends between the Atlantic, the English Channel and the Mediterranean, with the Alps and Pyrenees along parts of its borders. Paris is the capital.",
+        "The Republic also includes overseas territories in the Atlantic, Indian and Pacific oceans. Some are departments and others have different forms of autonomy; they do not all have the same territorial status."
+      ]
+    },
+    "flag": {
+      "text": {
+        "es": [
+          "La tricolor reúne el azul y el rojo asociados con París y el blanco de la monarquía. Durante la Revolución, el pabellón naval de 1790 llevaba el rojo junto al asta; el decreto del 15 de febrero de 1794 fijó el orden actual azul, blanco y rojo. El Elíseo presenta como leyenda, no como autoría probada, que Jacques-Louis David escogiera la disposición.",
+          "La Restauración borbónica usó la bandera blanca y la tricolor regresó en 1830. La ficha dibuja la variante de azul marino: el Elíseo volvió a emplearla en 2020, pero otras instituciones siguen usando azules más claros. Son tonalidades de la misma bandera, no nuevas adopciones nacionales."
+        ],
+        "en": [
+          "The tricolour brings together the blue and red associated with Paris and the white of the monarchy. During the Revolution, the 1790 naval ensign had red at the hoist; the decree of 15 February 1794 fixed today's order of blue, white and red. The Élysée presents the claim that Jacques-Louis David chose the arrangement as legend, not proven authorship.",
+          "The Bourbon Restoration used the white flag and the tricolour returned in 1830. This sheet draws the navy-blue version: the Élysée resumed using it in 2020, but other institutions continue to use lighter blues. These are shades of the same flag, not new national adoptions."
+        ]
+      },
+      "parts": [
+        { "es": ["Azul, blanco y rojo", "El Elíseo relaciona el azul y rojo con París y el blanco con la monarquía; el decreto de 1794 fijó su orden, no virtudes separadas para cada franja."], "en": ["Blue, white and red", "The Élysée links blue and red with Paris and white with the monarchy; the 1794 decree fixed their order, not a separate virtue for every stripe."] }
+      ]
+    },
+    "sources": {
+      "about": [
+        { "title": { "es": "National Geographic Kids: París, Atlántico, Mediterráneo, Alpes y Pirineos", "en": "National Geographic Kids: Paris, Atlantic, Mediterranean, Alps and Pyrenees" }, "url": "https://www.natgeokids.com/uk/discover/geography/countries/facts-about-france/" },
+        { "title": { "es": "Ministerio de Ultramar: territorios en el Atlántico, Índico y Pacífico", "en": "Overseas Ministry: territories in the Atlantic, Indian and Pacific oceans" }, "url": "https://www.outre-mer.gouv.fr/" },
+        { "title": { "es": "INSEE: departamentos de ultramar y su régimen territorial", "en": "INSEE: overseas departments and their territorial status" }, "url": "https://www.insee.fr/en/metadonnees/definition/c2031" }
+      ],
+      "flag": [
+        { "title": { "es": "El Elíseo: orden de 1790 y 1794, Restauración y atribución legendaria a David", "en": "Élysée: 1790 and 1794 orders, Restoration and legendary attribution to David" }, "url": "https://www.elysee.fr/la-presidence/le-drapeau-francais" },
+        { "title": { "es": "Flags of the World: estandarte real distinto de los pabellones navales", "en": "Flags of the World: royal standard distinct from naval ensigns" }, "url": "https://www.crwflags.com/fotw/flags/fr_mon.html" },
+        { "title": { "es": "BBC: difusión del azul claro en 1976 y retorno presidencial al marino en 2020", "en": "BBC: 1976 lighter blue and 2020 presidential return to navy blue" }, "url": "https://www.bbc.com/news/world-europe-59283134" }
+      ]
+    }
+  },
+  "GI": {
+    "about": {
+      "es": [
+        "Gibraltar ocupa una estrecha península rocosa en el extremo sur de la península ibérica, donde el Mediterráneo se abre al estrecho que lo une al Atlántico. El Peñón domina la ciudad y el puerto, frente a la costa de Marruecos.",
+        "Es un territorio británico de ultramar con parlamento y gobierno para sus asuntos internos. La defensa y las relaciones exteriores corresponden al Reino Unido; no es una provincia española ni un Estado independiente."
+      ],
+      "en": [
+        "Gibraltar occupies a narrow rocky peninsula at the southern end of the Iberian Peninsula, where the Mediterranean opens into the strait leading to the Atlantic. The Rock rises above the town and harbour, across from Morocco's coast.",
+        "It is a British Overseas Territory with a parliament and government for its internal affairs. Defence and external relations are handled by the United Kingdom; it is neither a Spanish province nor an independent state."
+      ]
+    },
+    "flag": {
+      "text": {
+        "es": [
+          "El juego muestra la bandera local blanca, con una franja roja inferior, un castillo rojo y una llave dorada suspendida de él. Castillo y llave proceden del escudo que Isabel I de Castilla otorgó a Gibraltar en 1502; esa fecha pertenece al escudo, no a la adopción de la bandera. Una recopilación vexilológica documenta su formalización territorial el 8 de noviembre de 1982.",
+          "No lleva la Union Jack en el cantón, a diferencia del pabellón azul colonial utilizado en otros contextos. Las fuentes describen su origen heráldico, pero no establecen un significado legal independiente para cada uno de sus colores o torres."
+        ],
+        "en": [
+          "The game shows the local flag: white with a lower red stripe, a red castle and a golden key hanging from it. Castle and key come from the arms granted to Gibraltar by Isabella I of Castile in 1502; that date belongs to the arms, not the flag's adoption. A specialist flag reference records its territorial formalisation on 8 November 1982.",
+          "It has no Union Jack canton, unlike the colonial blue ensign used in other settings. The sources describe its heraldic origin but give no separate legal meaning to each colour or tower."
+        ]
+      },
+      "parts": [
+        { "es": ["El castillo y la llave", "Proceden del escudo concedido en 1502; el museo gibraltareño confirma su continuidad. No hay que confundir la fecha del escudo con la de la bandera local."], "en": ["Castle and key", "They come from the arms granted in 1502; Gibraltar's museum confirms their continued use. The date of the arms is not the date of the local flag."] }
+      ]
+    },
+    "sources": {
+      "about": [
+        { "title": { "es": "Gobierno de Gibraltar: situación, estrecho y competencias", "en": "Gibraltar Government: location, strait and powers" }, "url": "https://www.gibraltar.gov.gi/press/gibraltar-fact-sheets" },
+        { "title": { "es": "Museo de Gibraltar: geología del Peñón y puerto británico", "en": "Gibraltar Museum: the Rock's geology and the British harbour" }, "url": "https://www.gibmuseum.gi/our-history/brief-history-of-gibraltar" }
+      ],
+      "flag": [
+        { "title": { "es": "Museo de Gibraltar: concesión del escudo con castillo y llave en 1502", "en": "Gibraltar Museum: 1502 grant of castle-and-key arms" }, "url": "https://www.gibmuseum.gi/our-history/brief-history-of-gibraltar" },
+        { "title": { "es": "Flags of the World: formalización local en 1982 y distinción del pabellón azul", "en": "Flags of the World: 1982 local formalisation and distinction from the blue ensign" }, "url": "https://www.crwflags.com/fotw/flags/gi.html" }
+      ]
+    }
+  },
+  "HR": {
+    "about": {
+      "es": [
+        "Croacia tiene una larga costa adriática y numerosas islas, desde Istria hasta Dalmacia. Hacia el interior aparecen el relieve kárstico de los montes Dináricos y paisajes de llanura muy diferentes de los del litoral.",
+        "Zagreb es la capital, alejada del mar. Las ciudades históricas de la costa y las montañas del Velebit muestran la variedad geográfica del país."
+      ],
+      "en": [
+        "Croatia has a long Adriatic coast and many islands, from Istria to Dalmatia. Inland lie the karst landscapes of the Dinaric mountains and plains very different from the littoral.",
+        "Zagreb, the capital, lies away from the sea. Historic coastal towns and the Velebit mountains illustrate the country's geographic variety."
+      ]
+    },
+    "flag": {
+      "text": {
+        "es": [
+          "La bandera combina las franjas roja, blanca y azul de la tradición croata con el escudo ajedrezado. Una reforma de julio de 1990, aún dentro de Yugoslavia, reemplazó la estrella socialista por el escudo histórico. La ley aprobada, publicada y vigente el 21 de diciembre de 1990 fijó el modelo con cinco escudetes sobre el ajedrezado; la Constitución apareció al día siguiente. No fue la declaración de independencia de 1991 la que diseñó esas figuras.",
+          "Los escudetes representan símbolos históricos de Croacia, Dubrovnik, Dalmacia, Istria y Eslavonia, no cinco regiones administrativas actuales. La ley exige un primer cuadro rojo y proporción 1:2. La imagen ilustrada del breve periodo anterior al 21 de diciembre muestra una variante con el primer cuadro blanco, no el modelo vigente."
+        ],
+        "en": [
+          "The flag combines Croatia's traditional red, white and blue stripes with the chequered arms. A July 1990 amendment, while Croatia was still in Yugoslavia, replaced the socialist star with the historic shield. The law adopted, published and effective on 21 December 1990 fixed the design with five small shields above the chequers; the constitution was published the next day. Those devices were not created by the 1991 declaration of independence.",
+          "The small shields represent historical emblems of Croatia, Dubrovnik, Dalmatia, Istria and Slavonia, not five current administrative regions. The law requires a red first square and a 1:2 ratio. The illustrated flag from before 21 December depicts a variant with a white first square, not the present design."
+        ]
+      },
+      "parts": [
+        { "es": ["Ajedrezado rojo y blanco", "El escudo histórico ocupa el centro; la ley de 1990 determina veinticinco cuadros y el primero rojo. El dibujo previo con el primero blanco no representa la norma vigente."], "en": ["Red-and-white chequers", "The historic shield sits in the centre; the 1990 act specifies twenty-five squares starting with red. The older white-first drawing does not represent the current law."] },
+        { "es": ["Cinco escudetes", "La ley enumera los de la antigua Croacia, la República de Dubrovnik, Dalmacia, Istria y Eslavonia. Son emblemas históricos, no un recuento de provincias actuales."], "en": ["Five small shields", "The act lists early Croatian, Dubrovnik Republic, Dalmatian, Istrian and Slavonian arms. They are historic emblems, not a count of today's provinces."] }
+      ]
+    },
+    "sources": {
+      "about": [
+        { "title": { "es": "Oficina turística croata: litoral, islas y relieve kárstico", "en": "Croatian tourism board: coast, islands and karst landscape" }, "url": "https://croatia.hr/en-gb/outdoors-and-active-holidays/speleology" },
+        { "title": { "es": "Oficina de turismo: llanuras del este, en Eslavonia", "en": "Tourism board: eastern plains in Slavonia" }, "url": "https://croatia.hr/en-gb/posjeti-me/slavonia" },
+        { "title": { "es": "Oficina de turismo: Velebit, parques y costas insulares", "en": "Tourism board: Velebit, national parks and island coasts" }, "url": "https://croatia.hr/en-gb/nature/national-parks-of-croatia-the-natural-wealth-of-the-country" },
+        { "title": { "es": "Unión Europea: Zagreb, capital de Croacia", "en": "European Union: Zagreb, Croatia's capital" }, "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/croatia_en" }
+      ],
+      "flag": [
+        { "title": { "es": "Diario oficial: enmienda de julio de 1990, tricolor y escudo", "en": "Official Gazette: July 1990 amendment, tricolour and arms" }, "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/1990_07_31_610.html" },
+        { "title": { "es": "Diario oficial: ley vigente el 21-12-1990, arts. 7, 10 y 31", "en": "Official Gazette: act effective 21 December 1990, Articles 7, 10 and 31" }, "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/1990_12_55_1067.html" },
+        { "title": { "es": "Flags of the World: variantes de 1990 y obra de Miroslav Šutej", "en": "Flags of the World: 1990 variants and Miroslav Šutej's design" }, "url": "https://www.crwflags.com/fotw/flags/hr.html" }
+      ]
+    }
+  },
+  "IM": {
+    "about": {
+      "es": [
+        "La Isla de Man está en el mar de Irlanda, entre Gran Bretaña e Irlanda. Su relieve asciende hasta Snaefell y Douglas, en la costa oriental, es su capital.",
+        "Es una dependencia de la Corona británica con leyes, gobierno y parlamento propios, el Tynwald. Conserva una identidad manesa con huellas nórdicas y lengua gaélica; no forma parte del Reino Unido."
+      ],
+      "en": [
+        "The Isle of Man lies in the Irish Sea, between Great Britain and Ireland. Its landscape rises to Snaefell, and Douglas on the east coast is the capital.",
+        "It is a British Crown Dependency with its own laws, government and parliament, Tynwald. Its Manx identity has Norse influences and a Gaelic language; it is not part of the United Kingdom."
+      ]
+    },
+    "flag": {
+      "text": {
+        "es": [
+          "La bandera local que aparece en el juego es roja con tres piernas acorazadas, unidas y provistas de espuelas doradas. El trisquel figura en las armas de los reyes de Man desde el siglo XIII, pero la antigüedad del emblema no fecha la adopción de este paño. Su origen exacto es incierto; atribuirlo sin pruebas a un dios o a un pueblo concreto sería convertir una hipótesis en hecho.",
+          "Las fechas modernas no coinciden: Britannica documenta uso local desde julio de 1929 y normalización del dibujo en 1966; Flags of the World registra una autorización de la enseña terrestre en 1968, pero también cita 1971 como adopción. El pabellón civil marítimo reconocido en 1971 es otro diseño. Por esa discrepancia no mostramos un día de adopción como seguro."
+        ],
+        "en": [
+          "The local flag drawn in the game is red with three joined, armoured legs wearing golden spurs. The triskelion appears in the arms of Man's kings from the thirteenth century, but the emblem's age does not date the adoption of this cloth. Its exact origin is uncertain; attributing it to a particular deity or people without proof would turn a hypothesis into fact.",
+          "Modern dates do not agree: Britannica records local use from July 1929 and standardisation of the design in 1966; Flags of the World records authorisation of the land flag in 1968 but also cites 1971 as its adoption. The civil ensign recognised in 1971 is a different design. Because of this disagreement we do not display an exact adoption day as certain."
+        ]
+      },
+      "parts": [
+        { "es": ["Tres piernas acorazadas", "El patrimonio manés las documenta en armas medievales y en la Espada de Estado. Su lema se traduce «Dondequiera que lo eches, se mantendrá en pie», pero no aclara con certeza el origen del emblema."], "en": ["Three armoured legs", "Manx heritage documents them in medieval arms and on the Sword of State. The motto translates as ‘Whichever way you throw it, it will stand’, but it does not settle the emblem's exact origin."] }
+      ]
+    },
+    "sources": {
+      "about": [
+        { "title": { "es": "Gobierno manés: mar de Irlanda, Douglas, Snaefell y autogobierno", "en": "Manx government: Irish Sea, Douglas, Snaefell and self-government" }, "url": "https://www.gov.im/about-the-government/departments/cabinet-office/media-centre/isle-of-man-an-overview" }
+      ],
+      "flag": [
+        { "title": { "es": "Patrimonio manés: tres piernas medievales y origen incierto", "en": "Manx National Heritage: medieval three legs and uncertain origins" }, "url": "https://manxnationalheritage.im/visit-2/about-the-isle-of-man/three-legs-of-mann/" },
+        { "title": { "es": "Britannica: uso local desde 1929 y normalización en 1966", "en": "Britannica: local use from 1929 and standardisation in 1966" }, "url": "https://www.britannica.com/topic/flag-of-the-Isle-of-Man" },
+        { "title": { "es": "Flags of the World: fechas discordantes para la enseña terrestre", "en": "Flags of the World: conflicting dates for the land flag" }, "url": "https://www.crwflags.com/fotw/flags/im.html" },
+        { "title": { "es": "Flags of the World: el pabellón civil es otro dibujo, autorizado en 1971", "en": "Flags of the World: the civil ensign is a separate design, authorised in 1971" }, "url": "https://www.crwflags.com/fotw/flags/im_civen.html" }
+      ]
+    }
+  },
+  "IS": {
+    "about": {
+      "es": [
+        "Islandia es una isla volcánica del Atlántico Norte, situada sobre la dorsal oceánica entre las placas de América del Norte y Eurasia. Glaciares, campos de lava y fuentes termales marcan su paisaje.",
+        "Su capital es Reikiavik. La energía geotérmica aprovecha el calor del subsuelo, mientras el hielo y la actividad volcánica conviven en distintas regiones de la isla."
+      ],
+      "en": [
+        "Iceland is a volcanic island in the North Atlantic, on the oceanic ridge between the North American and Eurasian plates. Glaciers, lava fields and hot springs shape its landscape.",
+        "Its capital is Reykjavík. Geothermal energy uses heat from below ground, while ice and volcanic activity coexist in different parts of the island."
+      ]
+    },
+    "flag": {
+      "text": {
+        "es": [
+          "La cruz nórdica roja perfilada de blanco sobre azul surgió durante la campaña por una bandera propia. El rey danés permitió su uso limitado en 1915 y la reconoció plenamente al constituirse Islandia en reino soberano, unido a Dinamarca por la Corona, en 1918. La república promulgó su ley de bandera el 17 de junio de 1944; la norma entró en vigor el 24 de agosto. La ficha muestra la enseña rectangular común, no la de cola de golondrina de las instituciones.",
+          "La propuesta del diseñador Matthías Þórðarson asociaba azul, blanco y rojo con montañas, hielo y fuego. Es una explicación histórica de su propuesta, no una interpretación impuesta por la ley. La literatura describe un azul más oscuro en 1944, aunque la traducción oficial de la ley aún dice «azul celeste»; no confundimos esa discusión de tonos con una composición nueva."
+        ],
+        "en": [
+          "The red Nordic cross edged in white on blue emerged during the campaign for a flag of Iceland's own. The Danish king allowed limited use in 1915 and recognised it fully when Iceland became a sovereign kingdom sharing the Crown with Denmark in 1918. The republic enacted its Flag Act on 17 June 1944; it took effect on 24 August. This sheet shows the ordinary rectangular flag, not the swallow-tailed one used by institutions.",
+          "Designer Matthías Þórðarson's proposal associated blue, white and red with mountains, ice and fire. That is a historical account of his proposal, not a meaning imposed by law. The literature describes a darker blue in 1944, although the official English translation of the act still says ‘sky-blue’; this debate over shades is not a new composition."
+        ]
+      },
+      "parts": [
+        { "es": ["Cruz roja ribeteada de blanco", "Matthías Þórðarson propuso en 1906 una cruz nórdica con esos colores. Su lectura de rojo como fuego y blanco como hielo consta en la historia oficial, no en la definición legal."], "en": ["Red cross bordered in white", "Matthías Þórðarson proposed a Nordic cross in these colours in 1906. His reading of red as fire and white as ice appears in the official history, not the legal definition."] }
+      ]
+    },
+    "sources": {
+      "about": [
+        { "title": { "es": "Gobierno islandés: dorsal atlántica, volcanes, glaciares y fuentes termales", "en": "Icelandic government: Mid-Atlantic ridge, volcanoes, glaciers and hot springs" }, "url": "https://www.government.is/topics/environment-climate-and-nature-protection/national-parks-and-other-protected-areas/" },
+        { "title": { "es": "Gobierno islandés: Reikiavik y uso de energía geotérmica", "en": "Icelandic government: Reykjavík and geothermal energy use" }, "url": "https://www.government.is/ministries/diplomatic-missions/washington-d-c-united-states-of-america/education-and-culture/" }
+      ],
+      "flag": [
+        { "title": { "es": "Gobierno de Islandia: propuesta de 1906 y reconocimientos de 1915 y 1918", "en": "Icelandic government: 1906 proposal and 1915 and 1918 recognitions" }, "url": "https://www.government.is/topics/governance-and-national-symbols/icelandic-national-flag/history/" },
+        { "title": { "es": "Ley 34/1944, arts. 1–2: modelo 18:25 y vigencia desde 24-8-1944", "en": "Act 34/1944, Articles 1–2: 18:25 model and 24 August 1944 commencement" }, "url": "https://www.government.is/library/04-Legislation/Flag%20Act,%20No%20341944%20of%2017th%20June.pdf" },
+        { "title": { "es": "Britannica: cambio de tono azul en 1944, sin nueva cruz", "en": "Britannica: change of blue shade in 1944, not a new cross" }, "url": "https://www.britannica.com/topic/flag-of-Iceland" }
+      ]
+    }
+  },
+  "JE": {
+    "about": {
+      "es": [
+        "Jersey es la mayor de las islas del Canal, situada en la bahía de Saint-Malo cerca de la costa normanda. Saint Helier es su capital y la isla se organiza en doce parroquias.",
+        "La bailía conserva gobierno, tribunales y leyes propios como dependencia de la Corona británica. No forma parte del Reino Unido: su vínculo con la Corona no elimina su identidad e instituciones insulares."
+      ],
+      "en": [
+        "Jersey is the largest of the Channel Islands, in the Bay of Saint-Malo close to the Normandy coast. Saint Helier is its capital and the island is divided into twelve parishes.",
+        "The bailiwick has its own government, courts and laws as a British Crown Dependency. It is not part of the United Kingdom: its connection to the Crown does not erase its island identity and institutions."
+      ]
+    },
+    "flag": {
+      "text": {
+        "es": [
+          "El dibujo combina un aspa roja sobre blanco con el escudo insular de tres leones y una corona de tipo Plantagenet en la parte superior. El aspa sola se usaba desde la década de 1820 sin adopción oficial; su origen no está resuelto, de modo que no se la presenta como un símbolo antiguo de san Patricio creado en Jersey.",
+          "Los Estados de Jersey aprobaron la nueva bandera en 1979 y una Royal Warrant la concedió en diciembre de 1980. Se izó oficialmente por primera vez el 7 de abril de 1981. El año de concesión y el primer izado son acontecimientos distintos; los pabellones para los barcos tampoco son esta bandera terrestre."
+        ],
+        "en": [
+          "The design combines a red saltire on white with the island's three-lion badge and a Plantagenet-style crown above it. The plain saltire had been used since the 1820s without formal adoption; its origin is unresolved, so it is not presented as an ancient Jersey emblem of Saint Patrick.",
+          "The States of Jersey approved the new flag in 1979 and a Royal Warrant granted it in December 1980. It was first officially raised on 7 April 1981. The year of the grant and the first hoisting are different events; maritime ensigns are not this land flag either."
+        ]
+      },
+      "parts": [
+        { "es": ["Aspa roja", "Ya se usaba localmente desde la década de 1820. El protocolo oficial no da por demostrado que la cruz proceda de san Patricio."], "en": ["Red saltire", "It was already used locally from the 1820s. The official guidance does not establish a Saint Patrick origin for the cross."] },
+        { "es": ["Escudo y corona", "El escudo lleva tres leones heráldicos; la corona de tipo Plantagenet recuerda antiguos vínculos con la Corona. Aparecieron sobre el aspa en la nueva bandera concedida en 1980."], "en": ["Badge and crown", "The badge bears three heraldic lions; the Plantagenet-style crown recalls older ties to the Crown. They appeared above the saltire on the new flag granted in 1980."] }
+      ]
+    },
+    "sources": {
+      "about": [
+        { "title": { "es": "Gobierno de Jersey: bahía, capital, parroquias y autogobierno", "en": "Jersey government: bay, capital, parishes and self-government" }, "url": "https://www.gov.je/Leisure/Jersey/pages/profile.aspx" },
+        { "title": { "es": "Gobierno de Jersey: 1204, Normandía y relación con la Corona", "en": "Jersey government: 1204, Normandy and ties to the Crown" }, "url": "https://www.gov.je/Leisure/Jersey/pages/history.aspx" }
+      ],
+      "flag": [
+        { "title": { "es": "Protocolo de Jersey: aspa desde 1820 y concesión oficial en diciembre de 1980", "en": "Jersey flag protocol: saltire since the 1820s and official December 1980 grant" }, "url": "https://www.gov.je/Government/NonexecLegal/BailiffsChambers/pages/flyingflags.aspx" },
+        { "title": { "es": "Gobierno de Jersey: aprobación por los Estados en 1979 y proclamación en 1980", "en": "Jersey government: 1979 States approval and 1980 proclamation" }, "url": "https://www.gov.je/News/2019/Pages/GovernmentIdentity.aspx" },
+        { "title": { "es": "Flags of the World: primer izado de 7-4-1981 y pabellones marítimos", "en": "Flags of the World: first 7 April 1981 hoisting and maritime ensigns" }, "url": "https://www.crwflags.com/fotw/flags/je.html" }
+      ]
+    }
+  },
+  "LI": {
+    "about": {
+      "es": [
+        "Liechtenstein es un pequeño principado alpino sin litoral, entre Suiza y Austria. El valle del Rin y las montañas forman sus paisajes más característicos; Vaduz es su capital.",
+        "Su sistema reúne una monarquía hereditaria con parlamento elegido y gobierno. Aunque tiene poco territorio, su historia como principado abarca más de tres siglos."
+      ],
+      "en": [
+        "Liechtenstein is a small landlocked Alpine principality between Switzerland and Austria. The Rhine valley and mountains are its characteristic landscapes; Vaduz is its capital.",
+        "Its system combines a hereditary monarchy with an elected parliament and a government. Despite its small territory, its history as a principality spans more than three centuries."
+      ]
+    },
+    "flag": {
+      "text": {
+        "es": [
+          "La bandera nacional tiene dos franjas horizontales iguales, azul arriba y roja abajo, con un sombrero principesco dorado junto al asta. Los colores ya se usaban antes del siglo XX y la Constitución los nombró en 1921. Después de que la coincidencia con el pabellón haitiano se hiciera evidente en los Juegos Olímpicos de 1936, el gobierno y el parlamento acordaron añadir la corona en junio de 1937.",
+          "La ley de 1982 codificó el sombrero y la proporción 3:5: no demuestra que entonces se cambiase su silueta. Una memoria oficial admite que el origen de los colores no está totalmente esclarecido; no se les asignan virtudes inventadas. La bandera dorada y roja de la familia principesca y las enseñas estatales con el escudo son símbolos distintos."
+        ],
+        "en": [
+          "The national flag has two equal horizontal stripes, blue above red, with a golden princely cap at the hoist. The colours were used before the twentieth century and named in the 1921 constitution. After a resemblance to Haiti's flag became apparent at the 1936 Olympics, government and parliament agreed to add the crown in June 1937.",
+          "The 1982 act codified the cap and the 3:5 ratio: it does not establish that its outline was changed that year. An official report acknowledges that the colours' origins are not fully settled; no invented virtues are assigned to them. The gold-and-red flag of the princely family and state standards bearing the arms are different symbols."
+        ]
+      },
+      "parts": [
+        { "es": ["Sombrero principesco", "Se incorporó en 1937 para distinguir la enseña azul y roja de otra bicolor semejante. La ley de 1982 lo sitúa en la franja azul, cerca del asta."], "en": ["Princely cap", "It was added in 1937 to distinguish the blue-and-red flag from a similar bicolour. The 1982 act places it on the blue stripe near the hoist."] },
+        { "es": ["Azul y rojo", "Son colores nacionales anteriores a la corona. Una memoria gubernamental examina su posible procedencia de la librea principesca, pero advierte que no está definitivamente probada."], "en": ["Blue and red", "They were national colours before the crown was added. A government report discusses a possible connection to princely livery but warns it is not conclusively established."] }
+      ]
+    },
+    "sources": {
+      "about": [
+        { "title": { "es": "Portal oficial de Liechtenstein: situación alpina e instituciones", "en": "Liechtenstein's official portal: Alpine location and institutions" }, "url": "https://www.liechtenstein.li/en" },
+        { "title": { "es": "Gobierno: Vaduz, valle del Rin y fundación del principado en 1719", "en": "Government: Vaduz, Rhine valley and founding of the principality in 1719" }, "url": "https://www.regierung.li/files/attachments/20250225-broschuere-digitale-version-final-doppelse.pdf" }
+      ],
+      "flag": [
+        { "title": { "es": "Gobierno, informe 7/1982, II.2: origen discutido y corona acordada en 1937", "en": "Government report 7/1982, II.2: uncertain origins and crown agreed in 1937" }, "url": "https://bua.regierung.li/bua/Services/pdf/bua1982_007.pdf?nr=7&year=1982" },
+        { "title": { "es": "Constitución de 1921, art. 5: colores nacionales, no forma del paño", "en": "1921 constitution, Article 5: national colours, not the flag's geometry" }, "url": "https://www.gesetze.li/konso/html/1921015000?version=0" },
+        { "title": { "es": "Ley de símbolos 58/1982, arts. 4–5, 9 y 11–12: bandera, proporción y enseñas distintas", "en": "Symbols Act 58/1982, Articles 4–5, 9 and 11–12: flag, ratio and distinct standards" }, "url": "https://www.gesetze.li/chrono/html/1982058000?sort_col=lgblid&sort_dir=asc" }
+      ]
+    }
+  },
+  "MC": {
+    "about": {
+      "es": [
+        "Mónaco es un pequeño principado soberano junto al Mediterráneo, rodeado por Francia salvo por su costa. El Peñón, el puerto y las zonas urbanas ganadas al mar hacen visible su escaso espacio terrestre.",
+        "La familia Grimaldi encabeza la monarquía constitucional. La vida política del principado y sus vínculos con Francia no lo convierten en un territorio francés."
+      ],
+      "en": [
+        "Monaco is a small sovereign principality on the Mediterranean, surrounded by France except along its coast. The Rock, harbour and urban districts reclaimed from the sea show how little land it has.",
+        "The Grimaldi family heads its constitutional monarchy. The principality's political life and links with France do not make it a French territory."
+      ]
+    },
+    "flag": {
+      "text": {
+        "es": [
+          "La bandera dibujada es la bicolor nacional roja sobre blanca. La ordenanza soberana de 4 de abril de 1881 la distinguió expresamente del pabellón principesco blanco con las armas Grimaldi: reservó este último para el palacio, otros edificios del príncipe y buques del Estado, y asignó la bicolor especialmente a barcos mercantes y pesqueros. La Constitución conserva ambas figuras.",
+          "El gobierno vincula el rojo y blanco a los colores heráldicos de los Grimaldi. También menciona la asociación con la sangre de santa Devota como lectura poética, no como origen histórico demostrado. No hay que confundir el pabellón principesco con la bicolor nacional. Indonesia también usa rojo sobre blanco: el modelo histórico monegasco es 4:5, pero son comunes versiones 2:3 y la proporción no siempre permite distinguir ambas enseñas."
+        ],
+        "en": [
+          "The drawn flag is the national bicolour, red above white. The sovereign ordinance of 4 April 1881 explicitly distinguished it from the white princely banner bearing the Grimaldi arms: it reserved the latter for the palace, other princely buildings and state ships, and designated the bicolour especially for merchant and fishing vessels. The constitution retains both designs.",
+          "The government links red and white to the heraldic colours of the Grimaldi family. It also mentions an association with Saint Devota's blood as a poetic reading, not a proven historical origin. The princely standard must not be confused with the national bicolour. Indonesia also uses red above white: Monaco's historic specification is 4:5, but 2:3 versions are common and the proportions do not always distinguish the two flags."
+        ]
+      },
+      "parts": [
+        { "es": ["Rojo sobre blanco", "Son los colores del escudo de la familia Grimaldi, puestos en dos franjas iguales según la ordenanza de 1881; santa Devota aparece en una interpretación poética, no en la norma como origen."], "en": ["Red above white", "These are the Grimaldi family's heraldic colours, arranged in two equal stripes by the 1881 ordinance; Saint Devota appears in a poetic interpretation, not in the act as the origin."] }
+      ]
+    },
+    "sources": {
+      "about": [
+        { "title": { "es": "Embajada de Mónaco: costa, territorio y acceso", "en": "Monaco's embassy: coast, territory and access" }, "url": "https://embassy-to-uk.gouv.mc/en/destination-monaco" },
+        { "title": { "es": "Embajada: dinastía Grimaldi y monarquía constitucional", "en": "Embassy: Grimaldi dynasty and constitutional monarchy" }, "url": "https://embassy-to-uk.gouv.mc/en/destination-monaco/history-and-institutions" }
+      ],
+      "flag": [
+        { "title": { "es": "Ordenanza soberana del 4-4-1881, arts. 1–6: pabellones nacional y principesco", "en": "Sovereign ordinance of 4 April 1881, Articles 1–6: national and princely flags" }, "url": "https://legimonaco.mc/tnc/ordonnance/1881/04-04-L000701/" },
+        { "title": { "es": "Constitución de Mónaco, art. 7: dos pabellones distintos", "en": "Monaco's constitution, Article 7: two distinct flags" }, "url": "https://legimonaco.mc/constitution/" },
+        { "title": { "es": "Gobierno monegasco: colores Grimaldi; santa Devota como lectura poética", "en": "Monaco's government: Grimaldi colours; Saint Devota as a poetic reading" }, "url": "https://www.gouv.mc/en/government-institutions/history-and-heritage/symbols/monegasque-flag" },
+        { "title": { "es": "Flags of the World: proporciones 4:5 y 2:3", "en": "Flags of the World: 4:5 and 2:3 proportions" }, "url": "https://www.crwflags.com/fotw/flags/mc.html" }
+      ]
+    }
+  },
+  "MT": {
+    "about": {
+      "es": [
+        "Malta forma un archipiélago en el Mediterráneo central, al sur de Sicilia. Sus islas principales son Malta, Gozo y Comino; los puertos naturales han marcado su relación con las rutas marítimas.",
+        "La Valeta es la capital. Fortificaciones, templos megalíticos y ciudades costeras conviven en un territorio pequeño que enlaza distintas tradiciones mediterráneas."
+      ],
+      "en": [
+        "Malta is an archipelago in the central Mediterranean, south of Sicily. Its main islands are Malta, Gozo and Comino; natural harbours have shaped its links with maritime routes.",
+        "Valletta is the capital. Fortifications, megalithic temples and coastal towns coexist in a small territory connecting different Mediterranean traditions."
+      ]
+    },
+    "flag": {
+      "text": {
+        "es": [
+          "La bandera nacional tiene una mitad blanca al asta y otra roja, con la Cruz Jorge perfilada de rojo en el cantón blanco. Jorge VI otorgó esa condecoración a Malta el 15 de abril de 1942 por su resistencia durante la Segunda Guerra Mundial; el premio no fue la adopción de una bandera de un Estado aún no independiente. La cruz se mostró sobre un cantón azul en 1943, aún bajo dominio británico. La Constitución de 1964 eliminó ese fondo azul y fijó la enseña nacional al llegar la independencia.",
+          "Su proporción es 2:3 según las especificaciones gubernamentales. La Cruz Jorge no es la cruz blanca de ocho puntas del pabellón mercante rojo; Malta cuenta además con un pabellón presidencial distinto. No se atribuye a las franjas blancas y rojas un significado que la Constitución no indica."
+        ],
+        "en": [
+          "The national flag has a white half at the hoist and a red half, with the red-edged George Cross in the white canton. George VI awarded that decoration to Malta on 15 April 1942 for its wartime defence; the award was not the adoption of an independent state's flag. The cross appeared on a blue canton in 1943, still under British rule. The 1964 constitution removed that blue field and established the national flag at independence.",
+          "Its ratio is 2:3 under government specifications. The George Cross is not the white eight-pointed cross of the red merchant ensign; Malta also has a separate presidential flag. No meaning is assigned to the white and red stripes that the constitution does not state."
+        ]
+      },
+      "parts": [
+        { "es": ["La Cruz Jorge", "Se concedió a la isla en 1942 por la defensa durante la guerra. El dibujo constitucional la lleva perfilada de rojo en el cantón blanco."], "en": ["The George Cross", "It was awarded to the island in 1942 for its wartime defence. The constitutional design shows it edged in red in the white canton."] },
+        { "es": ["Blanco y rojo", "La Constitución fija dos mitades verticales iguales; no explica que una represente a un pueblo o un periodo y la otra a otro."], "en": ["White and red", "The constitution fixes two equal vertical halves; it does not say that one represents a particular people or period and the other another."] }
+      ]
+    },
+    "sources": {
+      "about": [
+        { "title": { "es": "Agencia pública de residencia: archipiélago, La Valeta y patrimonio", "en": "Public residency agency: archipelago, Valletta and heritage" }, "url": "https://residencymalta.gov.mt/about-malta-live/" },
+        { "title": { "es": "Transport Malta: puertos de Malta, Gozo y Comino", "en": "Transport Malta: harbours of Malta, Gozo and Comino" }, "url": "https://www.transport.gov.mt/maritime/local-waters/ports-in-the-maltese-islands-113" }
+      ],
+      "flag": [
+        { "title": { "es": "Constitución maltesa, art. 3: enseña nacional y Cruz Jorge de 1942", "en": "Maltese constitution, Article 3: national flag and 1942 George Cross" }, "url": "https://riformakostituzzjonali.gov.mt/wp-content/uploads/2019/07/THE-MALTESE-CONSTITUTION.pdf" },
+        { "title": { "es": "Oficina del Primer Ministro: especificaciones 2:3 de la bandera", "en": "Office of the Prime Minister: 2:3 flag specifications" }, "url": "https://www.gov.mt/en/About%20Malta/Documents/Maltese%20Islands/National%20Flag%20Graphical%20Specifications.pdf" },
+        { "title": { "es": "Gobierno de Malta: banderas nacional, mercante y presidencial", "en": "Maltese government: national, merchant and presidential flags" }, "url": "https://www.gov.mt/en/About%20Malta/pages/flags-symbols-and-their-use.aspx" },
+        { "title": { "es": "Britannica: azul retirado del cantón en la independencia de 1964", "en": "Britannica: blue removed from the canton at independence in 1964" }, "url": "https://www.britannica.com/topic/flag-of-Malta" }
       ]
     }
   }

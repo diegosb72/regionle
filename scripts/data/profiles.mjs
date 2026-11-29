@@ -613,7 +613,13 @@ function checked(id, one) {
   if (one.history && !one.sources?.history?.length) fail(id, 'a written country history needs its sources');
   if (one.flagHistory && !one.sources?.flagHistory?.length) fail(id, 'a written history of the flags needs its sources');
   if (flag.adopted !== undefined && !isDay(flag.adopted)) fail(id, `the day its flag was adopted on is not a day or a year: ${flag.adopted}`);
-  if (flag.changed !== undefined && (!isDay(flag.changed) || !flag.adopted || flag.changed.slice(0, 4) < flag.adopted.slice(0, 4))) fail(id, `its flag is said to be as it is since ${flag.changed}, which is not a day after the one it was adopted on`);
+  // Some revisions are established only to a year. Do not invent a day when accounts disagree;
+  // if either date lacks day precision, require a later year rather than guessing the order.
+  if (flag.changed !== undefined && (!isDay(flag.changed) || !flag.adopted ||
+    (flag.changed.length === 4 || flag.adopted.length === 4
+      ? flag.changed.slice(0, 4) <= flag.adopted.slice(0, 4)
+      : flag.changed <= flag.adopted)))
+    fail(id, `its flag is said to be as it is since ${flag.changed}, which is not a day or year after the one it was adopted on`);
   if (flag.ratio !== undefined && !/^\d+(\.\d+)?:\d+(\.\d+)?$/.test(flag.ratio)) fail(id, `the proportions of its flag are not two numbers: ${flag.ratio}`);
   if (flag.colours !== undefined && !(LANGS.every((lang) => Array.isArray(flag.colours[lang]) && flag.colours[lang].length >= 2 && flag.colours[lang].every(isText)) && flag.colours.es.length === flag.colours.en.length))
     fail(id, 'the colours of its flag are not named in both languages');

@@ -135,7 +135,7 @@ export interface ProfileFile {
     of?: string;
     /** A displayed design that has no official status. Never identify it as an adopted national flag. */
     status?: 'proposal';
-    /** The day it was adopted on, or the year where the day is not known (`1889-11-19`, `1889`), and the day it was last changed on. */
+    /** Adoption and last design change: an exact day where supported, otherwise only the year (`1889-11-19`, `1889`). */
     adopted?: string;
     changed?: string;
     /** Its height to its width: `7:10`. */

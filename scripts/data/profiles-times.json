@@ -192,7 +192,7 @@
     ]
   },
   "AL": {
-    "source": "https://en.wikipedia.org/wiki/Flag_of_Albania",
+    "source": "https://www.crwflags.com/fotw/flags/al.html",
     "note": {
       "es": "La primera bandera es una reconstrucción del gobierno provisional: no se conserva una prueba definitiva del dibujo exacto izado en Vlorë el 28 de noviembre de 1912. La postal de 1913 tampoco lo demuestra. Se omiten otros modelos, entre ellos el de 1928–1934 y las variantes de 1943–1946.",
       "en": "The first drawing is a reconstruction of the provisional government's flag: there is no definitive evidence of the exact design hoisted in Vlorë on 28 November 1912. The 1913 postcard does not establish it either. Other designs, including those of 1928–1934 and 1943–1946, are omitted."
@@ -339,14 +339,18 @@
     ]
   },
   "BA": {
-    "source": "https://en.wikipedia.org/wiki/Flag_of_Bosnia_and_Herzegovina",
+    "source": "https://www.crwflags.com/fotw/flags/ba.html",
+    "note": {
+      "es": "El catálogo sitúa el dibujo de los lirios en 0–1998: cero no es una fecha histórica. La bandera de la república independiente se usó de 1992 a 1998; después la sustituyó el diseño elegido por el alto representante el 4 de febrero de 1998 (OHR). Las enseñas de las entidades no figuran en esta selección.",
+      "en": "The catalogue dates the lily drawing 0–1998: zero is not a historical date. The independent republic's flag flew from 1992 to 1998; the design chosen by the High Representative on 4 February 1998 then replaced it (OHR). The entities' flags are not shown in this selection."
+    },
     "times": [
       {
         "past": [0, 1998], "from": 1992, "to": 1998,
         "name": { "es": "El escudo de los lirios", "en": "The shield of lilies" },
         "text": {
-          "es": "Tras declarar su independencia en 1992, Bosnia y Herzegovina usó una bandera blanca con un escudo azul de seis flores de lis doradas. Fue la enseña de la república durante la guerra de Bosnia; no debe confundirse con el emblema impuesto en 1998 para representar al Estado surgido de los acuerdos de paz.",
-          "en": "After declaring independence in 1992, Bosnia and Herzegovina used a white flag with a blue shield bearing six gold fleurs-de-lis. It was the republic's flag during the Bosnian War; it should not be confused with the design imposed in 1998 to represent the state formed under the peace agreement."
+          "es": "Tras declarar su independencia en 1992, Bosnia y Herzegovina usó una bandera blanca con un escudo azul de seis flores de lis doradas. Fue la enseña de la república durante la guerra de Bosnia; no debe confundirse con la enseña elegida para el mismo Estado tras los acuerdos de paz, en 1998.",
+          "en": "After declaring independence in 1992, Bosnia and Herzegovina used a white flag with a blue shield bearing six gold fleurs-de-lis. It was the republic's flag during the Bosnian War; it should not be confused with the design chosen for the same state after the peace agreement, in 1998."
         }
       },
       {
@@ -541,7 +545,7 @@
     ]
   },
   "BY": {
-    "source": "https://en.wikipedia.org/wiki/Flag_of_Belarus",
+    "source": "https://www.crwflags.com/fotw/flags/by.html",
     "note": {
       "es": "Las cuatro banderas rojas eran de la república soviética de Bielorrusia, no de un Estado independiente. La blanca-roja-blanca existió en 1918 y fue oficial de nuevo entre 1991 y 1995; después siguió usándose como emblema de oposición.",
       "en": "The four red flags belonged to the Soviet republic of Byelorussia, not an independent state. The white-red-white flag existed in 1918 and was official again in 1991–1995; later it remained a symbol used by opposition groups."
@@ -904,10 +908,10 @@
     ]
   },
   "DE": {
-    "source": "https://en.wikipedia.org/wiki/Flag_of_Germany",
+    "source": "https://www.crwflags.com/fotw/flags/de1945.html",
     "note": {
-      "es": "La enseña de 1946–1949 era solo mercante, no una bandera nacional. Alemania Occidental y Oriental coexistieron entre 1949 y 1990.",
-      "en": "The 1946–1949 ensign was for merchant ships, not a national flag. West and East Germany coexisted from 1949 to 1990."
+      "es": "El pabellón de 1946–1950 era solo mercante, no nacional: siguió usándose por los buques hasta agosto de 1950 pese a la fundación de los dos Estados en 1949. Alemania Occidental y Oriental coexistieron entre 1949 y 1990; el negro, rojo y dorado sin emblema también ondeó en la RFA durante esos años.",
+      "en": "The 1946–1950 ensign was for merchant ships, not a national flag: ships still used it until August 1950 despite the formation of two states in 1949. West and East Germany coexisted from 1949 to 1990; plain black, red and gold also flew in the FRG throughout those years."
     },
     "times": [
       {
@@ -928,11 +932,12 @@
         }
       },
       {
-        "past": [1947, 1949], "from": 1946, "to": 1949,
+        "past": [1947, 1949], "from": 1946, "to": 1950,
+        "when": { "es": "Noviembre de 1946–agosto de 1950 · solo mercante", "en": "November 1946–August 1950 · merchant ships only" },
         "name": { "es": "Pabellón de los barcos mercantes", "en": "Merchant-ship ensign" },
         "text": {
-          "es": "Después de 1945 Alemania quedó bajo ocupación aliada y no tenía una bandera nacional. A sus buques mercantes se les asignó este pabellón de señales, basado en la letra C del código marítimo internacional, con un corte triangular en el extremo para distinguirlo. No representaba a un Estado alemán soberano ni era una nueva bandera para el país entero.",
-          "en": "After 1945 Germany was under Allied occupation and had no national flag. Its merchant ships were assigned this signal ensign, based on the letter C of the international maritime code, with a triangular cut at the fly to distinguish it. It did not represent a sovereign German state or a new flag for the whole country."
+          "es": "Tras 1945 la Alemania ocupada no tenía bandera nacional. A sus buques mercantes se les asignó en 1946 este pabellón basado en la letra C del código de señales, con un corte triangular en el extremo; siguió en uso hasta agosto de 1950, después de constituirse los dos Estados alemanes. No fue bandera nacional de ninguno de ellos.",
+          "en": "After 1945 occupied Germany had no national flag. Merchant ships received this ensign in 1946, based on the letter C of the signal code with a triangular cut at the fly; it remained in use until August 1950, after both German states had formed. It was neither state's national flag."
         }
       },
       {
@@ -1284,7 +1289,7 @@
     ]
   },
   "FR": {
-    "source": "https://en.wikipedia.org/wiki/Flag_of_France",
+    "source": "https://www.elysee.fr/la-presidence/le-drapeau-francais",
     "note": {
       "es": "El primer dibujo es un estandarte del rey; las versiones claras y oscuras de la tricolor son variantes de color, no regímenes distintos. Se omiten etapas con el mismo diseño.",
       "en": "The first drawing is the king's standard; the lighter and darker tricolours are colour variants, not different regimes. Periods with the same design are omitted."
@@ -1315,7 +1320,7 @@
         }
       },
       {
-        "past": [1958, 1974], "from": 1958, "to": 1974,
+        "past": [1958, 1974], "from": 1958, "to": 1976,
         "name": { "es": "Azul marino en la Quinta República", "en": "Navy blue in the Fifth Republic" },
         "text": {
           "es": "La Quinta República comenzó en 1958 con la tricolor que Francia usaba desde mucho antes: azul, blanco y rojo. La imagen muestra su versión de azul oscuro. No se estrenó una nueva bandera en 1958; este es un tramo de la larga historia de un diseño que volvió en 1830 y también ondeó durante la Liberación de 1944.",
@@ -1323,11 +1328,11 @@
         }
       },
       {
-        "past": [1974, 2020], "from": 1974, "to": 2020,
+        "past": [1974, 2020], "from": 1976, "to": 2020,
         "name": { "es": "Una versión de tonos más claros", "en": "A lighter-coloured version" },
         "text": {
-          "es": "Desde la presidencia de Valéry Giscard d'Estaing se extendió una variante con azul y rojo más claros. Convivió con la de azul marino: las franjas y su significado no cambiaron, y no se proclamó otra república por variar las tonalidades. Por eso esta imagen representa una preferencia de color, no una bandera nueva que sustituyera por ley a todas las anteriores.",
-          "en": "Under President Valéry Giscard d'Estaing a version with lighter blue and red became widespread. It coexisted with the navy-blue one: the stripes and their meaning did not change, and no new republic was proclaimed over a change of shades. This picture therefore shows a colour preference, not a flag that replaced every earlier version by law."
+          "es": "Según la BBC, en 1976, durante la presidencia de Valéry Giscard d'Estaing, el Estado empezó a usar una variante con azul más claro para armonizar con la bandera europea. Convivió con la de azul marino: no hubo una nueva adopción nacional ni una sustitución legal de todas las banderas oscuras. El «1974» del catálogo identifica esta ilustración, no fecha el comienzo demostrado de su uso.",
+          "en": "According to the BBC, in 1976, during Valéry Giscard d'Estaing's presidency, the state began using a lighter blue to harmonise with the European flag. It coexisted with navy blue: this was neither a new national adoption nor a legal replacement of every dark flag. The catalogue's ‘1974’ identifies this illustration, not the documented start of its use."
         }
       },
       {
@@ -1568,7 +1573,7 @@
     ]
   },
   "HR": {
-    "source": "https://en.wikipedia.org/wiki/Flag_of_Croatia",
+    "source": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/1990_12_55_1067.html",
     "note": {
       "es": "El dibujo conservado de julio–diciembre de 1990 es una variante con el primer cuadro blanco: no representa por sí solo todas las banderas del breve período sin los cinco escudetes. No están en el catálogo de esta ficha la enseña con estrella de la república yugoslava ni las de otros períodos anteriores.",
       "en": "The July–December 1990 drawing is a white-first-checker variant: it does not stand for every flag in the brief period without the five small shields. This sheet's catalogue lacks the Yugoslav republic's star flag and flags from other earlier periods."
@@ -1587,8 +1592,8 @@
         "now": true, "from": 1990,
         "name": { "es": "Los cinco escudetes", "en": "Five small shields" },
         "text": {
-          "es": "El 22 de diciembre de 1990 se adoptó oficialmente la bandera actual: conserva los tres colores y el ajedrezado, ahora coronado por cinco escudetes históricos. La declaración de independencia de Croacia llegó en 1991; el cambio de bandera fue anterior.",
-          "en": "On 22 December 1990 the present flag was officially adopted: it kept the three colours and the chequerboard, now surmounted by five historic shields. Croatia's declaration of independence followed in 1991; the flag change came first."
+          "es": "La ley publicada y vigente el 21 de diciembre de 1990 estableció la bandera actual: conservó los tres colores y el ajedrezado, ahora coronado por cinco escudetes históricos. La Constitución se publicó al día siguiente; la independencia de Croacia llegó en 1991.",
+          "en": "The law published and effective on 21 December 1990 established the present flag: it kept the three colours and the chequerboard, now surmounted by five historic shields. The constitution was published the next day; Croatian independence followed in 1991."
         }
       }
     ]
@@ -1770,8 +1775,8 @@
   "IS": {
     "source": "https://www.britannica.com/topic/flag-of-Iceland",
     "note": {
-      "es": "La cruz roja y blanca sobre azul obtuvo permiso de uso limitado en 1915 y reconocimiento pleno en 1918. La imagen del catálogo representa el azul más claro de 1918–1944; la república de 1944 conservó la composición y oscureció el azul. El diseño blanco y azul anterior no fue bandera oficial.",
-      "en": "The red-and-white cross on blue received limited permission in 1915 and full recognition in 1918. The catalogue drawing shows the lighter blue of 1918–1944; the 1944 republic retained the layout but darkened the blue. The earlier blue-and-white design was not an official flag."
+      "es": "La cruz roja y blanca sobre azul recibió permiso limitado en 1915 y pleno reconocimiento como bandera soberana el 1-12-1918. El catálogo dibuja el azul más claro de 1918–1944. Britannica sitúa un oscurecimiento en 1944; la ley sancionada el 17-6 y vigente desde el 24-8 mantuvo la composición y su traducción oficial habla de «azul celeste». No son dos banderas nacionales de diseños distintos; la anterior propuesta blanca y azul nunca fue oficial.",
+      "en": "The red-and-white cross on blue received limited permission in 1915 and full recognition as a sovereign flag on 1 December 1918. The catalogue shows the lighter blue of 1918–44. Britannica dates a darkening to 1944; the act sanctioned on 17 June and effective from 24 August kept the layout, and its official English version says ‘sky-blue’. These are not two different national flag designs; the earlier blue-and-white proposal was never official."
     },
     "times": [
       {
@@ -1786,8 +1791,8 @@
         "now": true, "from": 1944,
         "name": { "es": "La república y el azul más oscuro", "en": "The republic and the darker blue" },
         "text": {
-          "es": "Islandia se convirtió en república el 17 de junio de 1944 y promulgó una ley sobre su bandera. Se mantuvo la cruz nórdica blanca y roja, pero el campo pasó a un azul más oscuro: no se creó desde cero otra composición.",
-          "en": "Iceland became a republic on 17 June 1944 and enacted a flag law. The white and red Nordic cross remained, but the field became a darker blue: the composition was not invented from scratch."
+          "es": "Islandia se convirtió en república y sancionó su ley de bandera el 17 de junio de 1944; esta entró en vigor el 24 de agosto. Según Britannica, el azul se oscureció entonces, aunque la ley traducida aún lo llama «celeste». La cruz blanca y roja no cambió: no se creó de cero otra composición.",
+          "en": "Iceland became a republic and sanctioned its flag act on 17 June 1944; it took effect on 24 August. Britannica says the blue was darkened, although the translated act still calls it ‘sky-blue’. The white and red cross did not change: no new composition was created."
         }
       }
     ]
@@ -1834,27 +1839,27 @@
     ]
   },
   "JE": {
-    "source": "https://en.wikipedia.org/wiki/Flag_of_Jersey",
+    "source": "https://www.gov.je/Government/NonexecLegal/BailiffsChambers/pages/flyingflags.aspx",
     "note": {
-      "es": "El aspa roja sin escudo se usaba desde al menos la década de 1830, pero no fue una bandera oficialmente adoptada. La nueva se aprobó en 1979, se proclamó en 1980 y se izó oficialmente el 7 de abril de 1981; eso no convirtió a Jersey en un Estado independiente. Los pabellones marítimos son otros símbolos.",
-      "en": "The plain red saltire was used from at least the 1830s but had not been officially adopted. The new flag was approved in 1979, proclaimed in 1980 and officially hoisted on 7 April 1981; this did not make Jersey an independent state. Its maritime ensigns are separate symbols."
+      "es": "El protocolo del Gobierno documenta el aspa roja desde la década de 1820, pero no como bandera oficialmente concedida. La nueva se aprobó en 1979, se concedió mediante Royal Warrant en diciembre de 1980 y se izó oficialmente el 7 de abril de 1981; eso no convirtió a Jersey en un Estado independiente. Los pabellones marítimos son otros símbolos.",
+      "en": "Government guidance documents the red saltire from the 1820s, but not as a formally granted flag. The new design was approved in 1979, granted by Royal Warrant in December 1980 and first officially hoisted on 7 April 1981; this did not make Jersey an independent state. Its maritime ensigns are separate symbols."
     },
     "times": [
       {
-        "past": [0, 1981], "from": 1830, "to": 1981,
-        "when": { "es": "Desde al menos la década de 1830 hasta 1981", "en": "From at least the 1830s until 1981" },
+        "past": [0, 1981], "from": 1820, "to": 1981,
+        "when": { "es": "Desde la década de 1820 hasta 1981", "en": "From the 1820s until 1981" },
         "name": { "es": "Un aspa roja sin escudo", "en": "A plain red saltire" },
         "text": {
-          "es": "Jersey se identificaba de forma no oficial con un aspa roja sobre blanco. Se conoce su uso desde al menos la década de 1830, pero su origen es incierto y no se había adoptado oficialmente como bandera de la isla.",
-          "en": "Jersey was unofficially identified by a red saltire on white. Its use is known from at least the 1830s, but its origin is uncertain and it had not been officially adopted as the island's flag."
+          "es": "Jersey se identificaba de forma no oficial con un aspa roja sobre blanco. El protocolo gubernamental documenta su uso desde la década de 1820, pero su origen es incierto y no se había concedido oficialmente como bandera de la isla.",
+          "en": "Jersey was unofficially identified by a red saltire on white. Government guidance documents its use since the 1820s, but its origin is uncertain and it had not been formally granted as the island's flag."
         }
       },
       {
         "now": true, "from": 1981,
         "name": { "es": "El escudo sobre el aspa", "en": "The badge above the saltire" },
         "text": {
-          "es": "Los Estados de Jersey aprobaron en 1979 una nueva enseña, proclamada por Isabel II en 1980 e izada oficialmente el 7 de abril de 1981. Conservó el aspa roja y añadió arriba el escudo de tres leopardos bajo una corona amarilla.",
-          "en": "The States of Jersey approved a new flag in 1979; Elizabeth II proclaimed it in 1980 and it was officially raised on 7 April 1981. It retained the red saltire and added the three-leopard badge beneath a yellow crown above it."
+          "es": "Los Estados de Jersey aprobaron en 1979 una nueva enseña, concedida por Isabel II en diciembre de 1980 e izada oficialmente el 7 de abril de 1981. Conservó el aspa roja y añadió arriba el escudo de tres leones bajo una corona de tipo Plantagenet.",
+          "en": "The States of Jersey approved a new flag in 1979; Elizabeth II granted it in December 1980 and it was first officially raised on 7 April 1981. It retained the red saltire and added a three-lion badge beneath a Plantagenet-style crown above it."
         }
       }
     ]
