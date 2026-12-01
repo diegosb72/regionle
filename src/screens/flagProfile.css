@@ -550,6 +550,15 @@
   color: var(--accent-ink);
   font-weight: 700;
 }
+.fp-review {
+  margin-top: 12px;
+  padding: 6px 10px;
+  border-inline-start: 3px solid var(--accent);
+  color: var(--ink-2);
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+  font-size: calc(13px * var(--fs));
+  line-height: 1.45;
+}
 .fp-note {
   margin-top: 12px !important;
   color: var(--ink-3);

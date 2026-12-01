@@ -86,10 +86,10 @@ export interface ProfileTime {
   /** What the country was then, by its id among those that are no more (`gone`). */
   gone?: string;
   now?: true;
-  /** Historically checked years shown in the timeline, independent of the catalogue range in `past`. */
+  /** Years anchoring the sequence, independent of the drawing's catalogue key in `past`. */
   from: number;
   to?: number;
-  /** When it flew, if `from`–`to` alone would mislead (four days in November, or two separated periods). */
+  /** Visible period where years alone would mislead (discontinuous use or catalogue dates with unverified use). */
   when?: Said;
   name: Said;
   text: Said;
@@ -124,6 +124,8 @@ export interface ProfileFile {
   history?: { es: string[]; en: string[] };
   /** References for each researched account; country/flag history has its own links. */
   sources?: { about?: ProfileSource[]; flag?: ProfileSource[]; history?: ProfileSource[]; flagHistory?: ProfileSource[] };
+  /** Manuscript-derived prose is available in both languages but its claims and provisional references have not been fully checked. */
+  reviewPending?: { about?: true; flag?: true };
   /** How its page of Wikipedia (`read`) begins: what is shown of it while nobody has written `about`. */
   lead?: ProfileLead;
   flag?: {
@@ -133,11 +135,13 @@ export interface ProfileFile {
      * when the game depicts the parent country's flag. The facts here describe the displayed flag.
      */
     of?: string;
-    /** A displayed design that has no official status. Never identify it as an adopted national flag. */
-    status?: 'proposal';
-    /** Adoption and last design change: an exact day where supported, otherwise only the year (`1889-11-19`, `1889`). */
+    /** A displayed design that is not an officially adopted flag: a proposal or an unofficial symbol in use. */
+    status?: 'proposal' | 'unofficial';
+    /** Adoption and last documented design/specification change: an exact day where supported, otherwise the year (`1889-11-19`, `1889`). */
     adopted?: string;
     changed?: string;
+    /** When `changed` dates the specification of shades, not a redesign or the first use of the flag. */
+    changedKind?: 'shades';
     /** Its height to its width: `7:10`. */
     ratio?: string;
     /** Its colours, by their names. */

@@ -105,6 +105,8 @@ const SAID = path.resolve(ROOT, value('said') ?? '.cache/src/countries-said.json
 const FIXES = path.resolve(ROOT, value('fixes') ?? 'scripts/data/profiles-fixes.json');
 /** Reviewed, sourced ES/EN introductions and flag explanations; not histories, photos or flag facts. */
 const EDITORIAL = path.resolve(ROOT, value('editorial') ?? 'scripts/data/profiles-editorial.json');
+/** Remaining manuscript transcriptions: ES/EN prose with provisional references, explicitly pending review. */
+const DRAFTS = path.resolve(ROOT, value('drafts') ?? 'scripts/data/profiles-editorial-drafts.json');
 /** The photograph chosen for the head of the sheet of each country nobody has written of, with what is seen in it. */
 const HEADS = path.resolve(ROOT, value('heads') ?? 'scripts/data/profiles-heads.json');
 /** Further Commons photographs, with bilingual captions, without replacing the one chosen for the head. */
@@ -166,7 +168,7 @@ export const HEAVY = (width) => (width > 1280 ? 420_000 : 300_000);
 const FREE = /^(CC0|CC BY(-SA)? \d|Public domain)/;
 const LANGS = ['es', 'en'];
 /** What is said of a flag that is true of it wherever it is flown: a territory that flies that of its country says the same. */
-const FLAG_FACTS = ['adopted', 'changed', 'ratio', 'colours', 'by'];
+const FLAG_FACTS = ['adopted', 'changed', 'changedKind', 'ratio', 'colours', 'by'];
 
 const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const fail = (id, what) => {
@@ -595,7 +597,8 @@ function checked(id, one) {
     if (one.times?.length) fail(id, 'a text-only flag history must not replace a researched illustrated timeline');
     flagMilestones(id, one.flagHistory);
   }
-  if (flag.status !== undefined && (flag.status !== 'proposal' || !flag.text || !one.sources?.flag?.length)) fail(id, 'an unofficial flag must be identified as a proposal and its explanation must have sources');
+  if (flag.status !== undefined && (!['proposal', 'unofficial'].includes(flag.status) || !flag.text || !one.sources?.flag?.length || flag.adopted !== undefined || flag.changed !== undefined))
+    fail(id, 'a non-official design must be labelled as a proposal or an unofficial symbol, cited and not given an adoption date');
   if (flag.parts !== undefined) {
     if (!Array.isArray(flag.parts)) fail(id, 'the parts of the flag are not a list');
     for (const [i, part] of flag.parts.entries()) {
@@ -612,6 +615,9 @@ function checked(id, one) {
   }
   if (one.history && !one.sources?.history?.length) fail(id, 'a written country history needs its sources');
   if (one.flagHistory && !one.sources?.flagHistory?.length) fail(id, 'a written history of the flags needs its sources');
+  if (one.reviewPending !== undefined && (!one.reviewPending || typeof one.reviewPending !== 'object' || Array.isArray(one.reviewPending) || !Object.keys(one.reviewPending).length ||
+    Object.entries(one.reviewPending).some(([section, pending]) => !['about', 'flag'].includes(section) || pending !== true || !one.sources?.[section]?.length || !(section === 'about' ? one.about : flag.text))))
+    fail(id, 'an editorial draft must name only its authored, cited sections as pending review');
   if (flag.adopted !== undefined && !isDay(flag.adopted)) fail(id, `the day its flag was adopted on is not a day or a year: ${flag.adopted}`);
   // Some revisions are established only to a year. Do not invent a day when accounts disagree;
   // if either date lacks day precision, require a later year rather than guessing the order.
@@ -619,7 +625,9 @@ function checked(id, one) {
     (flag.changed.length === 4 || flag.adopted.length === 4
       ? flag.changed.slice(0, 4) <= flag.adopted.slice(0, 4)
       : flag.changed <= flag.adopted)))
-    fail(id, `its flag is said to be as it is since ${flag.changed}, which is not a day or year after the one it was adopted on`);
+    fail(id, `its flag is said to have changed in ${flag.changed}, which is not a day or year after the one it was adopted on`);
+  if (flag.changedKind !== undefined && (flag.changedKind !== 'shades' || !flag.changed || !flag.text || !one.sources?.flag?.length))
+    fail(id, 'a separately dated shade specification needs a documented change and a sourced flag account');
   if (flag.ratio !== undefined && !/^\d+(\.\d+)?:\d+(\.\d+)?$/.test(flag.ratio)) fail(id, `the proportions of its flag are not two numbers: ${flag.ratio}`);
   if (flag.colours !== undefined && !(LANGS.every((lang) => Array.isArray(flag.colours[lang]) && flag.colours[lang].length >= 2 && flag.colours[lang].every(isText)) && flag.colours.es.length === flag.colours.en.length))
     fail(id, 'the colours of its flag are not named in both languages');
@@ -664,6 +672,9 @@ async function main() {
   if (args.includes('--editorial') && !fs.existsSync(EDITORIAL)) throw new Error(`Missing reviewed editorial file: ${EDITORIAL}`);
   // A test world is invented; its ids must not silently receive the real-world editorial text.
   const { _: _editorial, ...editorial } = (!args.includes('--data') || args.includes('--editorial')) && fs.existsSync(EDITORIAL) ? read(EDITORIAL) : {};
+  if (args.includes('--drafts') && !fs.existsSync(DRAFTS)) throw new Error(`Missing provisional editorial file: ${DRAFTS}`);
+  // Invented test worlds never receive the real-world drafts by accident.
+  const { _: _drafts, ...drafts } = (!args.includes('--data') || args.includes('--drafts')) && fs.existsSync(DRAFTS) ? read(DRAFTS) : {};
   const { _: _what, ...heads } = fs.existsSync(HEADS) ? read(HEADS) : {};
   const { _: _gallery, ...gallery } = fs.existsSync(GALLERY) ? read(GALLERY) : {};
   if (args.includes('--release') && !fs.existsSync(RELEASE)) throw new Error(`The reviewed release gallery is missing: ${RELEASE}`);
@@ -692,6 +703,12 @@ async function main() {
   for (const [id, entry] of Object.entries(editorial)) {
     if (!lands.some((c) => c.id === id)) fail(id, 'editorial text names no country of the game with a flag');
     editorialEntry(id, entry, fixes[id], written);
+  }
+  for (const [id, entry] of Object.entries(drafts)) {
+    if (!lands.some((c) => c.id === id)) fail(id, 'the editorial draft names no country of the game with a flag');
+    // The reviewed layer takes precedence even if somebody later edits one without updating the drafts.
+    editorialEntry(id, entry, laid(fixes[id] ?? {}, editorial[id] ?? {}), written);
+    if (entry.flag && fixes[id]?.flag?.of) fail(id, 'a draft cannot explain a borrowed flag differently');
   }
   for (const id of Object.keys(heads)) if (!lands.some((c) => c.id === id)) throw new Error(`${path.basename(HEADS)} chooses a photograph for «${id}», which is no country of the game with a flag`);
   for (const [id, photos] of Object.entries(gallery)) {
@@ -739,6 +756,14 @@ async function main() {
     if (editorial[id]) {
       if (editorial[id].flag && one.flag?.of) fail(id, 'a borrowed flag cannot have a different editorial explanation');
       one = laid(one, editorial[id]);
+    }
+    if (drafts[id]) {
+      if (drafts[id].flag && one.flag?.of) fail(id, 'a borrowed flag cannot have a different draft explanation');
+      one = laid(one, drafts[id]);
+      one.reviewPending = {
+        ...(drafts[id].about ? { about: true } : {}),
+        ...(drafts[id].flag ? { flag: true } : {}),
+      };
     }
     if (written.includes(id)) {
       const mine = await sheet(path.join(SHEETS, `${id}.json`), commons, index, flags, made);
@@ -799,6 +824,7 @@ async function main() {
       one.flag.text = theirs.flag.text;
       if (theirs.flag.parts) one.flag.parts = theirs.flag.parts;
       one.sources = { ...one.sources, flag: theirs.sources.flag };
+      if (theirs.reviewPending?.flag) one.reviewPending = { ...one.reviewPending, flag: true };
     }
     if (theirs.readFlag) one.readFlag = theirs.readFlag;
     else delete one.readFlag;

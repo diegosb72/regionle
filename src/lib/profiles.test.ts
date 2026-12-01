@@ -18,6 +18,8 @@ import { ARMS as ARMS_PINNED, ARMS_AT as ARMS_PINNED_AT, ARMS_SAID as ARMS_PINNE
 import { ARMS_BOX as ARMS_BOX_SAID, LEAD_MAX as LEAD_MAX_SAID, WIDTHS as WIDTHS_SAID } from '../../scripts/data/profiles.mjs';
 // @ts-expect-error a list of the build, written without types
 import { PHOTOS as PINNED, PHOTOS_AT as PINNED_AT, PHOTOS_SAID as PINNED_SAID } from '../../scripts/data/photos-pinned.mjs';
+// @ts-expect-error a read-only audit script, written without types
+import { inspectArchive, matrixOf } from '../../scripts/data/research-tools/sigma-audit.mjs';
 import { countryFlags, type CreditsFile, type FlagsFile } from './flags';
 import { setLang } from './i18n';
 import { SAME_FLAG } from './pairs';
@@ -60,9 +62,10 @@ const LANDS = INDEX.countries.filter((c) => hasProfile(c)).map((c) => c.id);
 const WRITTEN = files(SOURCES);
 /** Earlier polar accounts, already sourced and unchanged by the pilot. */
 const CURATED = ['AQ', 'BV', 'GS', 'HM', 'TF'] as const;
-/** Editorial additions to generated sheets; AQ was already authored and is intentionally not duplicated. */
+/** Editorial additions to generated sheets; some fill only flag text, not the country's introduction. */
 const { _: EDITORIAL_REASON, ...EDITORIAL } = json<{ _: string } & Record<string, Partial<ProfileFile>>>('scripts/data/profiles-editorial.json');
-const AUTHORED = [...CURATED, ...Object.keys(EDITORIAL)];
+const { _: DRAFT_REASON, ...DRAFTS } = json<{ _: string } & Record<string, Partial<ProfileFile>>>('scripts/data/profiles-editorial-drafts.json');
+const AUTHORED_ABOUT = [...CURATED, ...Object.entries(EDITORIAL).filter(([, entry]) => !!entry.about).map(([id]) => id), ...Object.entries(DRAFTS).filter(([, entry]) => !!entry.about).map(([id]) => id)];
 /** Small batches of Commons galleries, always after the chosen head. */
 const GALLERIED = ['AQ', 'BV', 'GS', 'HM', 'KE', 'TF', 'TZ', 'UG', 'RW', 'BI', 'CD', 'ZM', 'AO', 'NA'] as const;
 /** Commons gallery photographs after the chosen head, with captions/credits checked on each file's page. */
@@ -293,7 +296,7 @@ describe('where a country is', () => {
       expect(y, id).toBeLessThan(200);
       expect(y < 110, id).toBe(north);
     }
-  });
+  }, 30_000); // Multiple projected globes are CPU-heavy; do not mistake a 5 s limit for a failed assertion.
 
   it('is drawn for countries of every kind: across the line where the day changes, at a pole, an island', () => {
     for (const id of ['FJ', 'KI', 'NZ', 'US', 'AQ', 'GL', 'SJ', 'BV', 'PN', 'EH', 'XK', 'PS', 'TF', 'HM', 'UM'].filter(has)) {
@@ -349,9 +352,41 @@ const cleanIn = (said: { es?: string; en?: string } | undefined, what: string) =
 describe('the sheet of every country', () => {
   const sheets = LANDS.map((id) => sheetOf(id));
 
+  it('keeps reviewed accounts distinct from provisional manuscript sections, including inherited flags', () => {
+    expect(DRAFT_REASON).toContain('sin cotejo exhaustivo');
+    expect(Object.keys(DRAFTS)).toHaveLength(160);
+    expect(Object.values(DRAFTS).filter((entry) => !!entry.about)).toHaveLength(160);
+    expect(Object.values(DRAFTS).filter((entry) => !!entry.flag)).toHaveLength(149);
+    for (const id of LANDS) {
+      const sheet = sheetOf(id);
+      const draft = DRAFTS[id];
+      expect(sheet.reviewPending?.about, `${id} intro status`).toBe(draft?.about ? true : undefined);
+      expect(sheet.reviewPending?.flag, `${id} flag status`).toBe(draft?.flag || ['BQ', 'SH'].includes(id) ? true : undefined);
+      for (const [section, text, links] of [
+        ['about', draft?.about, sheet.sources?.about],
+        ['flag', draft?.flag?.text, sheet.sources?.flag],
+      ] as const) {
+        if (!text) continue;
+        expect(section === 'about' ? sheet.about : sheet.flag?.text, `${id} ${section}`).toEqual(text);
+        expect(text.es.length, `${id} ${section}`).toBe(text.en.length);
+        expect(links, `${id} ${section} references`).toEqual(draft?.sources?.[section]);
+        for (const lang of ['es', 'en'] as const) for (const paragraph of text[lang]) clean(paragraph, `${id} ${section} ${lang}`);
+      }
+      expect(sheet.lead, id).toBeUndefined();
+      expect(sheet.flag?.lead, id).toBeUndefined();
+    }
+    for (const [territory, country] of [['BQ', 'NL'], ['SH', 'GB']] as const) {
+      expect(sheetOf(territory).flag?.text).toEqual(sheetOf(country).flag?.text);
+      expect(sheetOf(territory).sources?.flag).toEqual(sheetOf(country).sources?.flag);
+    }
+    expect(sheetOf('ES').reviewPending).toBeUndefined();
+    expect(sheetOf('BR').reviewPending).toBeUndefined();
+    expect(sheetOf('ZA').reviewPending).toBeUndefined(); // Already corrected independently, not imported from the draft.
+  });
+
   it('is of its country, and says only what a sheet says', () => {
-    const known = ['v', 'id', 'official', 'local', 'localLang', 'motto', 'anthem', 'about', 'history', 'sources', 'lead', 'flag', 'times', 'flagHistory', 'timeSource', 'timeNote', 'photos', 'arms', 'read', 'readFlag'];
-    const ofFlag = ['of', 'status', 'adopted', 'changed', 'ratio', 'colours', 'called', 'by', 'drawing', 'text', 'lead', 'parts'];
+    const known = ['v', 'id', 'official', 'local', 'localLang', 'motto', 'anthem', 'sources', 'reviewPending', 'about', 'history', 'lead', 'flag', 'times', 'flagHistory', 'timeSource', 'timeNote', 'photos', 'arms', 'read', 'readFlag'];
+    const ofFlag = ['of', 'status', 'adopted', 'changed', 'changedKind', 'ratio', 'colours', 'called', 'by', 'drawing', 'text', 'lead', 'parts'];
     for (const [i, sheet] of sheets.entries()) {
       expect(sheet.v, LANDS[i]).toBe(1);
       expect(sheet.id).toBe(LANDS[i]);
@@ -359,7 +394,7 @@ describe('the sheet of every country', () => {
       for (const key of Object.keys(sheet.flag ?? {})) expect(ofFlag, `${sheet.id}.flag.${key}`).toContain(key);
       // Brazil alone has a complete hand-written sheet; authored summaries do not invent flag periods or photos.
       if (!WRITTEN.includes(sheet.id)) {
-        if (!AUTHORED.includes(sheet.id)) expect(sheet.about, `${sheet.id}.about`).toBeUndefined();
+        if (!AUTHORED_ABOUT.includes(sheet.id)) expect(sheet.about, `${sheet.id}.about`).toBeUndefined();
         if (TIMELINES[sheet.id]) expect(sheet.times?.length, `${sheet.id}.times`).toBe(TIMELINES[sheet.id].times.length);
         else expect(sheet.times, `${sheet.id}.times`).toBeUndefined();
         expect(sheet.photos?.length ?? 0, `${sheet.id}.photos`).toBeLessThanOrEqual(1 + (GALLERY[sheet.id]?.length ?? 0) + (RELEASE[sheet.id]?.length ?? 0));
@@ -496,6 +531,12 @@ describe('the sheet of every country', () => {
         expect(yearOfDay(flag.adopted)!, id).toBeGreaterThan(1200);
         expect(yearOfDay(flag.adopted)!, id).toBeLessThanOrEqual(2026);
       }
+      if (flag.changedKind !== undefined) {
+        expect(flag.changedKind, id).toBe('shades');
+        expect(flag.changed, id).toBeDefined();
+        expect(flag.text, id).toBeDefined();
+        expect(sheet.sources?.flag?.length, id).toBeGreaterThan(0);
+      }
       if (flag.changed !== undefined) {
         expect(flag.changed.length === 4 || isDay(flag.changed), `${id} ${flag.changed}`).toBe(true);
         expect(flag.adopted, id).toBeDefined();
@@ -526,14 +567,24 @@ describe('the sheet of every country', () => {
     expect(count((s) => s.flag?.colours)).toBeGreaterThanOrEqual(225);
   });
 
-  it('says its flag is as it is since the last earlier flag was lowered, when that catalogue range records a replacement', () => {
+  it('relates a design change to the last catalogue drawing only when that range really dates the change', () => {
     for (const sheet of sheets) {
       if (!sheet.flag?.changed || WRITTEN.includes(sheet.id)) continue;
       // HN's 1949 statute specified today's turquoise and arrangement; the catalogue's 2022–2026
       // range records governments switching between shades, not a new legal national flag.
       if (sheet.id === 'HN') {
-        expect(sheet.flag.changed).toBe('1949-01-26');
+        expect(sheet.flag.changed).toBe('1949'); // Publication was 26 January; commencement was later.
         expect(sheet.timeNote?.en).toContain('not new adoptions of national flags');
+        continue;
+      }
+      // IT's catalogue drawing ends in 2006, but the decree cites a 2004 *shade specification*.
+      // Neither the catalogue range nor the SVG identifies the day those shades took effect.
+      if (sheet.id === 'IT') {
+        expect(sheet.flag).toMatchObject({ adopted: '1946-06-19', changed: '2004', changedKind: 'shades' });
+        expect(sheet.times?.at(-1)).toMatchObject({ now: true, from: 2004 });
+        expect(sheet.timeNote?.en).toContain('2006');
+        expect(sheet.timeNote?.en).toContain('nor are its SVGs certified Pantone samples');
+        expect(sheet.sources?.flag?.some((src) => src.url.includes('dpcm_20060414_precedenze.pdf'))).toBe(true);
         continue;
       }
       const lowered = (FLAGS.past?.[sheet.id] ?? []).map((row) => row[3]);
@@ -575,8 +626,9 @@ describe('the sheet of every country', () => {
       expect(mine.read, id).not.toEqual(theirs.read);
     }
     expect(sheetOf('RE').flag).toMatchObject({ of: 'FR', adopted: '1794-02-15', ratio: '2:3' });
-    // One with a flag of its own says nothing of whose it is: New Caledonia flies the Kanak flag beside the French.
-    expect(sheetOf('NC').flag).toMatchObject({ adopted: '2010', ratio: '1:2' });
+    // The game draws the FLNKS symbol, which is not a legally adopted territorial flag.
+    expect(sheetOf('NC').flag).toMatchObject({ status: 'unofficial', ratio: '1:2' });
+    expect(sheetOf('NC').flag?.adopted).toBeUndefined();
     expect(sheetOf('NC').flag?.of).toBeUndefined();
     expect(sheetOf('NC').readFlag?.en).toBe('https://en.wikipedia.org/wiki/Flags_of_New_Caledonia');
   });
@@ -594,7 +646,7 @@ describe('the sheet of every country', () => {
     }
   });
 
-  it('tells how Wikipedia begins to tell of the country and of its flag, where nobody has written of them: shortened, clean, and each with its page', () => {
+  it('never shows Wikipedia excerpts alongside authored country and flag text, retaining both reference links', () => {
     const count = { about: { es: 0, en: 0 }, flag: { es: 0, en: 0 } };
     /** A text of Wikipedia as a sheet may show it: a few paragraphs of whole sentences, with nothing of what plain text leaves behind. */
     const told = (lead: ProfileFile['lead'], links: { es?: string; en?: string } | undefined, max: number, what: string, n: { es: number; en: number }) => {
@@ -632,13 +684,18 @@ describe('the sheet of every country', () => {
       if (sheet.flag?.text) expect(sheet.flag.lead, sheet.id).toBeUndefined();
     }
     for (const id of WRITTEN) expect([sheetOf(id).lead, sheetOf(id).flag?.lead], id).toEqual([undefined, undefined]);
-    // Most flags retain Wikipedia excerpts; a sourced account (including one inherited by a territory)
-    // replaces its old excerpt. Count the published prose, not only its original author, to preserve coverage.
-    expect(count.about).toEqual({ es: sheets.length - WRITTEN.length - AUTHORED.length, en: sheets.length - WRITTEN.length - AUTHORED.length });
-    expect(count.flag.es + sheets.filter((s) => s.flag?.text?.es?.length).length).toBeGreaterThanOrEqual(235);
-    expect(count.flag.en + sheets.filter((s) => s.flag?.text?.en?.length).length).toBeGreaterThanOrEqual(238);
+    // Every displayed introduction and flag account is now original ES/EN prose, rather than a Wikipedia
+    // quotation. Manuscript-derived accounts carry a separate pending-review marker; their references are provisional.
+    expect(AUTHORED_ABOUT).toHaveLength(248);
+    expect(count.about).toEqual({ es: 0, en: 0 });
+    expect(count.flag).toEqual({ es: 0, en: 0 });
+    expect(sheets.filter((sheet) => !!sheet.about)).toHaveLength(249);
+    expect(sheets.filter((sheet) => !!sheet.flag?.text)).toHaveLength(249);
+    expect(sheets.filter((sheet) => !!sheet.flag?.lead)).toHaveLength(0);
+    expect(sheets.filter((sheet) => !!sheet.reviewPending?.about)).toHaveLength(160);
+    expect(sheets.filter((sheet) => !!sheet.reviewPending?.flag)).toHaveLength(151);
     expect(sheetOf('ST').flag?.lead).toBeUndefined(); // Contradictory exact adoption dates in the two languages.
-    expect(sheetOf('TK').flag?.lead?.es).toBeUndefined(); // The old Spanish lead still says official approval is pending.
+    expect(sheetOf('TK').flag?.lead).toBeUndefined(); // The old Spanish lead said official approval was still pending.
     expect(LEAD_MAX).toEqual({ about: 640, flag: 480 });
   });
 
@@ -647,21 +704,25 @@ describe('the sheet of every country', () => {
     expect(sheetOf('RE').flag?.lead).toBeUndefined();
     expect(sheetOf('RE').flag?.text).toEqual(sheetOf('FR').flag?.text); // Inherits the sourced national account.
     expect(sheetOf('RE').sources?.flag).toEqual(sheetOf('FR').sources?.flag);
-    expect(sheetOf('RE').lead?.es?.[0]).toMatch(/^Reunión /);
-    // The sheet of Palestine is that of the State, and so is the page its text is from: not that of the region.
+    expect(sheetOf('RE').lead).toBeUndefined();
+    expect(sheetOf('RE').about?.es[0]).toMatch(/^Reunión /);
+    expect(sheetOf('RE').reviewPending).toEqual({ about: true });
+    // Palestine's encyclopedia links are retained, but its new territorial account is original and cited.
     expect(sheetOf('PS').read).toEqual({ es: 'https://es.wikipedia.org/wiki/Palestina', en: 'https://en.wikipedia.org/wiki/Palestine' });
-    expect(sheetOf('PS').lead?.es?.[0]).toMatch(/^Palestina, oficialmente Estado de Palestina, es un país/);
-    expect(sheetOf('PS').lead?.en?.[0]).toMatch(/^Palestine, officially the State of Palestine, is a country/);
+    expect(sheetOf('PS').lead).toBeUndefined();
+    expect(sheetOf('PS').about?.es[0]).toMatch(/^Palestina se refiere a las comunidades y al Estado proclamado/);
+    expect(sheetOf('PS').about?.en[0]).toMatch(/^Palestine refers to Palestinian communities and the state proclaimed/);
+    expect(sheetOf('PS').sources?.about?.length).toBeGreaterThan(0);
     // Neither Wikipedia flag lead explains the particular Bartram proposal as accurately as the sourced account.
     expect(sheetOf('AQ').flag?.lead).toBeUndefined();
     expect(sheetOf('AQ').lead).toBeUndefined();
     expect(sheetOf('AQ').flag?.text?.en[0]).toContain('not the Antarctic Treaty emblem');
-    // Misleading dates or colours in the source are hidden rather than attributed to it after rewriting.
-    for (const id of ['GQ', 'RW']) expect(Object.keys(sheetOf(id).flag?.lead ?? {})).toEqual(['en']);
+    // Formerly one-sided Wikipedia extracts give way to sourced accounts in both languages.
+    for (const id of ['AF', 'GQ', 'HN', 'LV', 'RW', 'TK']) expect(sheetOf(id).flag?.lead, id).toBeUndefined();
     expect(sheetOf('JE').flag?.lead).toBeUndefined(); // The full bilingual account replaces both excerpts.
     expect(sheetOf('JE').flag?.text).toEqual(EDITORIAL.JE.flag?.text);
-    expect(Object.keys(sheetOf('HN').flag?.lead ?? {})).toEqual(['es']);
-    expect(sheetOf('RS').flag?.lead?.es).toHaveLength(1); // No unverified pre-uprising delegation to Russia.
+    expect(sheetOf('RS').flag?.lead).toBeUndefined(); // Original text supersedes the clipped Wikipedia excerpt.
+    expect(sheetOf('RS').flag?.text?.es.join(' ')).not.toMatch(/delegación.*Rusia/i); // No unverified delegation.
     expect(sheetOf('TN').flag?.lead).toBeUndefined();
   });
 
@@ -669,13 +730,18 @@ describe('the sheet of every country', () => {
     const first = (id: string, lang: 'es' | 'en') => sheetOf(id).lead?.[lang]?.[0] ?? '';
     expect(first('ES', 'es')).toBe(''); // An original introduction replaces the Wikipedia excerpt.
     expect(first('ES', 'en')).toBe('');
-    expect(first('IT', 'es')).toMatch(/^Italia, oficialmente la República Italiana, es un país soberano /);
-    expect(first('JP', 'es')).toMatch(/^Japón es un país insular /);
-    expect(first('QA', 'es')).toMatch(/^Catar, cuyo nombre oficial es Estado de Catar, es un Estado soberano /);
+    expect(first('IT', 'es')).toBe(''); // Its cited introduction now replaces the old excerpt.
+    expect(sheetOf('IT').about?.es[0]).toMatch(/^Italia se extiende /);
+    expect(first('JP', 'es')).toBe(''); // Sigma's sourced bilingual introduction replaces Wikipedia.
+    expect(sheetOf('JP').about?.es[0]).toMatch(/^Japón es un archipiélago /);
+    expect(first('QA', 'es')).toBe(''); // Chepin T3 replaces the excerpt with sourced prose.
+    expect(sheetOf('QA').about?.es[0]).toMatch(/^Catar es una península del golfo Pérsico/);
     expect(first('GI', 'en')).toBe(''); // A sourced introduction replaces the older Wikipedia excerpt.
     expect(sheetOf('GI').about?.en?.[0]).toMatch(/^Gibraltar occupies a narrow rocky peninsula /);
-    expect(first('NR', 'en')).toMatch(/^Nauru, also known by its native name Naoero and officially as the Republic of Naoero, is an island country /);
-    expect(sheetOf('IT').flag?.lead?.es?.[0]).toMatch(/^La bandera de Italia es una tricolor /);
+    expect(first('NR', 'en')).toBe(''); // The old excerpt asserted a misleading population superlative.
+    expect(sheetOf('NR').about?.en[0]).toMatch(/^Nauru is a small island republic /);
+    expect(sheetOf('IT').flag?.lead).toBeUndefined();
+    expect(sheetOf('IT').flag?.text?.es[0]).toMatch(/^La bandera republicana /);
     expect(sheetOf('ES').flag?.lead).toBeUndefined();
     expect(sheetOf('LK').flag?.lead).toBeUndefined(); // No stale «teal» Wiki excerpt remains.
   });
@@ -723,7 +789,7 @@ describe('reviewed histories of all 249 countries and their flags', () => {
         expect(new URL(source.url).protocol, id).toBe('https:');
       }
       for (const source of story.historySources ?? []) expect(sheet.sources?.history, id).toContainEqual(source);
-      if (WRITTEN.includes(id) || AUTHORED.includes(id)) expect(sheet.about, id).toBeDefined();
+      if (WRITTEN.includes(id) || AUTHORED_ABOUT.includes(id)) expect(sheet.about, id).toBeDefined();
       else expect(sheet.about, id).toBeUndefined();
     }
     expect(sheetOf('BR').times).toHaveLength(6);
@@ -762,7 +828,7 @@ describe('reviewed histories of all 249 countries and their flags', () => {
     expect(sheetOf('AQ').flagHistory?.some((event) => event.status === 'proposal')).toBe(true);
     expect(sheetOf('SH').flag?.of).toBe('GB');
     expect(sheetOf('SH').flagHistory?.[1].text.en).toContain('Saint Helena');
-    expect(sheetOf('ST').flagHistory?.[0].text.es).toContain('fuentes difieren');
+    expect(sheetOf('ST').flagHistory?.[0].text.es).toContain('no acreditan un único acto legal');
     expect(sheetOf('TK').flagHistory?.at(-1)?.text.en).toContain('royal licence');
   });
 });
@@ -910,6 +976,829 @@ describe('Chepin’s complete first T1 batch', () => {
     expect(sheetOf('FR').times?.[4]).toMatchObject({ past: [1974, 2020], from: 1976 });
     expect(sheetOf('HR').flag?.adopted).toBe('1990-12-21');
     expect(sheetOf('GI').flagHistory?.[0].text.en).toContain('does not mean the flag was adopted in 1502');
+  });
+});
+
+describe('Sigma T1: independently checked AT and AX, without importing their manuscripts', () => {
+  it('keeps two researched bilingual revisions and only links sources actually opened in this review', () => {
+    for (const id of ['AT', 'AX']) {
+      const reviewed = fs.readFileSync(path.join(ROOT, `scripts/data/profiles-research/${id}.md`), 'utf8');
+      const original = fs.readFileSync(path.join(ROOT, `scripts/data/profiles-research/sigma-uploads/batch-01/${id}.md`), 'utf8');
+      const sheet = sheetOf(id);
+      const entry = EDITORIAL[id];
+      expect(reviewed, id).toContain('revisión parcial');
+      expect(original, id).toContain('2026-11-29'); // Declared by the attachment, NOT certified as an access date.
+      expect(reviewed, id).toContain('no registrada');
+      expect(entry.about?.es, id).toHaveLength(2);
+      expect(entry.about?.en, id).toHaveLength(2);
+      expect(entry.flag?.text?.es, id).toHaveLength(2);
+      expect(entry.flag?.text?.en, id).toHaveLength(2);
+      expect(sheet.about, id).toEqual(entry.about);
+      expect(sheet.flag?.text, id).toEqual(entry.flag?.text);
+      expect(sheet.flag?.parts, id).toEqual(entry.flag?.parts);
+      expect(sheet.sources?.about, id).toEqual(entry.sources?.about);
+      expect(sheet.sources?.flag, id).toEqual(entry.sources?.flag);
+      expect(sheet.lead, id).toBeUndefined();
+      expect(sheet.flag?.lead, id).toBeUndefined();
+      expect(sheet.flag?.text?.es[0], id).toContain('4:3'); // Standard icons, not the legal ratios.
+      expect(sheet.flag?.text?.en[0], id).toContain('4:3');
+      expect(fs.readFileSync(path.join(ROOT, 'node_modules/flag-icons/flags/4x3', `${id.toLowerCase()}.svg`), 'utf8')).toContain('viewBox="0 0 640 480"');
+      expect(sheet.history, id).toEqual(HISTORIES[id].history);
+      expect(sheet.sources?.history, id).toEqual(expect.arrayContaining(HISTORIES[id].historySources ?? []));
+    }
+    const aland = sheetOf('AX');
+    expect(aland.sources?.flag?.some((source) => source.url.includes('regeringen.ax'))).toBe(false); // Not opened directly.
+    expect(aland.sources?.flagHistory?.some((source) => source.url.includes('regeringen.ax'))).toBe(false);
+  });
+
+  it('does not mistake medieval arms for a national flag or a 1918 plan for a successful hoisting', () => {
+    const austria = sheetOf('AT');
+    expect(austria.flag).toMatchObject({ adopted: '1945-05-01', ratio: '2:3' });
+    expect(austria.about?.en[1]).toContain('does not mean');
+    expect(austria.flag?.text?.en[0]).toContain('not for every civilian flag');
+    expect(austria.timeSource).toBe(TIMELINES.AT.source);
+    expect(austria.times).toMatchObject([
+      { past: [1804, 1867], from: 1804, to: 1918 },
+      { now: true, from: 1945, when: { en: '1918–1938 and since 1945' } },
+    ]);
+    expect(austria.timeNote?.en).toContain('not a single modern national flag');
+    expect(austria.photos).toHaveLength(7);
+    expect(austria.photos?.find((p) => p.title === 'Winter snow in Kitzbühel.jpg')).toMatchObject({
+      es: 'Una calle nevada de Austria', en: 'A snow-covered street in Austria', by: 'Valerii Tkachenko', licence: 'CC BY 2.0',
+    });
+    expect(austria.photos?.find((p) => p.title === 'Catedral de San Esteban, Viena, Austria, 2020-01-31, DD 84.jpg')).toMatchObject({
+      by: 'Diego Delso', byUrl: 'https://delso.photo/', licence: 'CC BY-SA 4.0',
+    });
+  });
+
+  it('distinguishes Åland’s unofficial triband, right to a flag, first hoisting and act', () => {
+    const aland = sheetOf('AX');
+    expect(aland.flag).toMatchObject({ adopted: '1954', ratio: '17:26' });
+    expect(aland.flag?.text?.en[1]).toContain('3 April 1954');
+    expect(aland.flag?.text?.en[1]).toContain('7 April');
+    expect(aland.flag?.text?.en[1]).toContain('proposed 1992 legislation');
+    expect(aland.flagHistory?.map((event) => event.year)).toEqual([1922, 1952, 1954]);
+    expect(aland.flagHistory?.[0].status).toBe('unofficial');
+    expect(aland.flagHistory?.[0].text.en).toContain('1935');
+    expect(aland.sources?.flagHistory).toEqual(expect.arrayContaining(HISTORIES.AX.flagHistorySources ?? []));
+    expect(FLAGS.past?.AX).toBeUndefined(); // No historical SVG inserted without rights and provenance.
+    expect(aland.photos).toHaveLength(4);
+    expect(aland.photos?.find((p) => p.title === 'Jomala church 2 retouched.jpg')).toMatchObject({
+      by: 'MrFinland / AlMare (retoque)', licence: 'CC BY-SA 3.0',
+    });
+  });
+});
+
+describe('Sigma’s 15 uploads: local audit, not historical approval', () => {
+  it('retains the 283 archived bytes, correct ownership, future-dated access claims and a reproducible review matrix', () => {
+    const audit = inspectArchive() as {
+      entries: { rel: string; sha: string; kind: string }[];
+      byCode: Map<string, { urls: string[]; dates: (string | null)[]; photoClaim: number | null; photos: number }>;
+      counts: { total: number }[];
+    };
+    const manifest = fs.readFileSync(path.join(ROOT, 'scripts/data/profiles-research/sigma-uploads/MANIFEST-LOCAL-SHA256.txt'), 'utf8');
+    const matrix = fs.readFileSync(path.join(ROOT, 'scripts/data/profiles-research/sigma-uploads/MATRIZ-DE-COTEJO.md'), 'utf8');
+    expect(audit.entries).toHaveLength(283);
+    expect(audit.entries.filter((row) => row.kind === 'aux')).toHaveLength(34);
+    expect(audit.byCode.size).toBe(249);
+    expect(manifest).toBe(audit.entries.map(({ rel, sha }) => `${sha}  ${rel}`).join('\n') + '\n');
+    for (const { rel, sha } of audit.entries) {
+      const bytes = fs.readFileSync(path.join(ROOT, 'scripts/data/profiles-research/sigma-uploads', rel));
+      expect(createHash('sha256').update(bytes).digest('hex'), rel).toBe(sha);
+    }
+    expect(matrix).toBe(matrixOf(audit));
+    const { pilot, rounds } = json<{ pilot: { user: string[]; agent: string[] }; rounds: { user: string[]; agent: string[] }[] }>('scripts/data/profiles-completion-batches.json');
+    const sigma = [...pilot.user, ...rounds.flatMap((round) => round.user)];
+    expect(sigma).toHaveLength(124);
+    expect(sigma.filter((id) => pilot.agent.includes(id) || rounds.some((round) => round.agent.includes(id)))).toEqual([]);
+    expect(sigma.flatMap((id) => audit.byCode.get(id)!.dates)).toHaveLength(451);
+    for (const id of sigma) {
+      const row = audit.byCode.get(id)!;
+      expect(row.dates, id).toHaveLength(row.urls.length);
+      expect(row.dates.every((date) => date === '2026-11-29'), id).toBe(true); // Future as of 15 November 2026.
+    }
+    expect(sigma.filter((id) => { const row = audit.byCode.get(id)!; return row.photoClaim !== null && row.photoClaim !== row.photos; })).toHaveLength(10);
+    expect(matrix).toContain('Los otros 110 aún no se han integrado selectivamente desde sus borradores');
+    for (const id of ['AT', 'AX', 'BE', 'BG', 'CH', 'FI', 'IE', 'IT', 'LU']) {
+      expect(matrix, id).toContain(`[Revisión parcial](../${id}.md)`);
+    }
+    expect(matrix).toContain('no del ZIP de GitHub');
+  });
+
+  it('keeps BE’s only supported changes local and its constitutional ratio and adoption claims cautious', () => {
+    const sheet = sheetOf('BE');
+    const entry = EDITORIAL.BE;
+    const research = fs.readFileSync(path.join(ROOT, 'scripts/data/profiles-research/BE.md'), 'utf8');
+    expect(research).toContain('parcial');
+    expect(sheet.about).toEqual(entry.about);
+    expect(sheet.flag?.text).toEqual(entry.flag?.text);
+    expect(sheet.flag?.parts).toEqual(entry.flag?.parts);
+    expect(sheet.sources?.about).toEqual(entry.sources?.about);
+    expect(sheet.sources?.flag).toEqual(entry.sources?.flag);
+    expect(sheet.sources?.history).toEqual(expect.arrayContaining(HISTORIES.BE.historySources ?? []));
+    expect(sheet.sources?.flagHistory).toEqual(expect.arrayContaining(HISTORIES.BE.flagHistorySources ?? []));
+    expect(sheet.flag).toMatchObject({ adopted: '1831', ratio: '13:15' });
+    expect(sheet.flag?.text?.es[0]).toContain('artículo 193');
+    expect(sheet.flag?.text?.en[1]).toContain('4:3');
+    expect(sheet.flag?.text?.en.join(' ')).not.toContain('constitutional ratio');
+    expect(sheet.flagHistory?.map((event) => event.year)).toEqual([1830, 1831]);
+    expect(sheet.lead).toBeUndefined();
+    expect(sheet.flag?.lead).toBeUndefined();
+    expect(sheet.photos).toHaveLength(8);
+    expect(sheet.photos?.[0]).toMatchObject({ file: 'ab8ec3a93d', by: 'Diego Delso', byUrl: 'https://delso.photo/', licence: 'CC BY-SA 4.0' });
+    // The eight Commons file pages were checked individually; keep their existing author and licence attached to each WebP.
+    expect(sheet.photos?.map(({ file, by, licence }) => [file, by, licence])).toEqual([
+      ['ab8ec3a93d', 'Diego Delso', 'CC BY-SA 4.0'],
+      ['856e589c33', 'Trougnouf (Benoit Brummer)', 'CC BY 4.0'],
+      ['627845ae04', 'EmDee', 'CC BY-SA 4.0'],
+      ['979a5f9b7e', 'Akinom', 'Public domain'],
+      ['65baa56253', 'Jean-Pol GRANDMONT', 'CC BY 3.0'],
+      ['8ad2fe4305', 'Fred Romero from Paris, France', 'CC BY 2.0'],
+      ['2549ddf96a', 'Stemgée, Daan', 'CC BY 4.0'],
+      ['03442627ed', 'William Murphy from Dublin, Ireland', 'CC BY-SA 2.0'],
+    ]);
+    expect(fs.readFileSync(path.join(ROOT, 'docs/flags/be.svg'), 'utf8')).toContain('viewBox="0 0 640 480"');
+  });
+
+  it('blocks TF’s claim that the game draws France rather than the TAAF emblem', () => {
+    const original = fs.readFileSync(path.join(ROOT, 'scripts/data/profiles-research/sigma-uploads/batch-11/TF.md'), 'utf8');
+    const review = fs.readFileSync(path.join(ROOT, 'scripts/data/profiles-research/TF.md'), 'utf8');
+    const tf = fs.readFileSync(path.join(ROOT, 'docs/flags/tf.svg'), 'utf8');
+    const fr = fs.readFileSync(path.join(ROOT, 'docs/flags/fr.svg'), 'utf8');
+    expect(original).toContain('**bandera de Francia**');
+    expect(review).toContain('sin integrar');
+    const sheet = sheetOf('TF');
+    expect(sheet.flag?.of).toBeUndefined();
+    expect(sheet.flag?.text?.en[0]).toContain('TAAF monogram');
+    // These seven Commons credits were compared separately, not inferred from the manuscript's blanket approval.
+    expect(sheet.photos?.map(({ file, by, licence }) => [file, by, licence])).toEqual([
+      ['270696928b', 'Cousin jf', 'CC BY-SA 4.0'],
+      ['db364ec3cb', 'franek2', 'CC BY-SA 3.0'],
+      ['6e7f24b9b6', 'franek2', 'CC BY-SA 3.0'],
+      ['921d07fe15', 'franek2', 'CC BY-SA 3.0'],
+      ['876c2dc8d9', 'Antoine Lamielle', 'CC BY-SA 4.0'],
+      ['4b11e656cf', 'Antoine Lamielle', 'CC BY-SA 4.0'],
+      ['32e32972e0', 'NASA Earth Observatory', 'Public domain'],
+    ]);
+    expect(tf).toContain('flag-icons-tf');
+    expect(tf).not.toBe(fr);
+  });
+});
+
+describe('Chepin’s second T2 batch', () => {
+  const ids = ['NO', 'PT', 'RO', 'RS', 'SE', 'SM', 'UA', 'VA', 'AM', 'BN', 'BT', 'CX', 'GE', 'ID', 'IL', 'IN', 'IQ'] as const;
+  const photoCount: Record<(typeof ids)[number], number> = {
+    NO: 8, PT: 8, RO: 6, RS: 8, SE: 8, SM: 6, UA: 8, VA: 8, AM: 7,
+    BN: 3, BT: 7, CX: 4, GE: 8, ID: 7, IL: 7, IN: 8, IQ: 5,
+  };
+  const illustrated: Record<string, number> = { PT: 5, RO: 6, RS: 6, UA: 4, IN: 2, IQ: 6 };
+  const milestones: Record<string, number> = { NO: 4, SE: 2, SM: 1, VA: 3, AM: 2, BN: 2, BT: 5, CX: 2, GE: 1, ID: 1, IL: 2 };
+
+  it('preserves the existing gallery and flag succession while publishing cited bilingual prose for all seventeen', () => {
+    const { rounds } = json<{ rounds: { agent: string[]; user: string[] }[] }>('scripts/data/profiles-completion-batches.json');
+    expect(ids).toEqual(rounds[1].agent);
+    expect(ids.filter((id) => rounds[1].user.includes(id))).toEqual([]); // A Sigma delivery is separate.
+    for (const id of ids) {
+      const research = fs.readFileSync(path.join(ROOT, `scripts/data/profiles-research/${id}.md`), 'utf8');
+      const sheet = sheetOf(id);
+      const entry = EDITORIAL[id];
+      const story = HISTORIES[id];
+      expect(research, id).toContain('**Tanda:** T2');
+      expect(research, id).toContain('**Responsable:** Chepin');
+      expect(entry?.about?.es, id).toHaveLength(2);
+      expect(entry?.about?.en, id).toHaveLength(2);
+      expect(entry?.flag?.text?.es, id).toHaveLength(2);
+      expect(entry?.flag?.text?.en, id).toHaveLength(2);
+      expect(sheet.about, id).toEqual(entry.about);
+      expect(sheet.flag?.text, id).toEqual(entry.flag?.text);
+      expect(sheet.flag?.parts, id).toEqual(entry.flag?.parts);
+      expect(sheet.lead, id).toBeUndefined();
+      expect(sheet.flag?.lead, id).toBeUndefined();
+      expect(sheet.history, id).toEqual(story.history);
+      expect(sheet.sources?.about, id).toEqual(entry.sources?.about);
+      expect(sheet.sources?.flag, id).toEqual(entry.sources?.flag);
+      expect(sheet.sources?.history, id).toEqual(expect.arrayContaining(story.historySources ?? []));
+      for (const lang of ['es', 'en'] as const) {
+        for (const paragraph of entry.about![lang]!) expect(research, `${id} ${lang} intro`).toContain(paragraph);
+        for (const paragraph of entry.flag!.text![lang]!) expect(research, `${id} ${lang} flag`).toContain(paragraph);
+      }
+      const citations = [...(entry.sources?.about ?? []), ...(entry.sources?.flag ?? []), ...(story.historySources ?? []), ...(story.flagHistorySources ?? [])];
+      if (TIMELINES[id]) expect(research, id).toContain(TIMELINES[id].source);
+      for (const source of citations) {
+        expect(source.url, id).toMatch(/^https:\/\/[^\s]+$/);
+        expect(research, `${id} ${source.url}`).toContain(source.url);
+      }
+      expect(sheet.photos, id).toHaveLength(photoCount[id]);
+      for (const photo of sheet.photos ?? []) {
+        expect(photo.title && photo.by && photo.licence && photo.es && photo.en, id).toBeTruthy();
+        expect(photo.sizes.every((size) => fs.existsSync(path.join(ROOT, PICTURES, `${photo.file}-${size}.webp`))), id).toBe(true);
+      }
+      if (illustrated[id]) {
+        expect(sheet.times, id).toHaveLength(illustrated[id]);
+        expect(sheet.flagHistory, id).toBeUndefined();
+        expect(sheet.timeSource, id).toBe(TIMELINES[id].source);
+        expect(sheet.times?.map(({ picture: _picture, ...time }) => time), id)
+          .toEqual(TIMELINES[id].times.map(({ picture: _picture, ...time }) => time));
+      } else {
+        expect(sheet.times, id).toBeUndefined();
+        expect(sheet.flagHistory, id).toHaveLength(milestones[id]);
+        expect(sheet.flagHistory, id).toEqual(story.flagHistory);
+        expect(sheet.sources?.flagHistory, id).toEqual(expect.arrayContaining(story.flagHistorySources ?? []));
+      }
+    }
+  });
+
+  it('keeps dates and kinds of flags distinct without changing technical image identifiers', () => {
+    expect(sheetOf('PT').flag?.adopted).toBe('1911-06-19'); // Ratification, not the 30 June specification.
+    expect(sheetOf('RS').flag).toMatchObject({ adopted: '2004-08-17', changed: '2010-11-23' });
+    expect(sheetOf('SM').flag?.adopted).toBe('2011-08-09'); // Effective after publication.
+    expect(sheetOf('VA').flag?.adopted).toBe('1929'); // The first raising was on 8 June, not adoption on 7 June.
+    expect(sheetOf('IQ').flag?.adopted).toBe('2008'); // 22 January was a vote, not a proved effective date.
+    expect(sheetOf('BT').flag?.adopted).toBeUndefined(); // FIAV does not establish an adoption in 1969.
+    for (const id of ['AM', 'IN']) expect(sheetOf(id).flag?.by, id).toBeUndefined();
+    expect(sheetOf('IN').times?.[0]).toMatchObject({ past: [1858, 1947], from: 1880, to: 1947 });
+    expect(sheetOf('IN').timeNote?.en).toContain('colonial Red Ensign');
+    expect(sheetOf('RO').times?.[1].text.en).toContain('actual flying is unverified');
+    expect(sheetOf('UA').times?.[0].text.en).toContain('variations in stripe order');
+    expect(sheetOf('CX').flagHistory?.[1].text.en).toContain('territorial');
+    expect(sheetOf('ID').flag?.parts?.[0].en[1]).toContain('courage'); // Law 24/2009 elucidation.
+    for (const id of ['BV', 'SJ']) {
+      expect(sheetOf(id).flag?.text, id).toEqual(sheetOf('NO').flag?.text);
+      expect(sheetOf(id).sources?.flag, id).toEqual(sheetOf('NO').sources?.flag);
+    }
+  });
+});
+
+describe('Chepin’s third T3 batch, still local for review', () => {
+  const ids = ['KH', 'KP', 'LB', 'MN', 'MO', 'MY', 'OM', 'PK', 'PS', 'QA', 'SA', 'SY', 'TL', 'TM', 'TW', 'UZ', 'YE'] as const;
+  const illustrated: Record<string, number> = { KH: 6, MN: 2, MY: 2, SA: 3, SY: 6, TM: 4, TW: 2, YE: 4 };
+  const milestones: Record<string, number> = { KP: 2, LB: 2, MO: 2, OM: 3, PK: 1, PS: 6, QA: 4, TL: 2, UZ: 1 };
+  const photoCount: Record<(typeof ids)[number], number> = {
+    KH: 8, KP: 8, LB: 8, MN: 8, MO: 4, MY: 5, OM: 6, PK: 7, PS: 8,
+    QA: 8, SA: 8, SY: 8, TL: 4, TM: 6, TW: 8, UZ: 8, YE: 8,
+  };
+
+  it('preserves all seventeen galleries and publishes only cited bilingual accounts and reviewed flag events', () => {
+    const { rounds } = json<{ rounds: { agent: string[]; user: string[] }[] }>('scripts/data/profiles-completion-batches.json');
+    expect(ids).toEqual(rounds[2].agent);
+    expect(ids.every((id) => !rounds[2].user.includes(id))).toBe(true);
+    for (const id of ids) {
+      const research = fs.readFileSync(path.join(ROOT, `scripts/data/profiles-research/${id}.md`), 'utf8');
+      const sheet = sheetOf(id), entry = EDITORIAL[id], story = HISTORIES[id];
+      expect(research, id).toContain('**Tanda:** Chepin T3');
+      expect(research, id).toContain('**Responsable:** Chepin');
+      expect(entry.about?.es, id).toHaveLength(2);
+      expect(entry.about?.en, id).toHaveLength(2);
+      expect(entry.flag?.text?.es, id).toHaveLength(2);
+      expect(entry.flag?.text?.en, id).toHaveLength(2);
+      expect(sheet.about, id).toEqual(entry.about);
+      expect(sheet.flag?.text, id).toEqual(entry.flag?.text);
+      expect(sheet.flag?.parts, id).toEqual(entry.flag?.parts);
+      expect(sheet.lead, id).toBeUndefined();
+      expect(sheet.flag?.lead, id).toBeUndefined();
+      expect(sheet.history, id).toEqual(story.history);
+      expect(sheet.sources?.about, id).toEqual(entry.sources?.about);
+      expect(sheet.sources?.flag, id).toEqual(entry.sources?.flag);
+      for (const lang of ['es', 'en'] as const) {
+        for (const paragraph of entry.about![lang]!) expect(research, `${id} ${lang} intro`).toContain(paragraph);
+        for (const paragraph of entry.flag!.text![lang]!) expect(research, `${id} ${lang} flag`).toContain(paragraph);
+      }
+      for (const source of [...(entry.sources?.about ?? []), ...(entry.sources?.flag ?? [])]) {
+        expect(source.url, id).toMatch(/^https:\/\/[^\s]+$/);
+        expect(research, `${id} ${source.url}`).toContain(source.url);
+      }
+      expect(sheet.photos, id).toHaveLength(photoCount[id]);
+      for (const photo of sheet.photos ?? []) {
+        expect(photo.title && photo.by && photo.licence && photo.es && photo.en, id).toBeTruthy();
+        expect(photo.sizes.every((size) => fs.existsSync(path.join(ROOT, PICTURES, `${photo.file}-${size}.webp`))), id).toBe(true);
+      }
+      if (illustrated[id]) {
+        expect(sheet.times, id).toHaveLength(illustrated[id]);
+        expect(sheet.flagHistory, id).toBeUndefined();
+        expect(sheet.timeSource, id).toBe(TIMELINES[id].source);
+        expect(research, id).toContain(TIMELINES[id].source);
+        expect(sheet.times?.map(({ picture: _picture, ...time }) => time), id)
+          .toEqual(TIMELINES[id].times.map(({ picture: _picture, ...time }) => time));
+      } else {
+        expect(sheet.times, id).toBeUndefined();
+        expect(sheet.flagHistory, id).toHaveLength(milestones[id]);
+        expect(sheet.flagHistory, id).toEqual(story.flagHistory);
+        expect(sheet.sources?.flagHistory, id).toEqual(expect.arrayContaining(story.flagHistorySources ?? []));
+      }
+    }
+  });
+
+  it('keeps design, use, legal change and territorial status distinct', () => {
+    expect(sheetOf('KH').flag?.adopted).toBe('1948'); // Design, before readoption in 1993.
+    expect(sheetOf('KP').flag?.changed).toBe('2026'); // Proportions published in 2026, not first adoption.
+    expect(sheetOf('MN').flag?.changed).toBeUndefined(); // A technical standard is not a new flag.
+    expect(sheetOf('MO').flagHistory?.[1].year).toBe(1999); // Regional design approved in 1993.
+    expect(sheetOf('OM').history?.es[0]).toContain('nunca fue colonia británica');
+    expect(sheetOf('OM').history?.en[0]).toContain('never a British colony');
+    expect(sheetOf('OM').flag?.ratio).toBe('4:7');
+    expect(sheetOf('PS').flag?.adopted).toBe('1964-12-01');
+    expect(sheetOf('QA').flag).toMatchObject({ adopted: '1960', ratio: '11:28' });
+    expect(sheetOf('QA').flag?.by).toBeUndefined();
+    expect(sheetOf('SY').flag?.adopted).toBe('2025-03-13');
+    expect(sheetOf('TL').flagHistory?.[1].year).toBe(2002); // Restoration, not new design.
+    expect(sheetOf('TM').flag).toMatchObject({ adopted: '1992-02-19', changed: '2001-01-24', ratio: '2:3' });
+    expect(sheetOf('TM').timeSource).toBe('https://www.crwflags.com/fotw/flags/tm.html');
+    expect(sheetOf('TM').times?.at(-1)?.text.es).not.toContain('pasó de la proporción 1:2');
+    expect(sheetOf('TW').flag?.adopted).toBe('1928-12-17');
+  });
+});
+
+describe('Chepin’s corrected blockers, staged locally for review', () => {
+  const photoCount = { LR: 5, NC: 4, NF: 4, TN: 6, YT: 8, ZA: 8 } as const;
+
+  it('uses sourced original introductions, retains existing galleries and never treats uploaded drafts as published', () => {
+    for (const [id, total] of Object.entries(photoCount)) {
+      const sheet = sheetOf(id), entry = EDITORIAL[id];
+      expect(sheet.about, id).toEqual(entry.about);
+      expect(sheet.lead, id).toBeUndefined();
+      expect(sheet.sources?.about, id).toEqual(entry.sources?.about);
+      expect(sheet.photos, id).toHaveLength(total);
+      expect(sheet.photos?.slice(1 + (GALLERY[id]?.length ?? 0)), id)
+        .toEqual(RELEASE[id].map(({ sha256: _hash, ...photo }) => photo));
+      for (const photo of sheet.photos ?? []) {
+        expect(photo.title && photo.by && photo.licence && photo.es && photo.en, `${id}: ${photo.title}`).toBeTruthy();
+        expect(photo.sizes.every((w) => fs.existsSync(path.join(ROOT, PICTURES, `${photo.file}-${w}.webp`))), id).toBe(true);
+      }
+      if (entry.flag) {
+        expect(sheet.flag?.text, id).toEqual(entry.flag.text);
+        expect(sheet.flag?.parts, id).toEqual(entry.flag.parts);
+        expect(sheet.flag?.lead, id).toBeUndefined();
+        expect(sheet.sources?.flag, id).toEqual(entry.sources?.flag);
+      }
+    }
+  });
+
+  it('separates legal status, provenance and distinct dates of use', () => {
+    const nc = sheetOf('NC');
+    expect(nc.flag).toMatchObject({ status: 'unofficial', ratio: '1:2' });
+    expect(nc.flag?.adopted).toBeUndefined();
+    expect(nc.flag?.of).toBeUndefined(); // The drawing is of the FLNKS, not the French tricolour.
+    expect(nc.flag?.text?.es.join(' ')).toContain('no fue vinculante');
+    expect(nc.flag?.text?.en.join(' ')).toContain('not to an enacted standard'); // The 1:2 drawing is not a legal ratio.
+    expect(nc.flagHistory?.map((event) => [event.year, event.status])).toEqual([[1984, 'unofficial'], [2010, 'unofficial']]);
+    expect(nc.sources?.flagHistory?.map((source) => source.url)).toContain('https://questions.assemblee-nationale.fr/q17/17-3732QE.htm');
+
+    const yt = sheetOf('YT');
+    expect(yt.flag?.of).toBe('FR');
+    expect(yt.flag?.text).toEqual(sheetOf('FR').flag?.text);
+    expect(yt.sources?.flag).toEqual(sheetOf('FR').sources?.flag);
+    expect(yt.about?.es.join(' ')).toContain('el juego muestra la tricolor francesa');
+    expect(yt.about?.en.join(' ')).toContain('the French tricolour');
+    expect(yt.about?.es.join(' ')).not.toContain('Yibuti'); // The uploaded draft's mix-up belongs in the review, not the public sheet.
+
+    const za = sheetOf('ZA');
+    expect(za.flag).toMatchObject({ adopted: '1994-04-27', ratio: '2:3' });
+    expect(za.flag?.by?.en).toMatch(/Brownell/);
+    expect(za.flag?.text?.es.join(' ')).toContain('triángulo negro');
+    expect(za.flag?.text?.en.join(' ')).toContain('no colour has a universal meaning');
+    expect(za.times?.map((time) => time.from)).toEqual(TIMELINES.ZA.times.map((time) => time.from));
+    expect(za.photos?.find((photo) => photo.file === 'fcbedabe07')?.en).toContain('geotag conflicts');
+
+    const tn = sheetOf('TN');
+    expect(tn.flag?.adopted).toBeUndefined(); // 1959: constitutional description, 1999: design specifications.
+    expect(tn.flag?.ratio).toBe('2:3');
+    expect(tn.flag?.text?.en.join(' ')).toContain('does not reproduce every legal dimension to scale');
+    expect(tn.sources?.flag?.map((source) => source.url)).toContain('https://lake.jort.tn/journal-officiel/fr/1999/054.pdf');
+    expect(tn.times?.map((time) => time.from)).toEqual([1831, 1999]);
+
+    const lr = sheetOf('LR');
+    expect(lr.flag).toMatchObject({ adopted: '1847', ratio: '10:19' });
+    expect(lr.flag?.by?.en).toContain('Susannah Lewis');
+    expect(lr.flag?.text?.en.join(' ')).toContain('24 August 1847');
+    expect(lr.flag?.text?.en.join(' ')).toContain('According to that account'); // Neither the 1847 act nor an eyewitness report was checked.
+    expect(lr.flag?.text?.es.join(' ')).toContain('26 de julio');
+    expect(lr.flagHistory?.[0].when.en).toContain('first unfurled');
+    expect(lr.flagHistory?.[0].text.en).toContain('According to the accounts');
+    expect(lr.sources?.flag?.map((source) => source.url)).toContain('https://fiav.org/wp-content/uploads/2021/03/ICV02-19.pdf');
+    expect(lr.sources?.flagHistory?.map((source) => source.url)).toContain('https://www.crwflags.com/fotw/flags/lr.html');
+
+    const nf = sheetOf('NF');
+    expect(nf.flag).toMatchObject({ adopted: '1980', ratio: '1:2' }); // Two government booklets call 11 January proclamation/adoption; the law commenced on the 17th.
+    expect(nf.flag?.text?.es.join(' ')).toContain('11 de enero de 1980');
+    expect(nf.flag?.text?.en.join(' ')).toContain('17 January');
+    expect(nf.flag?.lead).toBeUndefined(); // The old Spanish and English Wikipedia leads disagreed on the date.
+    expect(nf.flagHistory?.map((event) => event.when.en)).toEqual([
+      '11 January 1980 · proclamation in a government booklet',
+      '17 January 1980 · the Act takes effect',
+    ]);
+    expect(nf.sources?.flag?.map((source) => source.url)).toContain('https://www.legislation.gov.au/C2015Q00187/asmade/text');
+    expect(nf.sources?.flagHistory?.map((source) => source.url)).toContain('https://www.legislation.gov.au/C2015Q00187/asmade/text');
+    expect(fs.readFileSync(path.join(ROOT, 'docs/flags/nf.svg'), 'utf8')).toContain('viewBox="0 0 640 480"'); // Icon, not statutory 1:2 flag.
+
+    const as = sheetOf('AS');
+    expect(as.flag).toMatchObject({ adopted: '1960', ratio: '1:2' }); // The 1:2 figure is from FOTW, not a law checked here.
+    expect(as.about?.en.join(' ')).toContain('Rose and Swains atolls');
+    expect(as.history?.es.join(' ')).toContain('17 de octubre de 1960');
+    expect(as.history?.en.join(' ')).toContain('revised in 1967');
+    expect(as.flag?.text?.es.join(' ')).toContain('FOTW señala el 27');
+    expect(as.flag?.text?.en.join(' ')).toContain('FOTW gives the 27th');
+    expect(as.flag?.lead).toBeUndefined(); // Previous ES lead asserted 24 April; the flag fact asserted 17.
+    expect(as.lead).toBeUndefined(); // Previous introduction was a Wikipedia quotation.
+    expect(as.times?.map((time) => time.past)).toEqual([[1912, 1959], [1959, 1960], undefined]);
+    expect(as.times?.at(-1)?.text.es).not.toContain('17 de abril de 1960');
+    expect(as.times?.at(-1)?.text.en).toContain('sources disagree');
+    expect(as.timeSource).toBe('https://www.govinfo.gov/content/pkg/CDOC-108hdoc97/html/CDOC-108hdoc97.htm');
+    expect(as.sources?.flag?.map((source) => source.url)).toContain('https://radewagen.house.gov/media-center/press-releases/amata-requests-presidential-proclamation-honor-american-samoa-flag-day');
+    expect(as.sources?.history?.map((source) => source.url)).toContain('https://asbar.org/revised-constitution-of-american-samoa/');
+    expect(as.photos).toHaveLength(6);
+    expect(as.photos?.find((photo) => photo.title === 'Pola island.jpg')?.en).toContain('camera geotag conflicts');
+    expect(fs.readFileSync(path.join(ROOT, 'docs/flags/as.svg'), 'utf8')).toContain('viewBox="0 0 640 480"');
+  });
+});
+
+describe('GW, ST and MS: independently researched proposals, not approved submissions', () => {
+  const ids = ['GW', 'ST', 'MS'] as const;
+  const photoCounts = { GW: 5, ST: 7, MS: 5 } as const;
+
+  it('replaces contradictory or absent excerpts with original cited prose without replacing photos', () => {
+    for (const id of ids) {
+      const sheet = sheetOf(id);
+      const entry = EDITORIAL[id];
+      const dossier = fs.readFileSync(path.join(ROOT, `scripts/data/profiles-research/${id}.md`), 'utf8');
+      expect(dossier, id).toContain('no aprobada ni publicada');
+      expect(entry?.about?.es, id).toHaveLength(2);
+      expect(entry?.about?.en, id).toHaveLength(2);
+      expect(entry?.flag?.text?.es, id).toHaveLength(2);
+      expect(entry?.flag?.text?.en, id).toHaveLength(2);
+      expect(sheet.about, id).toEqual(entry.about);
+      expect(sheet.flag?.text, id).toEqual(entry.flag?.text);
+      expect(sheet.flag?.parts, id).toEqual(entry.flag?.parts);
+      expect(sheet.sources?.about, id).toEqual(entry.sources?.about);
+      expect(sheet.sources?.flag, id).toEqual(entry.sources?.flag);
+      expect(sheet.lead, id).toBeUndefined();
+      expect(sheet.flag?.lead, id).toBeUndefined();
+      for (const section of ['about', 'flag'] as const) for (const source of entry.sources?.[section] ?? []) {
+        expect(dossier, `${id} ${section}: ${source.url}`).toContain(source.url);
+      }
+      expect(sheet.history, id).toEqual(HISTORIES[id].history);
+      expect(sheet.sources?.history, id).toEqual(expect.arrayContaining(HISTORIES[id].historySources ?? []));
+      expect(sheet.sources?.flagHistory, id).toEqual(expect.arrayContaining(HISTORIES[id].flagHistorySources ?? []));
+      expect(sheet.flagHistory, id).toEqual(HISTORIES[id].flagHistory);
+      expect(sheet.photos, id).toHaveLength(photoCounts[id]);
+      expect(sheet.photos?.slice(1), id).toEqual(RELEASE[id].map(({ sha256: _hash, ...photo }) => photo));
+      expect(sheet.photos?.every((photo) => photo.sizes.every((w) => fs.existsSync(path.join(ROOT, PICTURES, `${photo.file}-${w}.webp`)))), id).toBe(true);
+    }
+  });
+
+  it('does not mistake independence, first raising, shield or later redesign for one adoption day', () => {
+    const gw = sheetOf('GW');
+    expect(gw.flag).toMatchObject({ adopted: '1973', ratio: '1:2' });
+    expect(gw.flag?.text?.en.join(' ')).toContain('Portugal recognised the new state in 1974');
+    expect(gw.flag?.text?.es.join(' ')).toContain('1973');
+    expect(gw.flagHistory?.[0].text.es).toContain('constitución fechada el 24 de septiembre');
+    expect(gw.photos?.[0].es).toContain('isla de Orango');
+    expect(gw.photos?.at(-1)?.en).toContain('identified on Commons');
+
+    const st = sheetOf('ST');
+    expect(st.flag).toMatchObject({ adopted: '1975', ratio: '1:2' });
+    expect(st.flag?.text?.en.join(' ')).toContain('only 1975 is given');
+    expect(st.flagHistory?.[0].text.en).toContain('5 November');
+    expect(st.flagHistory?.[0].text.es).toContain('18 de septiembre');
+    expect(st.flagHistory?.[0].text.es).not.toContain('adoptó el 12');
+    expect(st.sources?.flag?.map((s) => s.url)).toContain('https://media.un.org/photo/en/asset/oun7/oun7595040');
+
+    const ms = sheetOf('MS');
+    expect(ms.flag).toMatchObject({ adopted: '1962', changed: '1999' });
+    expect(ms.flag?.text?.en.join(' ')).toContain('not an original order examined here');
+    expect(ms.flag?.text?.es.join(' ')).toContain('escudo, que el Gobierno fecha en 1909');
+    expect(ms.flagHistory?.map((event) => event.year)).toEqual([1962, 1999]);
+    expect(ms.flagHistory?.[0].when.en).toContain('according to government');
+    expect(ms.photos?.find((p) => p.title === 'Panorama---Montserrat.jpg')?.en).toContain('Northwestern coast');
+    expect(ms.photos?.[0].by).toBe('Andrew Shiva / Wikipedia');
+  });
+});
+
+describe('GF, GP, MF and WF: distinct territories sharing the French national flag', () => {
+  const ids = ['GF', 'GP', 'MF', 'WF'] as const;
+  const photoCounts = { GF: 8, GP: 8, MF: 3, WF: 5 } as const;
+  const fr = sheetOf('FR');
+
+  it('uses independent introductions but inherits one sourced national flag explanation', () => {
+    for (const id of ids) {
+      const sheet = sheetOf(id), entry = EDITORIAL[id], story = HISTORIES[id];
+      const dossier = fs.readFileSync(path.join(ROOT, `scripts/data/profiles-research/${id}.md`), 'utf8');
+      expect(dossier, id).toContain('no aprobada ni publicada');
+      expect(entry.about?.es, id).toHaveLength(2);
+      expect(entry.about?.en, id).toHaveLength(2);
+      expect(entry.flag, id).toBeUndefined(); // One explanation is inherited from France, not copied into four entries.
+      expect(sheet.about, id).toEqual(entry.about);
+      expect(sheet.sources?.about, id).toEqual(entry.sources?.about);
+      expect(sheet.lead, id).toBeUndefined();
+      expect(sheet.flag?.of, id).toBe('FR');
+      expect(sheet.flag?.adopted, id).toBe('1794-02-15'); // A French national date, not local adoption.
+      expect(sheet.flag?.text, id).toEqual(fr.flag?.text);
+      expect(sheet.flag?.parts, id).toEqual(fr.flag?.parts);
+      expect(sheet.sources?.flag, id).toEqual(fr.sources?.flag);
+      expect(sheet.flag?.lead, id).toBeUndefined();
+      expect(sheet.history, id).toEqual(story.history);
+      expect(sheet.sources?.history, id).toEqual(expect.arrayContaining(story.historySources ?? []));
+      expect(sheet.flagHistory, id).toEqual(story.flagHistory);
+      expect(sheet.sources?.flagHistory, id).toEqual(expect.arrayContaining(story.flagHistorySources ?? []));
+      for (const source of entry.sources?.about ?? []) expect(dossier, `${id}: ${source.url}`).toContain(source.url);
+      expect(sheet.photos, id).toHaveLength(photoCounts[id]);
+      expect(sheet.photos?.slice(1), id).toEqual(RELEASE[id].map(({ sha256: _hash, ...photo }) => photo));
+      for (const photo of RELEASE[id]) {
+        const file = path.join(ROOT, PICTURES, `${photo.file}-640.webp`);
+        expect(fs.existsSync(file), `${id}: ${photo.title}`).toBe(true);
+        expect(createHash('sha256').update(fs.readFileSync(file)).digest('hex'), `${id}: ${photo.title}`).toBe(photo.sha256);
+      }
+    }
+  });
+
+  it('does not erase regional symbols, Dutch autonomy, or cautious photo credits', () => {
+    const gf = sheetOf('GF');
+    expect(gf.about?.es.join(' ')).toContain('antiguo Consejo General en 2010');
+    expect(gf.about?.en.join(' ')).toContain('local green-and-yellow flag');
+    expect(gf.photos?.find((p) => p.title === "Panorama depuis l'île Royale.jpg")?.en).toContain('Saint-Joseph');
+    expect(gf.photos?.find((p) => p.title === 'Ariane 5ES rolls out.jpg')?.by).toContain('Thilo Kranz');
+
+    const gp = sheetOf('GP');
+    expect(gp.about?.es.join(' ')).toContain('actos culturales o deportivos');
+    expect(gp.photos?.find((p) => p.title === 'Sommet de la Soufrière.jpg')?.en).toContain('Fumaroles');
+    expect(gp.photos?.find((p) => p.title === 'Sommet de la Soufrière.jpg')?.es).not.toContain('cráter');
+
+    const mf = sheetOf('MF');
+    expect(mf.about?.es.join(' ')).toContain('país autónomo del Reino');
+    expect(mf.about?.en.join(' ')).toContain('Sint Maarten');
+    expect(mf.sources?.history?.map((source) => source.url)).toContain('https://www.crwflags.com/fotw/flags/mf.html');
+
+    const wf = sheetOf('WF');
+    expect(wf.about?.es.join(' ')).toContain('cuatro triángulos blancos');
+    expect(wf.flagHistory?.[0].text.es).toContain('sobre todo fuera de las islas');
+    expect(wf.sources?.flagHistory?.map((source) => source.url)).toContain('https://www.crwflags.com/fotw/flags/wf.html');
+    expect(fs.readFileSync(path.join(ROOT, 'scripts/data/profiles-research/WF.md'), 'utf8')).toContain('contradictoria');
+  });
+});
+
+describe('six previously monolingual flag leads, replaced by sourced bilingual explanations', () => {
+  const ids = ['AF', 'GQ', 'HN', 'LV', 'RW', 'TK'] as const;
+  const photoCounts = { AF: 7, GQ: 8, HN: 8, LV: 6, RW: 8, TK: 6 } as const;
+
+  it('keeps the introductions, histories, photos and encyclopaedia links while replacing only flag leads', () => {
+    for (const id of ids) {
+      const sheet = sheetOf(id), entry = EDITORIAL[id], history = HISTORIES[id];
+      const dossier = fs.readFileSync(path.join(ROOT, `scripts/data/profiles-research/${id}.md`), 'utf8');
+      expect(dossier, id).toContain('no aprobada ni publicada');
+      expect(entry.about, id).toBeUndefined(); // The earlier flag correction remains independent of the later draft introduction.
+      expect(sheet.about, id).toEqual(DRAFTS[id].about);
+      expect(sheet.reviewPending?.about, id).toBe(true);
+      expect(sheet.reviewPending?.flag, id).toBeUndefined();
+      expect(sheet.lead, id).toBeUndefined();
+      expect(sheet.flag?.text, id).toEqual(entry.flag?.text);
+      expect(sheet.flag?.text?.es, id).toHaveLength(2);
+      expect(sheet.flag?.text?.en, id).toHaveLength(2);
+      expect(sheet.flag?.lead, id).toBeUndefined(); // Including the formerly hidden, misleading language.
+      expect(sheet.sources?.flag, id).toEqual(entry.sources?.flag);
+      expect(sheet.readFlag?.es, id).toMatch(/^https:\/\/es\.wikipedia\.org\/wiki\//);
+      expect(sheet.readFlag?.en, id).toMatch(/^https:\/\/en\.wikipedia\.org\/wiki\//);
+      for (const source of entry.sources?.flag ?? []) expect(dossier, `${id}: ${source.url}`).toContain(source.url);
+      expect(sheet.history, id).toEqual(history.history);
+      if (sheet.times) expect(sheet.times, id).toHaveLength(TIMELINES[id].times.length);
+      else expect(sheet.flagHistory, id).toEqual(history.flagHistory);
+      expect(sheet.photos, id).toHaveLength(photoCounts[id]);
+    }
+  });
+
+  it('now has flag prose in both languages for all 249, without equating votes, publication or re-use with adoption', () => {
+    for (const id of LANDS) {
+      const flag = sheetOf(id).flag;
+      const prose = flag?.text ?? flag?.lead;
+      expect(prose?.es?.length, `${id} flag.es`).toBeGreaterThan(0);
+      expect(prose?.en?.length, `${id} flag.en`).toBeGreaterThan(0);
+    }
+    const af = sheetOf('AF');
+    expect(af.flag).toMatchObject({ adopted: '1997', drawing: { file: 'af.svg' } });
+    expect(af.flag?.changed).toBeUndefined();
+    expect(af.flag?.text?.en.join(' ')).toContain('1996');
+    expect(af.flag?.text?.en.join(' ')).toContain('August 2021');
+    expect(af.flag?.text?.en.join(' ')).toContain('de facto');
+
+    const gq = sheetOf('GQ');
+    expect(gq.flag?.adopted).toBe('1979-08-21');
+    expect(gq.flag?.text?.es.join(' ')).toContain('1968 sin escudo');
+    expect(gq.flag?.text?.es.join(' ')).not.toMatch(/1973|1978/); // Disputed intermediate arms date stays unfixed.
+
+    const hn = sheetOf('HN');
+    expect(hn.flag).toMatchObject({ adopted: '1866-02-16', changed: '1949' });
+    expect(hn.flag?.text?.en.join(' ')).toContain('ten days after publication');
+    expect(hn.flag?.text?.es.join(' ')).toContain('UNAH izó turquesa');
+    expect(hn.flag?.text?.en.join(' ')).toContain('original issue of La Gaceta has not been checked');
+
+    const lv = sheetOf('LV');
+    expect(lv.flag).toMatchObject({ adopted: '1921-06-15', changed: '1990' });
+    expect(lv.flag?.text?.es.join(' ')).toContain('15 de febrero de 1990');
+    expect(lv.flag?.text?.es.join(' ')).toContain('4 de marzo');
+    expect(lv.flag?.text?.es.join(' ')).toContain('27 de febrero');
+
+    const rw = sheetOf('RW');
+    expect(rw.flag?.adopted).toBe('2001-12-31');
+    expect(rw.flag?.text?.en.join(' ')).toContain('voted to change');
+    expect(rw.flag?.text?.en.join(' ')).toContain('launched on 31 December');
+    expect(rw.flag?.text?.es.join(' ')).not.toContain('riqueza mineral'); // Not in the opened flag law.
+
+    const tk = sheetOf('TK');
+    expect(tk.flag?.adopted).toBeUndefined();
+    expect(tk.flag?.text?.es.join(' ')).toContain('2008 y febrero de 2009');
+    expect(tk.flag?.text?.en.join(' ')).toContain('royal licence in August 2009');
+    expect(tk.flag?.text?.en.join(' ')).toContain('launched in Tokelau in October');
+  });
+});
+
+describe('six Sigma T1 accounts proposed locally, not approved submissions', () => {
+  const ids = ['BG', 'CH', 'FI', 'IE', 'IT', 'LU'] as const;
+  const photoCounts = { BG: 5, CH: 8, FI: 6, IE: 8, IT: 8, LU: 6 } as const;
+
+  it('replaces both Wikipedia excerpts with cited bilingual prose without displacing history or photos', () => {
+    for (const id of ids) {
+      const sheet = sheetOf(id), entry = EDITORIAL[id], history = HISTORIES[id];
+      const dossier = fs.readFileSync(path.join(ROOT, `scripts/data/profiles-research/${id}.md`), 'utf8');
+      expect(dossier, id).toContain('no aprobada ni publicada');
+      expect(dossier, id).not.toContain('fecha exacta de acceso: 15-11-2026');
+      expect(dossier, id).toContain('fecha exacta de acceso no consta');
+      expect(sheet.lead, id).toBeUndefined();
+      expect(sheet.flag?.lead, id).toBeUndefined();
+      expect(sheet.about, id).toEqual(entry.about);
+      expect(sheet.flag?.text, id).toEqual(entry.flag?.text);
+      expect(sheet.flag?.parts, id).toEqual(entry.flag?.parts);
+      expect(sheet.sources?.about, id).toEqual(entry.sources?.about);
+      expect(sheet.sources?.flag, id).toEqual(entry.sources?.flag);
+      for (const source of [...entry.sources!.about!, ...entry.sources!.flag!]) expect(dossier, `${id}: ${source.url}`).toContain(source.url);
+      expect(sheet.read?.es, id).toMatch(/^https:\/\/es\.wikipedia\.org\/wiki\//);
+      expect(sheet.readFlag?.en, id).toMatch(/^https:\/\/en\.wikipedia\.org\/wiki\//);
+      expect(sheet.history, id).toEqual(history.history);
+      expect(sheet.photos, id).toHaveLength(photoCounts[id]);
+      expect(sheet.photos?.slice(1).map((photo) => photo.file), id).toEqual(RELEASE[id].map((photo) => photo.file));
+    }
+  });
+
+  it('separates origins, laws, provisional drawings and shade specifications from adoption', () => {
+    const bg = sheetOf('BG');
+    expect(bg.flag).toMatchObject({ adopted: '1879-04-16', changed: '1990' });
+    expect(bg.times?.[0].when?.en).toContain('use unverified');
+    expect(bg.times?.at(-1)).toMatchObject({ now: true, from: 1990 });
+    expect(bg.photos?.[0].by).toBe('© Plamen Agov • studiolemontree');
+
+    const ch = sheetOf('CH');
+    expect(ch.flag).toMatchObject({ adopted: '1848', ratio: '1:1' });
+    expect(ch.flagHistory?.at(-1)?.when.en).toContain('coat-of-arms');
+    const fi = sheetOf('FI');
+    expect(fi.flag).toMatchObject({ adopted: '1918', ratio: '11:18' });
+    expect(fi.flag?.text?.en.join(' ')).toContain('28 May');
+    expect(fi.flag?.text?.en.join(' ')).toContain('29');
+    expect(fi.photos?.find((photo) => photo.title === 'Smoke Sauna (395139052).jpg'))
+      .toMatchObject({ es: 'Una sauna de humo tradicional en Finlandia', en: 'A traditional smoke sauna in Finland' });
+    const ie = sheetOf('IE');
+    expect(ie.flag).toMatchObject({ adopted: '1922', ratio: '1:2' });
+    expect(ie.flagHistory?.map((item) => item.year)).toEqual([1848, 1922, 1937]);
+
+    const it = sheetOf('IT');
+    expect(it.flag).toMatchObject({ adopted: '1946-06-19', changed: '2004', changedKind: 'shades', ratio: '2:3' });
+    expect(it.times?.[2]).toMatchObject({ past: [2003, 2006], from: 2003, to: 2006 });
+    expect(it.times?.[2].when?.en).toContain('shades not dated');
+    expect(it.timeNote?.en).toContain('nor are its SVGs certified Pantone samples');
+    expect(it.photos?.[0].by).toBe('Diliff; edited by Vassil');
+    const lu = sheetOf('LU');
+    expect(lu.flag?.adopted).toBe('1972-06-23');
+    expect(lu.flag?.text?.en.join(' ')).toContain('2:1');
+    expect(lu.photos?.[0]).toMatchObject({ by: 'Diego Delso, delso.photo', byUrl: 'https://delso.photo/' });
+  });
+});
+
+describe('Sigma’s reviewed P0 pilot, kept local for approval', () => {
+  const ids = ['AD', 'CA', 'JP', 'SH', 'NZ'] as const;
+  const heads = {
+    AD: 'Vista de Andorra la Vieja, Andorra, 2013-12-30, DD 01.JPG',
+    CA: 'Peyto Lake-Banff NP-Canada.jpg',
+    JP: 'Kodaki fuji frm shojinko refurb.jpg',
+    SH: "View of Sandy Bay from Diana's Peak.jpg",
+    NZ: 'MilfordSound.jpg',
+  } as const;
+  const photoCount = { AD: 5, CA: 8, JP: 8, SH: 6, NZ: 6 } as const;
+  const originals = {
+    AD: 'd60b3aafdc3ed55ba9645d29aa74c8586231dfaffc7e746c99b6c54675a5f225',
+    CA: '96e6e84273807f5b5a4e765cdeb876a5b9758259c78b3301e4f9c8524f985d0d',
+    JP: '8d8f7c5619f0e96a27e6547e7c7b8b06c6b110ba57119aa82667bac0bbf51a4f',
+    NZ: '6d97be240de10af838f9e4b3c183512c003172a495e24964ee6abb1014926f82',
+    SH: 'da127aa0d530ca75f1b7785aa3f71041569cacc869897ff6b644944cc721a479',
+  } as const;
+
+  it('keeps the five Sigma submissions byte-for-byte and links each revised dossier to its original', () => {
+    for (const id of ids) {
+      const original = fs.readFileSync(path.join(ROOT, `scripts/data/profiles-research/sigma-p0-originals/${id}.md`));
+      const revised = fs.readFileSync(path.join(ROOT, `scripts/data/profiles-research/${id}.md`), 'utf8');
+      expect(createHash('sha256').update(original).digest('hex'), id).toBe(originals[id]);
+      expect(revised, id).toContain(`](sigma-p0-originals/${id}.md)`);
+      expect(revised, id).toContain('**Fechas de acceso por URL:** no registradas.');
+      expect(revised, id).not.toMatch(/\| 2026-11-(15|29) \|/);
+    }
+  });
+
+  it('publishes the reviewed bilingual accounts and checked citations without displacing any photos or arms', () => {
+    const { pilot } = json<{ pilot: { user: string[]; agent: string[] } }>('scripts/data/profiles-completion-batches.json');
+    expect(ids).toEqual(pilot.user);
+    for (const id of ids) {
+      expect(pilot.agent, id).not.toContain(id); // Sigma and Chepin have distinct pilots.
+      const research = fs.readFileSync(path.join(ROOT, `scripts/data/profiles-research/${id}.md`), 'utf8');
+      const entry = EDITORIAL[id];
+      const story = HISTORIES[id];
+      const sheet = sheetOf(id);
+      expect(research, id).toContain('**Tanda:** P0');
+      expect(research, id).toContain('**Responsable:** Sigma');
+      expect(entry.about?.es, id).toHaveLength(2);
+      expect(entry.about?.en, id).toHaveLength(2);
+      expect(sheet.about, id).toEqual(entry.about);
+      expect(sheet.lead, id).toBeUndefined();
+      expect(sheet.history, id).toEqual(story.history);
+      expect(sheet.sources?.about, id).toEqual(entry.sources?.about);
+      expect(sheet.sources?.history, id).toEqual(expect.arrayContaining(story.historySources ?? []));
+      for (const lang of ['es', 'en'] as const) {
+        for (const paragraph of entry.about?.[lang] ?? []) expect(research, `${id} ${lang} introduction`).toContain(paragraph);
+        for (const paragraph of entry.flag?.text?.[lang] ?? []) expect(research, `${id} ${lang} flag`).toContain(paragraph);
+      }
+      const citations = [...(entry.sources?.about ?? []), ...(entry.sources?.flag ?? []), ...(story.historySources ?? []), ...(story.flagHistorySources ?? [])];
+      for (const source of citations) {
+        expect(source.url, id).toMatch(/^https:\/\/[^\s]+$/);
+        expect(research, `${id}: ${source.url}`).toContain(source.url);
+      }
+      expect(sheet.photos, id).toHaveLength(photoCount[id]);
+      expect(sheet.photos?.[0].title, id).toBe(heads[id]);
+      for (const photo of sheet.photos ?? []) {
+        expect(photo.title && photo.by && photo.licence && photo.es && photo.en, id).toBeTruthy();
+        expect(photo.sizes.every((w) => fs.existsSync(path.join(ROOT, PICTURES, `${photo.file}-${w}.webp`))), `${id}: ${photo.title}`).toBe(true);
+      }
+      if (id === 'SH') expect(sheet.arms, id).toBeUndefined(); // Borrowed British flag, not the local shield.
+      else expect(sheet.arms?.by, id).toBeTruthy();
+      if (entry.flag) {
+        expect(entry.flag.text?.es, id).toHaveLength(2);
+        expect(entry.flag.text?.en, id).toHaveLength(2);
+        expect(sheet.flag?.text, id).toEqual(entry.flag.text);
+        expect(sheet.flag?.parts, id).toEqual(entry.flag.parts);
+        expect(sheet.flag?.lead, id).toBeUndefined();
+        expect(sheet.sources?.flag, id).toEqual(entry.sources?.flag);
+      } else {
+        expect(id).toBe('SH'); // Inherited flag explanation cannot be overridden locally.
+        expect(sheet.flag?.of).toBe('GB');
+        expect(sheet.flag?.lead).toEqual(sheetOf('GB').flag?.lead);
+        expect(sheet.sources?.flag).toEqual(sheetOf('GB').sources?.flag);
+        expect(sheet.about?.es.join(' ')).toContain('no la bandera propia de la isla');
+        expect(sheet.about?.en.join(' ')).toContain("not the island's own flag");
+      }
+    }
+  });
+
+  it('distinguishes origin, maritime use, official declaration and first raising in the displayed adoption date', () => {
+    expect(sheetOf('AD').flag?.adopted).toBe('1942-12-22'); // 1866 was the tricolour's origin.
+    expect(sheetOf('CA').flag?.adopted).toBe('1965-01-28'); // First raised on 15 February.
+    expect(sheetOf('JP').flag?.adopted).toBe('1999-08-13'); // 1870 was a merchant-ship order.
+    expect(sheetOf('NZ').flag?.adopted).toBe('1902-03-24'); // Proclaimed on 12 June; 1981 act reaffirmed it.
+    const andorra = sheetOf('AD');
+    expect(andorra.flagHistory?.map((event) => event.year)).toEqual([1866, 1930, 1942, 1993, 1996]);
+    expect(andorra.flagHistory?.[2].text.en).toContain('declared');
+    expect(andorra.flagHistory?.[4].text.en).toContain('provisionally');
+    const japan = sheetOf('JP');
+    expect(japan.flagHistory?.map((event) => event.year)).toEqual([1870, 1999]);
+    expect(japan.flagHistory?.[0].text.en).toContain('merchant');
+    expect(japan.flag?.text?.en[1]).toContain('older 7:10 design');
+    const nz = sheetOf('NZ');
+    expect(nz.flagHistory?.map((event) => event.year)).toEqual([1834, 1840, 1869, 1902, 1982, 2016]);
+    expect(nz.flagHistory?.[3].text.en).toContain('24 March');
+    expect(nz.flagHistory?.[4].text.en).toContain('1981 act');
+    expect(nz.flagHistory?.[5].status).toBe('proposal');
+    expect(nz.about?.es[0]).toContain('Nueva Zelanda, o Aotearoa');
+    const saintHelena = sheetOf('SH');
+    expect(saintHelena.flag).toMatchObject({ of: 'GB', adopted: sheetOf('GB').flag?.adopted });
+    const shownSH = fs.readFileSync(path.join(ROOT, 'docs/flags/sh.svg'), 'utf8');
+    const shownGB = fs.readFileSync(path.join(ROOT, 'docs/flags/gb.svg'), 'utf8');
+    expect(shownSH.replace('flag-icons-sh', 'flag-icons-gb')).toBe(shownGB); // Same drawing under the territory's code.
+    expect(saintHelena.flagHistory?.map((event) => event.year)).toEqual([1801, 1984, 2002, 2013, 2019]);
+    expect(saintHelena.flagHistory?.[0].text.en).toContain('UK flag shown by the game');
+    expect(JSON.stringify(saintHelena.flagHistory)).not.toContain('4 October 1984'); // Not sourced officially.
+  });
+
+  it('retains all four credited Canadian flag pictures and warns that the first SVG is a later variant', () => {
+    const canada = sheetOf('CA');
+    expect(canada.times?.map((time) => time.past ?? time.now)).toEqual([[1868, 1921], [1921, 1957], [1957, 1965], true]);
+    expect(canada.times?.[0]).toMatchObject({ from: 1871, to: 1921, when: { en: expect.stringContaining('later drawing') } });
+    expect(canada.timeNote?.es).toContain('no está acreditado como dibujo exacto de 1868');
+    expect(canada.timeSource).toBe('https://www.canada.ca/en/canadian-heritage/services/flag-canada-history/timeline-national-flag.html');
+    expect(canada.flag?.text?.es[0]).toContain('15 de febrero');
+    for (const [i, time] of canada.times!.entries()) {
+      expect(time.picture, `CA ${i}`).toBeUndefined(); // Flags are SVGs, not new uncredited photographs.
+      if (!time.past) continue;
+      const file = FLAGS.past?.CA?.[i][0];
+      expect(file, `CA ${i}`).toBeDefined();
+      expect(fs.existsSync(path.join(ROOT, 'docs/flags/commons', file!)), file).toBe(true);
+      expect(CREDITS.files[file!]?.[0], file).toMatch(/^Flag of Canada/);
+      expect(CREDITS.files[file!]?.[1], file).toBeTruthy();
+    }
+    expect(FLAGS.past?.CA?.[0][0]).toBe('5ead80d525.svg');
+    expect(CREDITS.files['5ead80d525.svg'][0]).toBe('Flag of Canada (1868–1921).svg'); // Commons title, not historical proof.
+    expect(CREDITS.files['5ead80d525.svg'][1]).toBe('Greentubing~commonswiki');
   });
 });
 
@@ -1114,21 +2003,12 @@ describe('researched timelines layered over the generated sheets', () => {
     for (const id of ids) {
       const sheet = sheetOf(id);
       const source = TIMELINES[id];
-      if (EDITORIAL[id]?.about) expect(sheet.about, id).toEqual(EDITORIAL[id].about);
-      else expect(sheet.about, id).toBeUndefined();
+      expect(sheet.about, id).toEqual(EDITORIAL[id]?.about ?? DRAFTS[id]?.about ?? FIXES[id]?.about);
       // Timelines do not replace the chosen head or any separately curated gallery (TZ has both).
       expect(sheet.photos, id).toHaveLength(1 + (GALLERY[id]?.length ?? 0) + (RELEASE[id]?.length ?? 0));
-      if (sheet.about) expect(sheet.lead, id).toBeUndefined();
-      else {
-        expect(sheet.lead?.es?.length, id).toBeGreaterThan(0);
-        expect(sheet.lead?.en?.length, id).toBeGreaterThan(0);
-      }
-      // Misleading dates and descriptions are hidden, not rewritten as if they came from Wikipedia.
-      // The separately sourced timeline does not masquerade as an extract of either encyclopedia.
-      if (EDITORIAL[id]?.flag || ['GQ', 'JE', 'RW', 'TN'].includes(id)) expect(sheet.flag?.lead?.es, id).toBeUndefined();
-      else expect(sheet.flag?.lead?.es?.length, id).toBeGreaterThan(0);
-      if (EDITORIAL[id]?.flag || ['AF', 'HN', 'TN'].includes(id)) expect(sheet.flag?.lead?.en, id).toBeUndefined();
-      else expect(sheet.flag?.lead?.en?.length, id).toBeGreaterThan(0);
+      expect(sheet.lead, id).toBeUndefined();
+      // Provisional or reviewed flag text replaces quotations, without masquerading as a Wikipedia excerpt.
+      expect(sheet.flag?.lead, id).toBeUndefined();
       expect(sheet.timeSource, id).toBe(source.source);
       expect(sheet.timeNote, id).toEqual(source.note);
       // Period photographs are turned into light, credited WebP files rather than copied verbatim.
@@ -1241,7 +2121,8 @@ describe('researched timelines layered over the generated sheets', () => {
     expect(sheetOf('NI').times?.[5]).toMatchObject({ past: [1858, 1896], from: 1893, to: 1896 });
     expect(sheetOf('PY').times?.[1]).toMatchObject({ past: [1826, 1879], from: 1826, to: 1842 });
     expect(sheetOf('ET').times?.[4]).toMatchObject({ past: [1996, 1996], from: 1996, to: 2009 });
-    expect(sheetOf('RO').times?.[1]).toMatchObject({ past: [1947, 1949], when: { es: 'Enero–marzo de 1948', en: 'January–March 1948' } });
+    expect(sheetOf('RO').times?.[1]).toMatchObject({ past: [1947, 1949], from: 1948, when: { es: 'Primeros meses de 1948', en: 'Early 1948' } });
+    expect(sheetOf('RO').times?.[2]).toMatchObject({ past: [1949, 1952], from: 1948, when: { es: '1948–1952', en: '1948–1952' } });
     expect(sheetOf('SV').times?.at(-1)).toMatchObject({ now: true, from: 1922, when: { es: '1916–1921 y desde 1922', en: '1916–1921 and since 1922' } });
     expect(sheetOf('IQ').times?.[0]).toMatchObject({ past: [0, 1958], from: 1924, to: 1959 });
     expect(sheetOf('EG').times?.[4]).toMatchObject({ past: [1958, 1999], from: 1958, to: 1972 });
@@ -1277,7 +2158,7 @@ describe('researched timelines layered over the generated sheets', () => {
     expect(sheetOf('AF').flag?.changed).toBeUndefined();
     expect(sheetOf('AG').times?.[0]).toMatchObject({ past: [1956, 1962], when: { es: 'Hacia 1956–1962', en: 'Around 1956–1962' } });
     expect(sheetOf('AS').times?.map((time) => time.past)).toEqual([[1912, 1959], [1959, 1960], undefined]);
-    expect(sheetOf('AS').flag?.adopted).toBe('1960-04-17');
+    expect(sheetOf('AS').flag?.adopted).toBe('1960'); // 17/24/27 April are disputed, though the year is corroborated.
     expect(sheetOf('AZ').times?.[0]).toMatchObject({ past: [0, 2013], from: 1991, to: 2013 });
     expect(sheetOf('BH').times?.[0]).toMatchObject({ past: [1932, 1972], from: 1933 });
     expect(sheetOf('BS').times?.[0]).toMatchObject({ past: [1964, 1973], when: { es: 'Insignia aprobada en 1964 · hasta 1973', en: 'Badge approved in 1964 · through 1973' } });
@@ -1311,7 +2192,7 @@ describe('researched timelines layered over the generated sheets', () => {
     expect(sheetOf('GQ').times?.[0]).toMatchObject({ past: [1968, 1973], from: 1968, to: 1968, when: { en: 'From 12 October 1968 · duration uncertain' } });
     expect(sheetOf('GQ').timeNote?.en).toContain('FOTW dates their introduction to 1973 and Britannica to 1978');
     expect(sheetOf('HN').times?.map((time) => time.past)).toEqual([[1839, 1866], [1866, 1898], undefined]);
-    expect(sheetOf('HN').flag).toMatchObject({ adopted: '1866-02-16', changed: '1949-01-26' });
+    expect(sheetOf('HN').flag).toMatchObject({ adopted: '1866-02-16', changed: '1949' });
     expect(sheetOf('HN').timeNote?.en).toContain('government returned to turquoise in 2022 and to navy blue in 2026');
     expect(sheetOf('RS').times?.[0]).toMatchObject({ past: [1835, 1882], from: 1839 });
     expect(sheetOf('RS').times?.[2]).toMatchObject({ past: [1946, 1992], from: 1947 });
@@ -1323,7 +2204,7 @@ describe('researched timelines layered over the generated sheets', () => {
     expect(sheetOf('SY').flag?.adopted).toBe('2025-03-13'); // 2024 was only de facto state use.
     expect(sheetOf('TW').times?.[0]).toMatchObject({ past: [1912, 1928], from: 1912 });
     expect(sheetOf('TW').timeNote?.en).toContain('not a sequence of flags flown on the island');
-    expect(sheetOf('TW').flag).toMatchObject({ adopted: '1928-10-28', by: { en: 'Lu Haodong (canton) and Sun Yat-sen (red field)' } });
+    expect(sheetOf('TW').flag).toMatchObject({ adopted: '1928-12-17', by: { en: 'Lu Haodong (canton) and Sun Yat-sen (red field)' } }); // National promulgation, not first design.
     expect(sheetOf('VE').times?.[0]).toMatchObject({ past: [1817, 1899], from: 1811, to: 1812 });
     expect(sheetOf('VE').times?.[1]).toMatchObject({ past: [1903, 1905], from: 1817, to: 1819 });
     expect(sheetOf('VE').times?.[2]).toMatchObject({ past: [1905, 1917], from: 1830, to: 1836 });

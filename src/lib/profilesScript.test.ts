@@ -508,7 +508,9 @@ describe('the sheet of a country nobody has written of', () => {
     expect(wrong({ CC: { flag: { changed: '1950-01-01' } } })).toContain('which is not a day or year after the one it was adopted on');
     expect(wrong({ AA: { flag: { changed: '1950' } } })).toContain('which is not a day or year after the one it was adopted on');
     expect(wrong({ AA: { flag: { changed: 'ayer' } } })).toContain('which is not a day or year after the one it was adopted on');
-    expect(wrong({ BB: { flag: { changed: '1950-01-01' } } })).toContain('BB: its flag is said to be as it is since');
+    expect(wrong({ BB: { flag: { changed: '1950-01-01' } } })).toContain('BB: its flag is said to have changed in');
+    expect(wrong({ AA: { flag: { changedKind: 'shades' } } })).toContain('a separately dated shade specification needs a documented change');
+    expect(wrong({ AA: { flag: { changed: '1990', changedKind: 'design' } } })).toContain('a separately dated shade specification needs a documented change');
     const yearOnly = run({}, { fixes: { AA: { flag: { changed: '1990' } } } });
     expect(yearOnly.code).toBe(0);
     expect(yearOnly.sheet('AA').flag?.changed).toBe('1990');
@@ -1037,10 +1039,17 @@ describe('sourced histories separate from introductions and illustrated flag tim
     expect(rejected({ flagHistory: events(), flagHistorySources: [{ title: both('Fuente'), url: 'https://x:password@example.org/' }] })).toContain('needs a safe https address');
     expect(rejected({ flagHistory: events() }, { times: { CC: { source: 'https://example.org/flag', times: [] } } })).toContain('must not replace a researched illustrated timeline');
     const proposal = run({}, { fixes: { CC: { flag: { status: 'proposal' } } } });
-    expect(proposal.out).toContain('an unofficial flag must be identified as a proposal and its explanation must have sources');
-    const cited = run({}, { fixes: { CC: { flag: { status: 'proposal', text: { es: ['Propuesta.'], en: ['Proposal.'] } }, sources: { flag: [{ title: both('Archivo'), url: 'https://example.org/flag' }] } } } });
+    expect(proposal.out).toContain('a non-official design must be labelled as a proposal or an unofficial symbol, cited and not given an adoption date');
+    const cited = run({}, { fixes: { CC: { flag: { status: 'proposal', adopted: null, text: { es: ['Propuesta.'], en: ['Proposal.'] } }, sources: { flag: [{ title: both('Archivo'), url: 'https://example.org/flag' }] } } } });
     expect(cited.code, cited.out).toBe(0);
     expect(cited.sheet('CC').flag?.status).toBe('proposal');
+    const unofficial = run({}, { fixes: { CC: { flag: { status: 'unofficial', adopted: null, text: { es: ['En uso, sin adopción legal.'], en: ['In use without legal adoption.'] } }, sources: { flag: [{ title: both('Archivo'), url: 'https://example.org/flag' }] } } } });
+    expect(unofficial.code, unofficial.out).toBe(0);
+    expect(unofficial.sheet('CC').flag?.status).toBe('unofficial');
+    expect(unofficial.sheet('CC').flag?.adopted).toBeUndefined();
+    const falselyAdopted = run({}, { fixes: { CC: { flag: { status: 'unofficial', adopted: '2010', text: { es: ['Sin oficialidad.'], en: ['Not official.'] } }, sources: { flag: [{ title: both('Archivo'), url: 'https://example.org/flag' }] } } } });
+    expect(falselyAdopted.code).not.toBe(0);
+    expect(falselyAdopted.out).toContain('not given an adoption date');
   });
 });
 

@@ -254,7 +254,7 @@
     ]
   },
   "AS": {
-    "source": "https://en.wikipedia.org/wiki/Flag_of_American_Samoa",
+    "source": "https://www.govinfo.gov/content/pkg/CDOC-108hdoc97/html/CDOC-108hdoc97.htm",
     "note": {
       "es": "Las dos primeras imágenes son versiones de la bandera de Estados Unidos, única enseña oficial del territorio hasta 1960: no eran banderas samoanas propias. Antes de 1912 ondearon otras versiones estadounidenses; se muestran solo las dos últimas.",
       "en": "The first two drawings are versions of the US flag, the territory's only official flag until 1960: they were not separate Samoan flags. Earlier US versions flew before 1912; only the last two are shown."
@@ -281,25 +281,25 @@
         "now": true, "from": 1960,
         "name": { "es": "Una enseña propia para las islas", "en": "A flag of the islands' own" },
         "text": {
-          "es": "El 17 de abril de 1960 se izó por primera vez la bandera territorial: un águila sobre un triángulo blanco bordeado de rojo, entre dos campos azules. El ave sostiene un bastón y una maza ceremoniales samoanos; los colores y el águila recuerdan el vínculo con Estados Unidos.",
-          "en": "On 17 April 1960 the territory first raised its own flag: an eagle on a red-edged white triangle between two blue fields. The bird holds traditional Samoan symbols of authority, while the colours and eagle recall the link with the United States."
+          "es": "En 1960 Samoa Americana pasó a tener una bandera territorial propia: un águila sobre un triángulo blanco bordeado de rojo sostiene un fue y una maza de guerra samoanos. La bandera estadounidense continuó ondeando; las fuentes discrepan sobre el día exacto del primer izado de la enseña territorial.",
+          "en": "In 1960 American Samoa gained its own territorial flag: an eagle on a red-edged white triangle holds a Samoan fue and war club. The US flag continued to fly; sources disagree on the precise day the territorial flag was first hoisted."
         }
       }
     ]
   },
   "AT": {
-    "source": "https://en.wikipedia.org/wiki/Flag_of_Austria",
+    "source": "https://www.bmi.gv.at/magazinfiles/2006/11_12/files/wappen_und_flaggen.pdf",
     "note": {
-      "es": "El negro y amarillo pertenecía a la monarquía de los Habsburgo, no al tricolor rojo-blanco-rojo de Austria. El catálogo cierra ese dibujo en 1867; ambas combinaciones siguieron usándose bajo la monarquía dual. La bandera republicana ondeó en 1918–1938 y fue restablecida en 1945.",
-      "en": "Black and yellow belonged to the Habsburg monarchy, not to Austria's red-white-red triband. The catalogue ends that drawing in 1867; both colour schemes continued in the dual monarchy. The republican flag flew in 1918–1938 and was restored in 1945."
+      "es": "El dibujo negro-amarillo del catálogo tiene la clave técnica 1804–1867: no fue una única bandera nacional moderna vigente hasta 1918. Los colores dinásticos siguieron presentes tras 1867, junto a enseñas rojo-blanco-rojas de otros usos. La tricolor continuó bajo el Estado autoritario de 1934–1938, junto a la enseña de cruz potenzada; el régimen nazi la prohibió y el Gobierno provisional restituyó los colores en mayo de 1945.",
+      "en": "The catalogue's black-and-yellow drawing has a technical 1804–1867 key: it was not a single modern national flag valid until 1918. Dynastic colours remained after 1867 alongside red-white-red flags used for other purposes. The triband continued under the authoritarian state of 1934–1938 alongside the cross-potent flag; Nazi rule banned it, and the provisional government restored the colours in May 1945."
     },
     "times": [
       {
         "past": [1804, 1867], "from": 1804, "to": 1918,
         "name": { "es": "El negro y amarillo de los Habsburgo", "en": "The Habsburgs' black and yellow" },
         "text": {
-          "es": "El Imperio austríaco empleaba el negro y amarillo de la casa de Habsburgo. La transformación en Austria-Hungría en 1867 no acabó con su uso en la parte austríaca; por su parte, el rojo-blanco-rojo era desde hacía siglos el emblema de Austria, no una invención republicana.",
-          "en": "The Austrian Empire used the Habsburg dynasty's black and yellow. The creation of Austria-Hungary in 1867 did not end its use in the Austrian half; red-white-red, meanwhile, had represented Austria for centuries and was not a republican invention."
+          "es": "El negro y amarillo era propio de la dinastía Habsburgo y del imperio, no un pabellón nacional uniforme. Persistió como combinación dinástica tras la formación de Austria-Hungría en 1867; el rojo-blanco-rojo también aparecía en sus armas y banderas navales. La imagen representa una enseña histórica, no todas las usadas entre 1804 y 1918.",
+          "en": "Black and yellow belonged to the Habsburg dynasty and the empire, not to a single national ensign. The dynastic colours persisted after Austria-Hungary formed in 1867, while red-white-red also appeared in its arms and naval flags. This picture represents a historical flag, not every flag used between 1804 and 1918."
         }
       },
       {
@@ -307,8 +307,8 @@
         "when": { "es": "1918–1938 y desde 1945", "en": "1918–1938 and since 1945" },
         "name": { "es": "Regresa el rojo-blanco-rojo", "en": "Red-white-red returns" },
         "text": {
-          "es": "Al deshacerse el Imperio en 1918, la nueva república adoptó el rojo-blanco-rojo. La anexión por la Alemania nazi en 1938 interrumpió su uso oficial; la república lo recuperó al terminar la Segunda Guerra Mundial en 1945. La leyenda del jubón ensangrentado no demuestra su origen histórico.",
-          "en": "When the empire broke up in 1918, the new republic adopted red-white-red. Nazi Germany's annexation in 1938 interrupted its official use; the republic restored it after World War II in 1945. The story of the blood-soaked tunic is not evidence of its historical origin."
+          "es": "Tras la caída de la monarquía, el Estado austriaco escogió los colores rojo-blanco-rojo en 1918 y describió legalmente las franjas en 1919. La tricolor coexistió con otra bandera bajo el Estado autoritario de 1934–1938. El régimen nazi la prohibió; el Gobierno provisional repuso los colores en su ley del 1 de mayo de 1945. La leyenda del jubón ensangrentado no demuestra el origen heráldico.",
+          "en": "After the monarchy fell, the Austrian state chose red-white-red in 1918 and legally described the stripes in 1919. The triband coexisted with another flag under the authoritarian state of 1934–1938. Nazi rule banned it; a provisional-government act dated 1 May 1945 restored the colours. The tale of a blood-soaked tunic does not establish their heraldic origin."
         }
       }
     ]
@@ -411,22 +411,23 @@
     ]
   },
   "BG": {
-    "source": "https://www.britannica.com/topic/flag-of-Bulgaria",
+    "source": "https://www.crwflags.com/fotw/flags/bg_1946.html",
     "note": {
-      "es": "Las cuatro imágenes socialistas muestran versiones con escudo. El tricolor sin él existía desde 1879 y volvió a ser el pabellón nacional en 1990; no nació entonces la combinación de colores.",
-      "en": "The four socialist-era drawings show versions with an emblem. The plain tricolour had existed since 1879 and returned as the national flag in 1990; the colour scheme was not invented then."
+      "es": "Selección de dibujos, no sucesión probada y continua. FOTW llama «posible» a la variante de 1947: no se ha demostrado su uso como paño oficial. Las demás imágenes socialistas muestran versiones con escudo; el tricolor sin él existía desde 1879 y volvió en 1990. Las fechas del catálogo no sustituyen las de los actos históricos.",
+      "en": "Selected drawings, not a proven continuous sequence. FOTW calls the 1947 version ‘possible’: its use as an official flag has not been established. The other socialist-era drawings bear emblems; the plain tricolour had existed since 1879 and returned in 1990. Catalogue dates do not replace historical acts."
     },
     "times": [
       {
         "past": [1947, 1948], "from": 1947, "to": 1948,
-        "name": { "es": "El primer escudo de la república popular", "en": "The people's republic's first emblem" },
+        "when": { "es": "1947–1948 · dibujo posible, uso sin acreditar", "en": "1947–48 · possible drawing, use unverified" },
+        "name": { "es": "Un escudo temprano, reconstruido", "en": "A reconstructed early emblem" },
         "text": {
-          "es": "Tras la abolición de la monarquía en 1946, el gobierno de la república popular puso su escudo junto al asta sobre la franja blanca. Esta imagen corresponde a la versión temprana de 1947–1948: el león búlgaro aparece entre espigas y bajo una estrella roja.",
-          "en": "After the monarchy was abolished in 1946, the people's republic placed its emblem near the hoist on the white stripe. This drawing shows an early 1947–1948 version: Bulgaria's lion appears among ears of grain beneath a red star."
+          "es": "La Constitución de diciembre de 1947 situaba el escudo de la república popular sobre el blanco, cerca del asta. Pero FOTW clasifica este dibujo concreto de escudo temprano como posible, no como bandera oficial de uso probado. Se conserva como reconstrucción etiquetada, no como etapa certificada.",
+          "en": "The December 1947 constitution placed the people's republic emblem on the white stripe near the hoist. But FOTW classifies this particular drawing of the early emblem as possible, not as a proven official flag. It is retained as a labelled reconstruction, not a verified stage."
         }
       },
       {
-        "past": [1948, 1968], "from": 1948, "to": 1968,
+        "past": [1948, 1968], "from": 1948, "to": 1967,
         "name": { "es": "Un escudo redibujado", "en": "A redrawn emblem" },
         "text": {
           "es": "El escudo se rediseñó en 1948, mientras las tres franjas siguieron siendo blanca, verde y roja. El león y la estrella permanecieron, pero cambiaron sus formas y el marco. Era una variante del pabellón con escudo, no un cambio en el orden de los colores.",
@@ -434,11 +435,11 @@
         }
       },
       {
-        "past": [1968, 1971], "from": 1968, "to": 1971,
+        "past": [1968, 1971], "from": 1967, "to": 1971,
         "name": { "es": "El escudo cambia de nuevo", "en": "Another change to the emblem" },
         "text": {
-          "es": "Hacia 1968 se renovó otra vez el escudo del ángulo superior. La bandera conservó el tricolor del siglo XIX y la estrella que identificaba al gobierno socialista. Las fechas de las imágenes del catálogo se refieren al modelo del escudo, no a la existencia del tricolor.",
-          "en": "Around 1968 the emblem in the upper corner was revised again. The flag kept the nineteenth-century tricolour and the star associated with the socialist government. The catalogue dates refer to the version of the emblem, not to the life of the tricolour."
+          "es": "Un decreto del 7 de diciembre de 1967 revisó el escudo que figuraba en el ángulo superior. La bandera conservó el tricolor del siglo XIX y la estrella del emblema socialista. El «1968» del identificador del dibujo no es la fecha de ese decreto.",
+          "en": "A decree of 7 December 1967 revised the emblem in the upper corner. The flag kept the nineteenth-century tricolour and the star in its socialist emblem. ‘1968’ in the drawing's catalogue identifier is not the date of that decree."
         }
       },
       {
@@ -453,8 +454,8 @@
         "now": true, "from": 1990,
         "name": { "es": "Vuelve el tricolor sin escudo", "en": "The plain tricolour returns" },
         "text": {
-          "es": "El 27 de noviembre de 1990 se restituyó la bandera blanca, verde y roja sin escudo, como la usada desde 1879 antes de la etapa socialista. La Constitución de 1991 y una ley de 1998 reafirmaron el diseño: los colores atraviesan la bandera de lado a lado sin ninguna figura encima.",
-          "en": "On 27 November 1990 Bulgaria restored the white-green-red flag without a coat of arms, the design used from 1879 before the socialist era. The 1991 constitution and a 1998 law reaffirmed it: the three stripes run across the flag without any emblem over them."
+"es": "En 1990 se restituyó la bandera blanca, verde y roja sin escudo, como la usada desde 1879 antes de la etapa socialista. Britannica da el 27 de noviembre para la restitución, mientras el texto constitucional modificado cita la Gaceta del 7 de diciembre para el artículo de la bandera: no se presentan como un mismo acto. La Constitución de 1991 y la ley de 1998 reafirmaron las tres franjas sin figura.",
+        "en": "In 1990 Bulgaria restored the white-green-red flag without arms, as used from 1879 before the socialist era. Britannica dates the restoration to 27 November, while the amended constitution cites the 7 December gazette for its flag article: they are not presented as the same act. The 1991 constitution and 1998 act reaffirmed the three plain stripes."
         }
       }
     ]
@@ -618,26 +619,27 @@
     ]
   },
   "CA": {
-    "source": "https://en.wikipedia.org/wiki/Canadian_Red_Ensign",
+    "source": "https://www.canada.ca/en/canadian-heritage/services/flag-canada-history/timeline-national-flag.html",
     "note": {
-      "es": "Las tres primeras imágenes son versiones de la enseña roja canadiense, no banderas nacionales oficiales; la Union Jack desempeñó ese papel hasta 1965.",
-      "en": "The first three pictures are versions of the Canadian Red Ensign, not formally adopted national flags; the Union Jack served in that role until 1965."
+      "es": "Las tres primeras imágenes ilustran variantes de la enseña roja, no banderas nacionales oficiales; la Union Jack desempeñó ese papel hasta 1965. «1868–1921» es el intervalo técnico del archivo de la primera imagen: el escudo con múltiples emblemas no está acreditado como dibujo exacto de 1868. La enseña existió antes de los años mostrados; un póster oficial distingue variantes aproximadas de 1871, 1873, 1876 y 1907.",
+      "en": "The first three pictures illustrate Red Ensign variants, not formally adopted national flags; the Union Jack served in that role until 1965. ‘1868–1921’ is the first image's catalogue range: its shield with many emblems is not established as the exact 1868 design. The ensign predated the years shown; an official poster distinguishes approximate 1871, 1873, 1876 and 1907 variants."
     },
     "times": [
       {
-        "past": [1868, 1921], "from": 1868, "to": 1922,
-        "name": { "es": "Una enseña con los escudos provinciales", "en": "An ensign with provincial arms" },
+        "past": [1868, 1921], "from": 1871, "to": 1921,
+        "when": { "es": "Aproximadamente 1871–1921 · variantes; dibujo posterior", "en": "About 1871–1921 · variants; later drawing" },
+        "name": { "es": "Variantes de la enseña con escudos provinciales", "en": "Provincial-arms ensign variants" },
         "text": {
-          "es": "Después de la Confederación de 1867 comenzó a usarse una enseña roja con la Union Jack en la esquina y, al otro lado, los escudos de las provincias. No había un modelo único: al incorporarse provincias aparecieron versiones distintas. Desde 1892 fue pabellón civil para los barcos canadienses y se veía también en tierra, pero no era la bandera nacional oficial.",
-          "en": "After Confederation in 1867, a red ensign began to be used with the Union Jack in the corner and the arms of the provinces on the other side. There was no single fixed design: more provinces meant different versions. From 1892 it was the civil ensign for Canadian ships and was also seen on land, but it was not the official national flag."
+          "es": "La enseña roja con la Union Jack y escudos provinciales se usaba sin un modelo único. La historia oficial canadiense ilustra variantes desde 1871; un ejemplar de museo muestra la variante de cuatro provincias que la institución fecha en 1868–1870, a diferencia del dibujo de este catálogo. Oficial para buques canadienses desde 1892 y frecuente en tierra, no era la bandera nacional oficial.",
+          "en": "The Red Ensign with the Union Jack and provincial arms had no single fixed design. Canada's official history illustrates variants from 1871; a museum flag shows the four-province variant that the institution dates to 1868–1870, unlike this catalogue drawing. Official for Canadian ships from 1892 and common on land, it was not the official national flag."
         }
       },
       {
-        "past": [1921, 1957], "from": 1922, "to": 1957,
+        "past": [1921, 1957], "from": 1921, "to": 1957,
         "name": { "es": "El nuevo escudo de Canadá", "en": "Canada's new coat of arms" },
         "text": {
-          "es": "En 1921 Canadá recibió su propio escudo y al año siguiente sustituyó con él la colección de escudos provinciales de la enseña. Llevaba tres hojas de arce verdes. Aunque seguía siendo un pabellón civil, se convirtió en un símbolo muy visible durante la Segunda Guerra Mundial; en 1945 el gobierno autorizó su uso como enseña canadiense distintiva en edificios públicos.",
-          "en": "Canada received its own coat of arms in 1921, and the following year that shield replaced the collection of provincial arms on the ensign. It bore three green maple leaves. Still a civil ensign, it became a prominent symbol during the Second World War; in 1945 the government authorised its use as a distinctive Canadian flag on public buildings."
+          "es": "En 1921 Canadá recibió su propio escudo, que pasó a la enseña roja en lugar de los escudos provinciales. Llevaba tres hojas de arce verdes. Durante la Segunda Guerra Mundial se convirtió en un símbolo visible y en 1945 el gobierno autorizó su uso distintivo en edificios públicos, sin declararlo bandera nacional oficial.",
+          "en": "Canada received its own coat of arms in 1921, replacing the provincial arms on the Red Ensign. It bore three green maple leaves. During the Second World War the ensign became a visible symbol, and in 1945 the government authorised its distinctive use on public buildings without declaring it the official national flag."
         }
       },
       {
@@ -652,8 +654,8 @@
         "now": true, "from": 1965,
         "name": { "es": "Una sola hoja de arce", "en": "A single maple leaf" },
         "text": {
-          "es": "Tras un largo debate parlamentario, el 15 de febrero de 1965 se izó la nueva bandera nacional. Su diseño, propuesto por George Stanley, muestra una hoja de arce roja de once puntas sobre blanco entre dos franjas rojas. Sustituyó a la enseña roja como pabellón civil y dio al país un emblema propio sin símbolos británicos en su dibujo.",
-          "en": "After a long parliamentary debate, the new national flag was raised on 15 February 1965. Proposed by George Stanley, it shows a red eleven-pointed maple leaf on white between two red bands. It replaced the Red Ensign as the civil ensign and gave the country a distinctive emblem without British symbols in its design."
+          "es": "La reina Isabel II proclamó la bandera nacional el 28 de enero de 1965 y el 15 de febrero se izó por primera vez en Ottawa. Basado en la propuesta de George Stanley, el dibujo definitivo tiene una hoja roja de once puntas sobre blanco entre dos franjas rojas. Sustituyó a la enseña roja como pabellón civil, sin símbolos británicos en su diseño.",
+          "en": "Queen Elizabeth II proclaimed the national flag on 28 January 1965, and it was first raised in Ottawa on 15 February. Based on George Stanley's proposal, the final design has an eleven-point red leaf on white between two red bands. It replaced the Red Ensign as the civil ensign, with no British symbols in its design."
         }
       }
     ]
@@ -1668,16 +1670,17 @@
   "IN": {
     "source": "https://en.wikipedia.org/wiki/Flag_of_India",
     "note": {
-      "es": "La primera imagen es una enseña roja colonial, no una bandera nacional de la India; tampoco muestra todas las banderas del movimiento independentista.",
-      "en": "The first image is a colonial Red Ensign, not an Indian national flag; it does not show every flag used by the independence movement either."
+      "es": "La primera imagen es una enseña roja colonial de hacia 1880, no una bandera nacional de la India. El año 1858 marca el comienzo del dominio directo británico, pero este dibujo lleva la Estrella de la India, instituida después; tampoco se muestran todas las banderas del movimiento independentista.",
+      "en": "The first drawing is a colonial Red Ensign from around 1880, not an Indian national flag. The year 1858 marks the start of direct British rule, but this design bears the Star of India, instituted later; the independence movement's other flags are not all pictured either."
     },
     "times": [
       {
-        "past": [1858, 1947], "from": 1858, "to": 1947,
+        "past": [1858, 1947], "from": 1880, "to": 1947,
+        "when": { "es": "Hacia 1880–1947", "en": "Around 1880–1947" },
         "name": { "es": "Enseña roja de la India británica", "en": "British India's Red Ensign" },
         "text": {
-          "es": "Tras pasar el gobierno colonial a la Corona británica en 1858, se emplearon varias insignias para representar a la India. Esta es una enseña roja colonial: lleva la Union Jack y la Estrella de la India. Es un pabellón de aquel dominio, no una bandera nacional que hubieran escogido los indios. El movimiento por la independencia desarrolló sus propias enseñas, que aquí no están dibujadas.",
-          "en": "After colonial rule passed to the British Crown in 1858, several emblems were used to represent India. This one is a colonial Red Ensign, bearing the Union Jack and the Star of India. It is an ensign of that administration, not a national flag chosen by Indians. The independence movement developed flags of its own that are not pictured here."
+          "es": "El dominio directo de la Corona británica comenzó en 1858, pero esta enseña roja con la Union Jack y la Estrella de la India se sitúa hacia 1880: la orden que dio nombre al emblema se creó en 1861. Se empleó para representar a la India colonial en algunos contextos, no fue una bandera nacional elegida por los indios ni el único pabellón del periodo. El movimiento independentista desarrolló otros diseños, no dibujados aquí.",
+          "en": "Direct British Crown rule began in 1858, but this Red Ensign bearing the Union Jack and Star of India dates from around 1880: the order behind the badge was founded in 1861. It represented colonial India in some contexts, but was neither a national flag chosen by Indians nor the period's only ensign. The independence movement developed other designs not drawn here."
         }
       },
       {
@@ -1723,7 +1726,7 @@
       },
       {
         "past": [1991, 2004], "from": 1991, "to": 2004,
-        "name": { "es": "La inscripción de Sadam Huseín", "en": "Saddam Hussein's inscription" },
+        "name": { "es": "La inscripción de 1991", "en": "The 1991 inscription" },
         "text": {
           "es": "En enero de 1991 Sadam Huseín añadió «Allāhu akbar» («Dios es grande») entre las tres estrellas, en un trazo que se atribuye a su propia escritura. El cambio se produjo durante la guerra del Golfo. Aunque el régimen cayó en 2003, este dibujo continuó hasta su revisión de 2004.",
           "en": "In January 1991 Saddam Hussein added ‘Allāhu akbar’ (‘God is great’) between the three stars, in a hand said to be his own. The change came during the Gulf War. Though the regime fell in 2003, the design remained until its 2004 revision."
@@ -1733,16 +1736,16 @@
         "past": [2004, 2008], "from": 2004, "to": 2008,
         "name": { "es": "La escritura cambia, las estrellas siguen", "en": "New lettering, the stars remain" },
         "text": {
-          "es": "El gobierno provisional mantuvo las franjas y las tres estrellas, pero sustituyó la escritura personal de Huseín por letras árabes de estilo cúfico. Una propuesta muy distinta, con franjas azules y una media luna, fue rechazada y nunca se convirtió en pabellón oficial.",
-          "en": "The interim government kept the stripes and three stars but replaced Hussein's personal handwriting with stylised Kufic Arabic lettering. A very different proposed flag with blue stripes and a crescent was rejected and never became the official flag."
+          "es": "Desde 2004 el gobierno provisional mantuvo las franjas y las tres estrellas, pero usó de hecho letras árabes de estilo cúfico en lugar de la escritura atribuida a Huseín; la ley las mencionó expresamente en 2008. Una propuesta distinta, azul y con media luna, fue rechazada y nunca se convirtió en pabellón oficial.",
+          "en": "From 2004 the interim government kept the stripes and three stars but used Kufic Arabic lettering in practice rather than the writing attributed to Hussein; the 2008 law expressly mentioned it. A different blue-and-crescent proposal was rejected and never became an official flag."
         }
       },
       {
         "now": true, "from": 2008,
         "name": { "es": "La inscripción sin las tres estrellas", "en": "The inscription without the three stars" },
         "text": {
-          "es": "El Parlamento aprobó en enero de 2008 una bandera sin las tres estrellas verdes. Conservó el rojo, blanco y negro y la inscripción «Allāhu akbar» en verde, con letras retocadas. Se pensó como solución provisional, pero sigue siendo la bandera iraquí.",
-          "en": "Parliament approved a flag without the three green stars in January 2008. It kept the red, white and black bands and the green ‘Allāhu akbar’ inscription, with revised lettering. Intended as a temporary compromise, it remains Iraq's flag."
+          "es": "El Parlamento votó el 22 de enero de 2008 retirar las tres estrellas verdes, conservando rojo, blanco y negro y la inscripción «Allāhu akbar» en cúfico verde. Según una transcripción y FOTW, la Presidencia emitió la ley el 29 de enero; la gaceta se publicó y la bandera se izó oficialmente el 5 de febrero. Nació como compromiso temporal, pero sigue en uso.",
+          "en": "Parliament voted on 22 January 2008 to remove the three green stars, retaining red, white and black and the green Kufic ‘Allāhu akbar’. A transcription and FOTW date the presidency's issue of the law to 29 January; the gazette appeared and the flag was officially raised on 5 February. Intended as a temporary compromise, it remains in use."
         }
       }
     ]
@@ -1798,10 +1801,10 @@
     ]
   },
   "IT": {
-    "source": "https://en.wikipedia.org/wiki/Flag_of_Italy",
+    "source": "https://presidenza.governo.it/ufficio_Cerimoniale/normativa/dpcm_20060414_precedenze.pdf",
     "note": {
-      "es": "Las versiones desde 1946 conservan el mismo diseño republicano: las diferencias entre las últimas imágenes son especificaciones de color.",
-      "en": "The versions since 1946 keep the same republican design: the differences between the last images are colour specifications."
+      "es": "Las imágenes desde 1946 conservan las tres franjas republicanas: no representan nuevas adopciones. El catálogo cierra el rango del penúltimo dibujo en 2006, pero ese rango no acredita los años de uso de sus tonos. La mención de una circular de 2003 procede de una crónica secundaria enlazada entre las fuentes de la bandera; no se cotejó su original. El artículo 31 del decreto de 2006 remite expresamente a la circular de tonos de 2004. El último dibujo es el icono vigente del juego: no tiene una fecha normativa inscrita ni sus SVG son muestras Pantone certificadas.",
+      "en": "The drawings since 1946 retain the republican three stripes: they do not represent new adoptions. The catalogue ends the penultimate drawing's range in 2006, but that range does not establish when its shades were used. The mention of a 2003 circular comes from a secondary account linked among the flag sources; its original was not checked. Article 31 of the 2006 decree expressly refers back to the 2004 colour circular. The last drawing is the game's current icon: it has no legal date embedded in it, nor are its SVGs certified Pantone samples."
     },
     "times": [
       {
@@ -1822,18 +1825,20 @@
       },
       {
         "past": [2003, 2006], "from": 2003, "to": 2006,
-        "name": { "es": "Se precisan los tonos", "en": "The shades are specified" },
+        "when": { "es": "Dibujo catalogado 2003–2006 · tonos sin fechar", "en": "Drawing catalogued 2003–06 · shades not dated" },
+        "name": { "es": "Otra representación de los tonos", "en": "Another rendering of the shades" },
         "text": {
-          "es": "Una disposición de 2003 fijó tonalidades para reproducir la bandera en las instituciones. No se cambiaron ni el orden de las franjas ni el Estado al que representaban; solo la forma de especificar sus colores. Esas tonalidades se revisaron pocos años después, de ahí que el catálogo conserve imágenes casi idénticas para etapas distintas.",
-          "en": "A 2003 directive specified shades for reproducing the flag at state institutions. Neither the order of the stripes nor the state they represented changed; only the way their colours were specified did. The shades were revised a few years later, which is why the catalogue has nearly identical images for different periods."
+          "es": "Una crónica menciona una circular cromática de 2003, cuyo original no hemos cotejado. Un manual ministerial da códigos distintos, pero no permite fechar su vigencia. El catálogo asigna 2003–2006 a este dibujo; esos años no prueban cuándo se usó cada tono. La disposición de las franjas republicanas no cambió.",
+          "en": "A secondary account mentions a 2003 colour circular, whose original has not been checked. A ministry manual gives different codes but does not establish when they applied. The catalogue assigns 2003–06 to this drawing; those years do not prove when each shade was used. The republican stripe arrangement did not change."
         }
       },
       {
-        "now": true, "from": 2006,
-        "name": { "es": "Los colores reglamentados hoy", "en": "Today's standardised colours" },
+        "now": true, "from": 2004,
+        "when": { "es": "Desde 2004 · tonos recogidos en el decreto de 2006", "en": "Since 2004 · shades codified in the 2006 decree" },
+        "name": { "es": "Tonos vigentes de la tricolor", "en": "Current shades of the tricolour" },
         "text": {
-          "es": "En 2006 se ajustaron las especificaciones cromáticas oficiales del verde, el blanco y el rojo. La bandera sigue siendo la misma tricolor republicana que nació en 1946: no se añadió escudo ni se alteró su composición. La fecha de esta imagen marca la norma de los tonos, no el origen de los tres colores italianos.",
-          "en": "The official colour specifications for green, white and red were adjusted in 2006. It is still the republican tricolour adopted in 1946: no arms were added and its layout did not change. The date of this picture marks a standard for the shades, not the beginning of the three Italian colours."
+          "es": "La circular de 2004 fijó los códigos Pantone vigentes; el artículo 31 del decreto firmado en 2006 se remite expresamente a ella. Se mantuvo la tricolor republicana de 1946 sin escudo: estas fechas regulan tonalidades, no su primera adopción. El «2006» del identificador de la imagen no fecha el primer uso de esos tonos.",
+          "en": "The 2004 circular set the current Pantone codes; Article 31 of the decree signed in 2006 expressly refers back to it. The emblem-free republican tricolour of 1946 remained in place: these dates concern its shades, not its initial adoption. ‘2006’ in the drawing's catalogue identifier does not date the first use of those shades."
         }
       }
     ]
@@ -2206,21 +2211,33 @@
   "MN": {
     "source": "https://www.britannica.com/topic/flag-of-Mongolia",
     "note": {
-      "es": "Se empieza en 1945: los modelos de 1924 y 1940, que también documentan las fuentes, no están en el catálogo de esta ficha. La imagen fechada 1992–2011 es una variante gráfica de la bandera sin estrella; no hay base para presentar 2011 como la adopción de otro símbolo nacional.",
-      "en": "This selection starts in 1945: earlier 1924 and 1940 designs described by the sources are absent from this sheet's catalogue. The drawing dated 1992–2011 is a graphic variant of the starless flag; there is no basis to present 2011 as the adoption of a different national symbol."
+      "es": "Se empieza en 1945: los modelos de 1924 y 1940, que también documentan las fuentes, no están en el catálogo de esta ficha. La imagen fechada 1992–2011 es una variante gráfica de la bandera sin estrella; no hay base para presentar 2011 como la adopción de otro símbolo nacional. El estándar MNS 6262:2011 se anunció en 2011 y entró en vigor el 22-2-2012: no se fija el 8-7-2011 como nueva adopción.",
+      "en": "This selection starts in 1945: earlier 1924 and 1940 designs described by the sources are absent from this sheet's catalogue. The drawing dated 1992–2011 is a graphic variant of the starless flag; there is no basis to present 2011 as the adoption of a different national symbol. Standard MNS 6262:2011 was reported in 2011 and took effect on 22 February 2012: 8 July 2011 is not treated as a new adoption."
     },
     "times": [
       {
-        "past": [1945, 1992], "from": 1945, "to": 1992,
-        "name": { "es": "El soyombo y la estrella", "en": "The soyombo and the star" },
+        "past": [
+          1945,
+          1992
+        ],
+        "from": 1945,
+        "to": 1992,
+        "name": {
+          "es": "El soyombo y la estrella",
+          "en": "The soyombo and the star"
+        },
         "text": {
           "es": "En 1945 Mongolia aprobó la bandera de tres franjas verticales, roja, azul y roja, con el soyombo dorado y una estrella socialista encima. La franja azul recuerda el cielo; la estrella asociaba al Estado con el régimen comunista. Se mantuvo incluso después de las reformas democráticas iniciales.",
           "en": "In 1945 Mongolia approved a vertical red-blue-red flag with a gold soyombo and a socialist star above it. The blue stripe recalls the sky; the star linked the state with communist rule. The flag survived the first democratic reforms."
         }
       },
       {
-        "now": true, "from": 1992,
-        "name": { "es": "Se retira la estrella", "en": "The star is removed" },
+        "now": true,
+        "from": 1992,
+        "name": {
+          "es": "Se retira la estrella",
+          "en": "The star is removed"
+        },
         "text": {
           "es": "El 12 de febrero de 1992 se quitó la estrella, pero permanecieron las tres franjas y el soyombo, un antiguo emblema de la cultura mongola. El dibujo del catálogo fechado hasta 2011 y el que se ve hoy representan el mismo símbolo básico, sin un nuevo cambio político en ese año.",
           "en": "On 12 February 1992 the star was removed, but the three stripes and soyombo, an older Mongolian cultural emblem, remained. The catalogue drawing dated through 2011 and today's flag represent the same basic symbol, without a new political change that year."
@@ -2345,23 +2362,35 @@
     ]
   },
   "MY": {
-    "source": "https://en.wikipedia.org/wiki/Flag_of_Malaysia",
+    "source": "https://dbook.penerangan.gov.my/dbook/dmdocuments/jalur_gemilang_2020/files/basic-html/page6.html",
     "note": {
       "es": "La primera imagen es la bandera de la Federación Malaya de once estados, aprobada en 1950: se conservó al independizarse en 1957. En 1963 nació la federación de Malasia con Sabah, Sarawak y Singapur; la salida de Singapur en 1965 no redujo de nuevo las catorce franjas ni la estrella.",
       "en": "The first image is the eleven-state Federation of Malaya flag, approved in 1950 and retained at independence in 1957. Malaysia was formed with Sabah, Sarawak and Singapore in 1963; Singapore's departure in 1965 did not reduce the fourteen stripes or the star again."
     },
     "times": [
       {
-        "past": [1950, 1963], "from": 1950, "to": 1963,
-        "name": { "es": "Once franjas y once puntas", "en": "Eleven stripes and eleven points" },
+        "past": [
+          1950,
+          1963
+        ],
+        "from": 1950,
+        "to": 1963,
+        "name": {
+          "es": "Once franjas y once puntas",
+          "en": "Eleven stripes and eleven points"
+        },
         "text": {
           "es": "La Federación Malaya izó en mayo de 1950 una bandera de once franjas rojas y blancas y una estrella amarilla de once puntas junto a la media luna. El número correspondía a sus once estados; la misma enseña siguió en uso tras la independencia del 31 de agosto de 1957.",
           "en": "In May 1950 the Federation of Malaya raised a flag with eleven red and white stripes and an eleven-pointed yellow star beside the crescent. The number referred to its eleven states; the same flag remained in use after independence on 31 August 1957."
         }
       },
       {
-        "now": true, "from": 1963,
-        "name": { "es": "La federación amplía la estrella", "en": "The federation enlarges the star" },
+        "now": true,
+        "from": 1963,
+        "name": {
+          "es": "La federación amplía la estrella",
+          "en": "The federation enlarges the star"
+        },
         "text": {
           "es": "Al formarse Malasia el 16 de septiembre de 1963 se añadieron tres franjas y tres puntas a la estrella para representar la incorporación de Sabah, Sarawak y Singapur. Tras la salida de Singapur en 1965 se mantuvo el diseño de catorce: no hubo una nueva bandera de trece franjas.",
           "en": "When Malaysia formed on 16 September 1963, three stripes and three star points were added to represent Sabah, Sarawak and Singapore joining the federation. Its fourteen-part design remained after Singapore's departure in 1965: there was no new thirteen-stripe flag."
@@ -2701,16 +2730,16 @@
       },
       {
         "past": [1947, 1949], "from": 1948, "to": 1948,
-        "when": { "es": "Enero–marzo de 1948", "en": "January–March 1948" },
+        "when": { "es": "Primeros meses de 1948", "en": "Early 1948" },
         "name": { "es": "El primer emblema republicano", "en": "The first republican emblem" },
         "text": {
-          "es": "La monarquía terminó en diciembre de 1947 y la nueva República Popular sustituyó los símbolos reales. Esta imagen representa solo su primer escudo, usado unos meses a comienzos de 1948, sobre el amarillo de la tricolor. El intervalo 1947–1949 del catálogo es demasiado amplio para este dibujo concreto.",
-          "en": "The monarchy ended in December 1947 and the new People's Republic replaced royal symbols. This picture shows only its first arms, used for a few months in early 1948 on the tricolour's yellow band. The catalogue's 1947–1949 interval is too broad for this particular drawing."
+          "es": "La monarquía terminó en diciembre de 1947. El Decreto 3 de enero de 1948 prescribió un escudo con tractor e industrias sobre la franja amarilla: este dibujo lo reconstruye, pero no consta su izado efectivo. Las fuentes discrepan entre marzo y abril sobre el final de ese modelo; el intervalo 1947–1949 del catálogo es demasiado amplio.",
+          "en": "The monarchy ended in December 1947. Decree 3 of January 1948 prescribed arms with a tractor and industry on the yellow band: this drawing reconstructs them, but their actual flying is unverified. Sources differ between March and April on when that design ended; the catalogue's 1947–1949 interval is too broad."
         }
       },
       {
         "past": [1949, 1952], "from": 1948, "to": 1952,
-        "when": { "es": "Marzo de 1948–1952", "en": "March 1948–1952" },
+        "when": { "es": "1948–1952", "en": "1948–1952" },
         "name": { "es": "Un paisaje en el escudo", "en": "A landscape in the arms" },
         "text": {
           "es": "La República Popular cambió enseguida el escudo inicial por un paisaje con montañas, sol naciente e industrias, rodeado de espigas. Las franjas verticales azul, amarilla y roja permanecieron. Aunque la fila del catálogo comienza en 1949, el archivo de Commons identifica esta versión desde 1948.",
@@ -2885,31 +2914,51 @@
     ]
   },
   "SA": {
-    "source": "https://en.wikipedia.org/wiki/Flag_of_Saudi_Arabia",
+    "source": "https://cms.saudiflag.sa/uploads/Saudi_flag_ENGLISH_2023_617441c5ce.pdf",
     "note": {
       "es": "La primera enseña fue la del Néyed, un Estado precursor, no la del reino saudí proclamado en 1932. Antes de la normalización de 1973 se utilizaron diferentes variantes de la inscripción y la espada; las imágenes no fijan por sí solas un único modelo obligatorio para todo el período.",
       "en": "The first banner belonged to Nejd, a predecessor state, not to the Saudi kingdom proclaimed in 1932. Before standardisation in 1973, several versions of the inscription and sword were used; the drawings alone do not establish one mandatory design throughout the period."
     },
     "times": [
       {
-        "past": [0, 1932], "from": 1921, "to": 1932,
-        "name": { "es": "La enseña del Néyed", "en": "The banner of Nejd" },
+        "past": [
+          0,
+          1932
+        ],
+        "from": 1921,
+        "to": 1932,
+        "name": {
+          "es": "La enseña del Néyed",
+          "en": "The banner of Nejd"
+        },
         "text": {
           "es": "Abdulaziz ibn Saúd añadió hacia 1921 una espada bajo la profesión de fe islámica en las enseñas de su Estado, el Néyed. Este dibujo representa una versión de aquel precursor de Arabia Saudí; antes de la unificación también existía el reino del Hiyaz, con una bandera distinta.",
           "en": "Around 1921 Abdulaziz Ibn Saud added a sword below the Islamic profession of faith on banners of his state, Nejd. This drawing represents a version of that Saudi predecessor; before unification the Kingdom of Hejaz also had a different flag."
         }
       },
       {
-        "past": [0, 1973], "from": 1938, "to": 1973,
-        "name": { "es": "La inscripción y la espada curva", "en": "The inscription and curved sword" },
+        "past": [
+          0,
+          1973
+        ],
+        "from": 1938,
+        "to": 1973,
+        "name": {
+          "es": "La inscripción y la espada curva",
+          "en": "The inscription and curved sword"
+        },
         "text": {
           "es": "Después de la unificación proclamada en 1932, se emplearon variantes verdes con la profesión de fe en blanco y una espada. Hacia 1938 el diseño se parecía al actual, aunque la hoja era más curva y el conjunto ocupaba más superficie. No era todavía un modelo fijado de manera definitiva.",
           "en": "After the kingdom's unification was proclaimed in 1932, green variants carried the profession of faith in white and a sword. By about 1938 the design resembled today's, although the blade was more curved and the inscription and sword took more space. It was not yet a fully standardised pattern."
         }
       },
       {
-        "now": true, "from": 1973,
-        "name": { "es": "El modelo normalizado", "en": "The standardised design" },
+        "now": true,
+        "from": 1973,
+        "name": {
+          "es": "El modelo normalizado",
+          "en": "The standardised design"
+        },
         "text": {
           "es": "El 15 de marzo de 1973 se normalizó el modelo con la inscripción árabe y una espada de hoja recta, apuntada hacia el asta. Como la profesión de fe es sagrada en el islam, la bandera no se baja a media asta en señal de duelo.",
           "en": "On 15 March 1973 the design with Arabic lettering and a straight-bladed sword pointing towards the hoist was standardised. Because the profession of faith is sacred in Islam, the flag is not lowered to half-mast for mourning."
@@ -3095,56 +3144,103 @@
     ]
   },
   "SY": {
-    "source": "https://en.wikipedia.org/wiki/Flag_of_Syria",
+    "source": "https://www.crwflags.com/fotw/flags/sy-his2.html",
     "note": {
       "es": "Se omiten algunas enseñas del mandato francés y la de tres estrellas verdes de 1963–1972, cuyo dibujo no existe en el catálogo. La imagen catalogada como 1963–1972 tiene en realidad DOS estrellas: se usa aquí para la República Árabe Unida (Siria y Egipto) en 1958–1961 y para la bandera siria recuperada en 1980–2024, no como prueba de una bandera de 1963. La tricolor de tres estrellas rojas fue de la oposición desde 2011, no sustituyó entonces a la enseña del Gobierno; se empleó de facto desde diciembre de 2024 y quedó definida por el artículo 6 de la Declaración Constitucional de marzo de 2025.",
       "en": "Some French-mandate flags and the 1963–1972 three-green-star flag are omitted: the latter drawing is absent from the catalogue. The image catalogued as 1963–1972 actually has TWO stars, so it illustrates the 1958–1961 United Arab Republic (Syria and Egypt) and Syria's readopted 1980–2024 flag, not a supposed 1963 flag. The three-red-star tricolour was used by the opposition from 2011, not as a replacement for the government flag then; it came into de facto state use in December 2024 and was defined in Article 6 of the March 2025 Constitutional Declaration."
     },
     "times": [
       {
-        "past": [1961, 1963], "from": 1930, "to": 1958,
-        "name": { "es": "Tres estrellas rojas para la república", "en": "Three red stars for the republic" },
+        "past": [
+          1961,
+          1963
+        ],
+        "from": 1932,
+        "to": 1958,
+        "name": {
+          "es": "Tres estrellas rojas para la república",
+          "en": "Three red stars for the republic"
+        },
         "text": {
-          "es": "La constitución siria de mayo de 1930 estableció la tricolor verde, blanca y negra con tres estrellas rojas, todavía bajo mandato francés. Siguió siendo la bandera del país tras la independencia plena de 1946 hasta la unión con Egipto en 1958; el dibujo del catálogo también sirve para su restablecimiento en 1961.",
-          "en": "Syria's May 1930 constitution established the green, white and black tricolour with three red stars while still under French mandate. It remained the country's flag after full independence in 1946 until union with Egypt in 1958; the same catalogue drawing also represents its restoration in 1961."
+          "es": "La Constitución siria de 1930 estableció la tricolor verde, blanca y negra con tres estrellas rojas, todavía bajo mandato francés. Empezó a izarse en 1932 y siguió siendo la bandera del país tras la independencia plena de 1946 hasta la unión con Egipto en 1958; el dibujo del catálogo también sirve para su restablecimiento en 1961.",
+          "en": "The 1930 Syrian constitution established the green, white and black tricolour with three red stars while still under French mandate. It was first raised in 1932 and remained the country's flag after full independence in 1946 until union with Egypt in 1958; the same catalogue drawing also represents its restoration in 1961."
         }
       },
       {
-        "past": [1963, 1972], "from": 1958, "to": 1961,
-        "name": { "es": "La bandera de la unión con Egipto", "en": "The union flag shared with Egypt" },
+        "past": [
+          1963,
+          1972
+        ],
+        "from": 1958,
+        "to": 1961,
+        "name": {
+          "es": "La bandera de la unión con Egipto",
+          "en": "The union flag shared with Egypt"
+        },
         "text": {
           "es": "Al unirse Siria y Egipto en la República Árabe Unida en 1958, la nueva enseña común llevó dos estrellas verdes por sus dos partes. Es la bandera de esa unión de Estados, no un diseño sirio independiente ni la enseña de tres estrellas verdes de 1963.",
           "en": "When Syria and Egypt formed the United Arab Republic in 1958, its shared flag carried two green stars for the two parts. It is the union's flag, not a separate Syrian design or the three-green-star flag introduced in 1963."
         }
       },
       {
-        "past": [1961, 1963], "from": 1961, "to": 1963,
-        "name": { "es": "Vuelve la bandera de 1930", "en": "The 1930 flag returns" },
+        "past": [
+          1961,
+          1963
+        ],
+        "from": 1961,
+        "to": 1963,
+        "name": {
+          "es": "Vuelve la bandera de 1930",
+          "en": "The 1930 flag returns"
+        },
         "text": {
           "es": "Tras la separación de la República Árabe Unida en septiembre de 1961, Siria volvió a usar la enseña verde, blanca y negra de tres estrellas rojas. En 1963 se sustituyó por otra bandera, con tres estrellas verdes sobre rojo, blanco y negro, que esta selección no dibuja.",
           "en": "After leaving the United Arab Republic in September 1961, Syria returned to the green, white and black flag with three red stars. In 1963 it was replaced by a DIFFERENT flag with three green stars on red, white and black; this selection has no drawing of that flag."
         }
       },
       {
-        "past": [1972, 1980], "from": 1972, "to": 1980,
-        "name": { "es": "El halcón de la federación", "en": "The federation's hawk" },
+        "past": [
+          1972,
+          1980
+        ],
+        "from": 1972,
+        "to": 1980,
+        "name": {
+          "es": "El halcón de la federación",
+          "en": "The federation's hawk"
+        },
         "text": {
           "es": "En enero de 1972 Siria adoptó una bandera roja, blanca y negra con el halcón de Quraysh al integrarse en la Federación de Repúblicas Árabes. Continuó usándola después de la disolución de la federación en 1977, hasta 1980.",
           "en": "In January 1972 Syria adopted a red, white and black flag with the Hawk of Quraish on joining the Federation of Arab Republics. It continued to use the flag after the federation dissolved in 1977, until 1980."
         }
       },
       {
-        "past": [1963, 1972], "from": 1980, "to": 2024,
-        "name": { "es": "Regresan las dos estrellas verdes", "en": "The two green stars return" },
+        "past": [
+          1963,
+          1972
+        ],
+        "from": 1980,
+        "to": 2024,
+        "name": {
+          "es": "Regresan las dos estrellas verdes",
+          "en": "The two green stars return"
+        },
         "text": {
           "es": "El 29 de marzo de 1980 Siria recuperó para su bandera nacional las dos estrellas verdes de la antigua enseña de la República Árabe Unida, aunque aquella unión ya no existía. Este fue el símbolo del Gobierno sirio hasta diciembre de 2024, mientras la oposición empleaba el de tres estrellas rojas.",
           "en": "On 29 March 1980 Syria brought the former United Arab Republic flag's two green stars back to its national flag, although the union no longer existed. It represented the Syrian government until December 2024 while the opposition flew the three-red-star flag."
         }
       },
       {
-        "now": true, "from": 2024,
-        "when": { "es": "De facto desde diciembre de 2024; oficial desde marzo de 2025", "en": "De facto since December 2024; official since March 2025" },
-        "name": { "es": "Tres estrellas rojas, de nuevo", "en": "Three red stars return" },
+        "now": true,
+        "from": 2024,
+        "when": {
+          "es": "De facto desde diciembre de 2024; oficial desde marzo de 2025",
+          "en": "De facto since December 2024; official since March 2025"
+        },
+        "name": {
+          "es": "Tres estrellas rojas, de nuevo",
+          "en": "Three red stars return"
+        },
         "text": {
           "es": "Tras la caída del gobierno de Asad el 8 de diciembre de 2024, la tricolor verde, blanca y negra usada por la oposición pasó a emplearse como enseña estatal. El artículo 6 de la Declaración Constitucional del 13 de marzo de 2025 fijó las tres estrellas rojas y la proporción 2:3; evoca el modelo de 1930, originalmente de proporción 1:2.",
           "en": "After the fall of the Assad government on 8 December 2024, the opposition's green, white and black tricolour came into state use. Article 6 of the Constitutional Declaration of 13 March 2025 specified three red stars and a 2:3 ratio; it recalls the 1930 design, originally in a 1:2 ratio."
@@ -3187,42 +3283,70 @@
     ]
   },
   "TM": {
-    "source": "https://en.wikipedia.org/wiki/Flag_of_Turkmenistan",
+    "source": "https://www.crwflags.com/fotw/flags/tm.html",
     "note": {
       "es": "El catálogo fecha la imagen soviética desde 1925, pero el dibujo concreto —con las figuras cerca del asta— es de 1974–1992. Hubo varias banderas soviéticas anteriores que no aparecen aquí.",
       "en": "The catalogue dates the Soviet drawing from 1925, but this particular layout—with its symbols near the hoist—is from 1974–1992. Earlier Soviet flags are not pictured here."
     },
     "times": [
       {
-        "past": [1925, 1992], "from": 1974, "to": 1992,
-        "name": { "es": "La última enseña soviética", "en": "The last Soviet-era flag" },
+        "past": [
+          1925,
+          1992
+        ],
+        "from": 1974,
+        "to": 1992,
+        "name": {
+          "es": "La última enseña soviética",
+          "en": "The last Soviet-era flag"
+        },
         "text": {
           "es": "La república soviética usaba desde 1953 una bandera roja con hoz, martillo y estrella sobre dos franjas azules. En 1974 se desplazaron las figuras hacia el asta: es esta variante la que se ve aquí. Turkmenistán la conservó unos meses después de independizarse en octubre de 1991, hasta que eligió otra en 1992.",
           "en": "From 1953 the Soviet republic used a red flag with a hammer, sickle and star above two blue bands. In 1974 the symbols were moved towards the hoist: that is the version shown here. Turkmenistan kept it briefly after independence in October 1991, until it chose another in 1992."
         }
       },
       {
-        "past": [1992, 1997], "from": 1992, "to": 1997,
-        "name": { "es": "La luna creciente y los motivos de alfombra", "en": "Crescent and carpet motifs" },
+        "past": [
+          1992,
+          1997
+        ],
+        "from": 1992,
+        "to": 1997,
+        "name": {
+          "es": "La luna creciente y los motivos de alfombra",
+          "en": "Crescent and carpet motifs"
+        },
         "text": {
           "es": "La nueva bandera de 1992 cambió el rojo soviético por verde y puso una media luna y cinco estrellas blancas junto a una franja granate. En esta franja aparecen cinco motivos de las alfombras turcomanas, asociados a distintos grupos de la población. Todavía no llevaba las ramas de olivo.",
           "en": "The 1992 flag replaced Soviet red with green and placed a white crescent and five stars beside a maroon stripe. The stripe carries five traditional Turkmen carpet motifs associated with different groups of people. It did not yet include the olive branches."
         }
       },
       {
-        "past": [1997, 2001], "from": 1997, "to": 2001,
-        "name": { "es": "Unas ramas para la neutralidad", "en": "Olive branches for neutrality" },
+        "past": [
+          1997,
+          2001
+        ],
+        "from": 1997,
+        "to": 2001,
+        "name": {
+          "es": "Unas ramas para la neutralidad",
+          "en": "Olive branches for neutrality"
+        },
         "text": {
           "es": "Tras el reconocimiento internacional de la neutralidad del país, en 1997 se añadieron ramas de olivo doradas bajo los cinco motivos de alfombra. El verde, la luna creciente y las estrellas siguieron en el mismo conjunto; también se ajustó la colocación de estas últimas.",
           "en": "After international recognition of the country's neutrality, golden olive branches were added beneath the five carpet motifs in 1997. The green field, crescent and stars remained, though the placement of the latter was also adjusted."
         }
       },
       {
-        "now": true, "from": 2001,
-        "name": { "es": "El diseño en nuevas proporciones", "en": "The design with revised proportions" },
+        "now": true,
+        "from": 2001,
+        "name": {
+          "es": "El dibujo revisado en 2001",
+          "en": "The design revised in 2001"
+        },
         "text": {
-          "es": "En 2001 se revisó el tamaño de la bandera: pasó de la proporción 1:2 a 2:3 y se aclaró el verde. Conserva la franja de alfombras y olivo, el creciente y las cinco estrellas. Es una modificación del emblema nacido con la independencia, no una vuelta al pabellón soviético.",
-          "en": "In 2001 the flag's proportions changed from 1:2 to 2:3 and its green became lighter. It still bears the carpet-and-olive stripe, crescent and five stars. This is a revision of the design born with independence, not a return to the Soviet flag."
+          "es": "En 2001 se revisaron la relación de aspecto y detalles de los motivos, las estrellas y la media luna, según FOTW a partir de información de la oficina turcomana de normalización. El art. 2 de la ley vigente fija alto:largo en 2:3; no permite deducir de él la proporción exacta de todas las versiones anteriores.",
+          "en": "In 2001 the aspect ratio and details of the motifs, stars and crescent were revised, according to FOTW citing Turkmenistan’s standards office. Article 2 of the current law specifies a 2:3 height-to-length ratio; it does not establish the exact proportions of every earlier version."
         }
       }
     ]
@@ -3254,27 +3378,42 @@
     ]
   },
   "TW": {
-    "source": "https://en.wikipedia.org/wiki/Flag_of_the_Republic_of_China",
+    "source": "https://culture.teldap.tw/culture/index.php?option=com_content&view=article&id=225%3Athe-story-of-the-national-flag-of-the-republic-of-china&catid=158%3Aarchives-and-databases",
     "note": {
       "es": "Esta es la historia de la bandera de la República de China, hoy usada en Taiwán, no una sucesión de banderas que ondearon en la isla. La enseña de cinco colores pertenecía a su gobierno en China continental entre 1912 y 1928; Taiwán estuvo bajo dominio japonés hasta 1945. La bandera roja fue enseña naval antes de hacerse nacional en 1928 y llegó a la isla en 1945. No se muestran banderas del período colonial ni propuestas de independencia.",
       "en": "This is the history of the Republic of China's flag, now flown in Taiwan, not a sequence of flags flown on the island. The five-colour flag belonged to its government on the mainland in 1912–1928; Taiwan was under Japanese rule until 1945. The red flag was a naval ensign before becoming national in 1928 and came into use on the island in 1945. Colonial flags and independence proposals are omitted."
     },
     "times": [
       {
-        "past": [1912, 1928], "from": 1912, "to": 1928,
-        "name": { "es": "Los cinco colores de la república", "en": "The republic's five colours" },
+        "past": [
+          1912,
+          1928
+        ],
+        "from": 1912,
+        "to": 1928,
+        "name": {
+          "es": "Los cinco colores de la república",
+          "en": "The republic's five colours"
+        },
         "text": {
           "es": "La República de China adoptó en el continente una bandera con cinco franjas horizontales en 1912. Era su enseña nacional antes de la adopción de la bandera roja del sol blanco; no representaba entonces a Taiwán, que se hallaba bajo administración japonesa.",
           "en": "The Republic of China adopted a five-stripe flag on the mainland in 1912. It was its national flag before adoption of the red flag with the white sun; it did not represent Taiwan at the time, when the island was under Japanese rule."
         }
       },
       {
-        "now": true, "from": 1928,
-        "when": { "es": "De la República de China desde 1928; en Taiwán desde 1945", "en": "Republic of China since 1928; in Taiwan since 1945" },
-        "name": { "es": "El sol blanco sobre campo rojo", "en": "The white sun on a red field" },
+        "now": true,
+        "from": 1928,
+        "when": {
+          "es": "Nacional en la República de China desde el 17-12-1928; en Taiwán desde 1945",
+          "en": "National in the Republic of China since 17 Dec 1928; in Taiwan since 1945"
+        },
+        "name": {
+          "es": "El sol blanco sobre campo rojo",
+          "en": "The white sun on a red field"
+        },
         "text": {
-          "es": "El gobierno nacionalista convirtió en bandera nacional de la República de China la enseña roja con cantón azul y sol blanco de doce rayos el 28 de octubre de 1928. El sol procedía del diseño de Lu Haodong y el campo rojo fue añadido por Sun Yat-sen; el uso de esta bandera en Taiwán comenzó al terminar el dominio japonés en 1945.",
-          "en": "The Nationalist government made the red flag with a blue canton and twelve-rayed white sun the Republic of China's national flag on 28 October 1928. Lu Haodong had designed the sun and Sun Yat-sen added the red field; its use in Taiwan began when Japanese rule ended in 1945."
+          "es": "El gobierno nacionalista convirtió en bandera nacional de la República de China la enseña roja con cantón azul y sol blanco de doce rayos con la promulgación del 17 de diciembre de 1928. El sol procedía del diseño de Lu Haodong y el campo rojo fue añadido por Sun Yat-sen; el uso de esta bandera en Taiwán comenzó al terminar el dominio japonés en 1945.",
+          "en": "The Nationalist government made the red flag with a blue canton and twelve-rayed white sun the Republic of China's national flag on its promulgation of 17 December 1928. Lu Haodong had designed the sun and Sun Yat-sen added the red field; its use in Taiwan began when Japanese rule ended in 1945."
         }
       }
     ]
@@ -3326,8 +3465,8 @@
         "past": [1917, 1921], "from": 1918, "to": 1921,
         "name": { "es": "La república ucraniana", "en": "The Ukrainian republic" },
         "text": {
-          "es": "Durante el derrumbe del Imperio ruso surgió en 1917 la República Popular Ucraniana, que empleó el azul y amarillo como símbolos propios y fijó la disposición azul arriba en 1918. Esta imagen usa azul claro. La lucha por su independencia acabó con la incorporación de la mayor parte de su territorio a la Ucrania soviética; la bicolor desapareció de los símbolos oficiales durante décadas.",
-          "en": "As the Russian Empire collapsed in 1917, the Ukrainian People's Republic emerged, using blue and yellow as its symbols and setting blue above yellow in 1918. This drawing uses light blue. Its struggle for independence ended with most of its territory becoming Soviet Ukraine; the bicolour disappeared from official symbols for decades."
+          "es": "Durante el derrumbe del Imperio ruso surgió en 1917 la República Popular Ucraniana. Entre 1918 y 1921 distintas autoridades ucranianas emplearon azul y amarillo, pero las fuentes describen variantes en el orden de las franjas. Esta imagen muestra una versión con azul claro arriba, no todas las enseñas del periodo. La mayor parte del territorio pasó a la Ucrania soviética y la bicolor dejó de ser su símbolo estatal.",
+          "en": "As the Russian Empire collapsed, the Ukrainian People's Republic emerged in 1917. Between 1918 and 1921 different Ukrainian authorities used blue and yellow, but sources record variations in stripe order. This drawing shows a light-blue-above-yellow version, not every flag of the period. Most of the territory became Soviet Ukraine, and the bicolour ceased to be its state symbol."
         }
       },
       {

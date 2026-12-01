@@ -17,7 +17,8 @@ const NOW = new Date('2026-11-18T12:00:00+01:00');
 async function scan(page: Page): Promise<string | null> {
   const code = page.locator('.qr-code');
   await expect(code).toBeVisible();
-  const shot = await code.screenshot();
+  // A phone's device scale can triple both dimensions; scan at CSS resolution, as on screen.
+  const shot = await code.screenshot({ scale: 'css' });
   const px = await page.evaluate(async (b64) => {
     const img = new Image();
     await new Promise((ok, no) => {

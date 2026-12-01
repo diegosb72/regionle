@@ -811,8 +811,8 @@
         "by": "Fatumafuti",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "es": "Pola Island, en Samoa Americana",
-        "en": "Pola Island, American Samoa",
+        "es": "Farallones identificados como Pola en Commons; la geolocalización de la cámara es contradictoria",
+        "en": "Cliffs identified as Pola on Commons; the camera geotag conflicts with that location",
         "sha256": "202cd7d6419302bd19dbfb1968fc26dff5bc2346a9be411d608fec0ad5e9029a"
       },
       {
@@ -903,8 +903,8 @@
         "by": "Valerii Tkachenko",
         "licence": "CC BY 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-        "es": "Kitzbühel en invierno, Austria",
-        "en": "Kitzbühel in winter, Austria",
+        "es": "Una calle nevada de Austria",
+        "en": "A snow-covered street in Austria",
         "sha256": "ea9ebcd8895e4406365c25826aac68e218b9c5b00e0b351e5474984ed13dfb08"
       },
       {
@@ -931,6 +931,7 @@
         ],
         "title": "Catedral de San Esteban, Viena, Austria, 2020-01-31, DD 84.jpg",
         "by": "Diego Delso",
+        "byUrl": "https://delso.photo/",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "es": "Interior de la catedral de San Esteban, Viena",
@@ -1189,7 +1190,7 @@
           640
         ],
         "title": "Jomala church 2 retouched.jpg",
-        "by": "MrFinland",
+        "by": "MrFinland / AlMare (retoque)",
         "licence": "CC BY-SA 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
         "es": "La iglesia de San Olaf, en Jomala",
@@ -5409,8 +5410,8 @@
         "by": "Timo Newton-Syms from Chalfont St Giles, Bucks, UK",
         "licence": "CC BY-SA 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-        "es": "Una sauna de humo en Ruka, Finlandia",
-        "en": "A smoke sauna in Ruka, Finland",
+        "es": "Una sauna de humo tradicional en Finlandia",
+        "en": "A traditional smoke sauna in Finland",
         "sha256": "d1e10127c676981996e82dfdb89e977b514ca06e23cffb86650e6db9f8e8cf36"
       }
     ],
@@ -6252,8 +6253,8 @@
         "by": "Tylda",
         "licence": "CC BY-SA 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-        "es": "Vista desde las Islas de la Salvación, Guayana Francesa",
-        "en": "View from the Salvation Islands, French Guiana",
+        "es": "El puerto de Île Royale y la isla Saint-Joseph vistos desde Île Royale, Guayana Francesa",
+        "en": "Île Royale harbour and Saint-Joseph Island seen from Île Royale, French Guiana",
         "sha256": "da4cc3c42b6414879b81f0cf67b29b920697f1b554dd350cacdb133e9fd92695"
       },
       {
@@ -6309,11 +6310,11 @@
           640
         ],
         "title": "Ariane 5ES rolls out.jpg",
-        "by": "DLR German Aerospace Center",
+        "by": "DLR German Aerospace Center / Thilo Kranz",
         "licence": "CC BY 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-        "es": "Un cohete Ariane 5 en el Centro Espacial de Guayana",
-        "en": "An Ariane 5 rocket at the Guiana Space Centre",
+        "es": "Un Ariane 5ES ante la puerta de su edificio de montaje, Guayana Francesa",
+        "en": "An Ariane 5ES at the assembly building doorway, French Guiana",
         "sha256": "89cbdc426370f999948e71e1c3cd414ec69f1aaf5d295a5971516cb5f3025c4c"
       },
       {
@@ -6787,8 +6788,8 @@
         "by": "Guilhem Pouxviel",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "es": "El cráter del volcán La Soufrière, Guadalupe",
-        "en": "The crater of La Soufrière volcano, Guadeloupe",
+        "es": "Fumarolas en la cima de La Soufrière, Guadalupe",
+        "en": "Fumaroles at the summit of La Soufrière, Guadeloupe",
         "sha256": "d6e8e611de7e85fd6b47a489cbc5efbb4cf222adee0d910e631f2dc102c9d46d"
       },
       {
@@ -7319,8 +7320,8 @@
         "title": "Banco Centra Da Guine Bissau.JPG",
         "by": "Mailsonribeiro",
         "licence": "Public domain",
-        "es": "Edificio del banco central en Guinea-Bisáu",
-        "en": "Central bank building in Guinea-Bissau",
+        "es": "Edificio bancario identificado en Commons como banco nacional de Bisáu",
+        "en": "Bank building identified on Commons as a national bank in Bissau",
         "sha256": "6c0084b1b54a855573eeb454f20d4e042869f32f068c6b72069e17389c3d5d16"
       }
     ],
@@ -12331,8 +12332,8 @@
         "by": "P. Hughes",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "es": "Costa norte de Montserrat",
-        "en": "Northern coast of Montserrat",
+        "es": "Costa noroeste de Montserrat, vista desde un barco",
+        "en": "Northwestern coast of Montserrat, seen from a ship",
         "sha256": "bf2973aa2c6c8a150be3177a724dae6568fa757a94fadd643fff84e9c9b83826"
       },
       {
@@ -13875,7 +13876,7 @@
         "licence": "CC BY-SA 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "es": "Universidad de Dhofar, cerca de Salalah, Omán",
-        "en": "Dhofar University in Salalah, Oman",
+        "en": "Dhofar University near Salalah, Oman",
         "sha256": "023c19d7fef110798be81e509aa57162a4c92cc2aba13ca67ceb26dd981f206d"
       }
     ],
@@ -14332,11 +14333,11 @@
           640
         ],
         "title": "Ceiling of Frere Hall.jpg",
-        "by": "Sadequain",
+        "by": "Madiha Naqsh Siddiqui (Chyczx)",
         "licence": "CC BY-SA 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-        "es": "Techo de Frere Hall, Karachi, Pakistán",
-        "en": "Ceiling of Frere Hall, Karachi, Pakistan",
+        "es": "Mural de Sadequain en el techo de Frere Hall, Karachi",
+        "en": "Sadequain’s mural on the ceiling of Frere Hall, Karachi",
         "sha256": "d2d165968a67746fea3977ca2b1847006516ef1a4dc4541514c76b8f63fb5588"
       },
       {
@@ -14764,8 +14765,8 @@
         "by": "أمين",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "es": "Un hospital en Belén, Cisjordania",
-        "en": "A hospital in Bethlehem, West Bank",
+        "es": "Entrada del hospital de Beit Jala, Cisjordania",
+        "en": "Entrance to Beit Jala Hospital, West Bank",
         "sha256": "de3b676cbd0b543d89dbbf318354da62289269886800a7e00cef1d31df0a15a0"
       },
       {
@@ -20170,8 +20171,8 @@
         "by": "August Dominus",
         "licence": "CC0",
         "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-        "es": "El cabo de Buena Esperanza, Sudáfrica",
-        "en": "The Cape of Good Hope, South Africa",
+        "es": "Costa sudafricana: Commons la llama cabo de Buena Esperanza, pero sus coordenadas discrepan",
+        "en": "South African coast: Commons calls it the Cape of Good Hope, but its geotag conflicts",
         "sha256": "7b6747651771eb675205932d1ae126a7d448f5a7af3f0ff7adcfb38239715969"
       },
       {

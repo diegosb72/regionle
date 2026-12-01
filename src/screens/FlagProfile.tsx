@@ -363,7 +363,10 @@ export function FlagProfile({ id, world, onOpen, onClose }: { id: string; world:
   const flies = flag?.of ? world.byId.get(flag.of) : undefined;
   if (flies) flagRows.push({ name: L('Es la de', 'It is that of'), value: <span className="fp-owner">{land(flies.id)}</span> });
   if (flag?.adopted) flagRows.push({ name: L('Adoptada', 'Adopted'), value: dayText(flag.adopted) });
-  if (flag?.changed) flagRows.push({ name: L('Como es hoy, desde', 'As it is today, since'), value: dayText(flag.changed) });
+  if (flag?.changed) flagRows.push({
+    name: flag.changedKind === 'shades' ? L('Tonos especificados en', 'Shades specified in') : L('Como es hoy, desde', 'As it is today, since'),
+    value: dayText(flag.changed),
+  });
   if (flag?.ratio)
     flagRows.push({ name: L('Proporción', 'Proportions'), value: flag.ratio, note: drawing
       ? L('de alto por ancho; este dibujo respeta sus proporciones', 'height to width; this drawing keeps its original proportions')
@@ -410,10 +413,11 @@ export function FlagProfile({ id, world, onOpen, onClose }: { id: string; world:
               </div>
             )}
             <div className="fp-id">
-              <img className="fp-flag" src={flagSrc} style={drawing && flag?.ratio ? { aspectRatio: flag.ratio.split(':').reverse().join(' / ') } : undefined} alt={flag?.status === 'proposal' ? L(`Propuesta no oficial de bandera para ${name}`, `Unofficial flag proposal for ${name}`) : flies ? L(`Bandera de ${nm(flies.n)}, que representa a ${name} en el juego`, `Flag of ${nm(flies.n)}, representing ${name} in the game`) : L(`Bandera de ${name}`, `Flag of ${name}`)} draggable={false} />
+              <img className="fp-flag" src={flagSrc} style={drawing && flag?.ratio ? { aspectRatio: flag.ratio.split(':').reverse().join(' / ') } : undefined} alt={flag?.status === 'proposal' ? L(`Propuesta no oficial de bandera para ${name}`, `Unofficial flag proposal for ${name}`) : flag?.status === 'unofficial' ? L(`Enseña no oficial usada en ${name}`, `Unofficial flag used in ${name}`) : flies ? L(`Bandera de ${nm(flies.n)}, que representa a ${name} en el juego`, `Flag of ${nm(flies.n)}, representing ${name} in the game`) : L(`Bandera de ${name}`, `Flag of ${name}`)} draggable={false} />
               <div>
                 <p className="kicker">{nm(where)}</p>
                 {flag?.status === 'proposal' && <p className="fp-flagstatus">{L('Propuesta no oficial · sin bandera oficial', 'Unofficial proposal · no official flag')}</p>}
+                {flag?.status === 'unofficial' && <p className="fp-flagstatus">{L('Enseña no oficial · sin adopción legal', 'Unofficial flag · not legally adopted')}</p>}
                 {official && <p className="fp-official">{official}</p>}
                 {profile.local && profile.local !== official && (
                   <p className={official ? 'fp-local' : 'fp-official'} lang={profile.localLang}>
@@ -430,6 +434,7 @@ export function FlagProfile({ id, world, onOpen, onClose }: { id: string; world:
               {paragraphs(profile.about).map((text) => (
                 <p key={text}>{text}</p>
               ))}
+              {profile.reviewPending?.about && <aside className="fp-review" role="note">{L('Borrador editorial · pendiente de revisión. Las referencias son provisionales.', 'Editorial draft · pending review. References are provisional.')}</aside>}
               <Sources sources={profile.sources?.about} />
             </section>
           ) : (
@@ -477,7 +482,7 @@ export function FlagProfile({ id, world, onOpen, onClose }: { id: string; world:
           )}
 
           <section className="fp-sec fp-flagsec">
-            <h3>{flag?.status === 'proposal' ? L('La propuesta de bandera (no oficial)', 'The flag proposal (unofficial)') : L('La bandera', 'The flag')}</h3>
+            <h3>{flag?.status === 'proposal' ? L('La propuesta de bandera (no oficial)', 'The flag proposal (unofficial)') : flag?.status === 'unofficial' ? L('La enseña mostrada (no oficial)', 'The displayed flag (unofficial)') : L('La bandera', 'The flag')}</h3>
             <div className="fp-flag-in">
               <figure>
                 <img className="fp-flag-big" src={flagSrc} style={drawing && flag?.ratio ? { aspectRatio: flag.ratio.split(':').reverse().join(' / ') } : undefined} alt="" draggable={false} />
@@ -522,6 +527,7 @@ export function FlagProfile({ id, world, onOpen, onClose }: { id: string; world:
                 })}
               </dl>
             )}
+            {flag?.text && profile.reviewPending?.flag && <aside className="fp-review" role="note">{L('Borrador editorial · pendiente de revisión. Las referencias son provisionales.', 'Editorial draft · pending review. References are provisional.')}</aside>}
             {flag?.text && <Sources sources={profile.sources?.flag} />}
           </section>
 
