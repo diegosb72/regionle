@@ -377,8 +377,8 @@ export function Home({ world }: { world: World }) {
         </h2>
         <p className="lead">
           {L(
-            'Provincias, estados y regiones de casi todos los países, además de capitales, banderas, ciudades, ríos, mares, picos y cifras. Elige qué quieres aprender, juega las veces que quieras y repasa lo que falles.',
-            'Provinces, states and regions of almost every country, plus capitals, flags, cities, rivers, seas, peaks and figures. Choose what you want to learn, play as often as you like and review what you miss.',
+            'Provincias, estados y regiones de casi todos los países, y también capitales, banderas, ciudades, ríos y cifras. Elige qué aprender, juega cuando quieras y repasa lo que falles.',
+            'Provinces, states and regions of almost every country, plus capitals, flags, cities, rivers and figures. Choose what to learn, play whenever you like and review what you miss.',
           )}
         </p>
         <div className="hero-cta">
