@@ -51,8 +51,8 @@ function BingoHow() {
         <li>
           <b>{L('Decide cómo salen las piezas y reparte los cartones.', 'Decide how the pieces come up and hand out the cards.')}</b>{' '}
           {L(
-            'Iluminadas en el mapa, o por su bandera, su capital, su silueta o su nombre. Los cartones, de 3, 4 o 5 nombres de lado, van impresos o en el móvil de cada cual, con un enlace o un código QR; todos son distintos y llevan un número.',
-            'Lit up on the map, or by their flag, their capital, their outline or their name. The cards, 3, 4 or 5 names across, are printed or on each one’s phone, with a link or a QR code; they are all different and each has a number.',
+            'Puedes sacar las piezas por su lugar en el mapa, por su bandera, su capital, su silueta o su nombre. Los cartones son de 3 × 3, 4 × 4 o 5 × 5 casillas; puedes imprimirlos o abrirlos en el móvil de cada jugador con un enlace o un código QR. Todos son distintos y llevan un número.',
+            'Call each piece by its place on the map, flag, capital, outline or name. Cards are 3 × 3, 4 × 4 or 5 × 5 squares. Print them, or open them on each player’s phone from a link or QR code. Every card is different and numbered.',
           )}
         </li>
         <li>
@@ -60,10 +60,10 @@ function BingoHow() {
           {L('Quien tenga en su cartón el nombre de la que sale, lo marca. Puedes enseñar el nombre de cada una, o no.', 'Whoever has on their card the name of the one that comes up marks it. You can show the name of each one, or not.')}
         </li>
         <li>
-          <b>{L('Comprueba a quien cante línea o bingo.', 'Check whoever calls a line or bingo.')}</b>{' '}
+          <b>{L('Si alguien canta línea o bingo, comprueba su cartón.', 'When someone calls a line or bingo, check their card.')}</b>{' '}
           {L(
-            'Una línea es una fila, una columna o una diagonal entera; el bingo, el cartón completo. Escribe el número de su cartón y la pantalla dice si es verdad.',
-            'A line is a whole row, column or diagonal; bingo, the full card. Type the number of their card and the screen says whether it is true.',
+            'Una línea es una fila, una columna o una diagonal entera; hay bingo con el cartón completo. Escribe el número del cartón y la pantalla te dirá si tiene razón.',
+            'A line is a whole row, column or diagonal; bingo is the full card. Enter the card number and the screen tells you whether their call is right.',
           )}
         </li>
       </ol>

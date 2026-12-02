@@ -42,7 +42,7 @@
 }
 .act-goal-unit {
   color: var(--ink-3);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .act-goal-now {
   display: grid;

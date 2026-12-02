@@ -37,7 +37,7 @@
 .fg-count,
 .fg-none {
   color: var(--ink-3);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .fg-body {
   display: grid;
@@ -147,7 +147,7 @@
 }
 .fg-tile small {
   color: var(--ink-3);
-  font-size: calc(12px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
   line-height: 1.2;
 }
 
@@ -157,7 +157,7 @@
 .fg-what {
   margin-top: 4px;
   color: var(--ink-3);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .fg-big {
   display: flex;
@@ -182,7 +182,7 @@
   display: grid;
   gap: 6px;
   margin: 0;
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .fg-credit > div {
   display: grid;
@@ -209,14 +209,14 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 
 .fg-all {
   padding-top: 14px;
   border-top: 1px solid var(--line);
   color: var(--ink-2);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .fg-all summary {
   cursor: pointer;

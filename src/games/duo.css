@@ -96,7 +96,7 @@
   border: 1px solid var(--duo);
   border-radius: 999px;
   background: var(--duo-soft);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   line-height: 1.35;
 }
 .duo-turn span {
@@ -173,7 +173,7 @@
 }
 .duo-total {
   color: var(--ink-2);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .duo-total strong {
   color: var(--ink);
@@ -281,5 +281,5 @@
   background: var(--bg);
   color: var(--ink);
   /* Not smaller: a phone would zoom in on a smaller letter when the line is written in. */
-  font-size: calc(16px * var(--fs));
+  font-size: calc(var(--fs-16) * var(--fs));
 }

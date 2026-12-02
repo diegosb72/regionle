@@ -44,7 +44,7 @@
 }
 .rose-btn small {
   color: var(--ink-3);
-  font-size: calc(12px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
 }
 .rose-btn:hover:not(:disabled) {
   border-color: var(--brand);
@@ -103,7 +103,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-  font-size: calc(12px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
   font-weight: 600;
   overflow-wrap: break-word;
   hyphens: auto;
@@ -120,7 +120,7 @@
 }
 .bearing-from span {
   color: var(--ink-3);
-  font-size: calc(12px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;

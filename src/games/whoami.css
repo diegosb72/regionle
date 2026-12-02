@@ -5,7 +5,7 @@
 .whoami-count {
   margin-top: 2px;
   color: var(--ink-2);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .whoami-count b {
   color: var(--ink-3);
@@ -43,7 +43,7 @@
   border-radius: 50%;
   background: var(--bg-2);
   color: var(--ink-2);
-  font-size: calc(12px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
   font-weight: 700;
 }
 .clue-flag,

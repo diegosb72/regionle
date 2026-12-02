@@ -44,7 +44,7 @@
 }
 .qr-note {
   color: var(--ink-3);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   text-align: center;
 }
 .qr-note:empty {

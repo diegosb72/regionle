@@ -58,7 +58,7 @@
   border-radius: var(--r-1);
   background: var(--card);
   color: var(--ink);
-  font-size: calc(16px * var(--fs));
+  font-size: calc(var(--fs-16) * var(--fs));
   font-weight: 400;
 }
 .task-name input[aria-invalid='true'] {
@@ -124,7 +124,7 @@
   border-radius: var(--r-2);
   background: var(--ok-soft);
   color: var(--ink);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   line-height: 1.45;
 }
 .receipt-seal svg {
@@ -146,7 +146,7 @@
   width: 100%;
 }
 .receipt-class h2 {
-  font-size: calc(20px * var(--fs));
+  font-size: calc(var(--fs-20) * var(--fs));
 }
 /* On a narrow screen the table is wider than its box: a shade on the side that has more says so, and goes once it is reached. */
 .receipt-scroll {
@@ -164,7 +164,7 @@
 .receipt-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   font-variant-numeric: tabular-nums;
 }
 .receipt-table th,

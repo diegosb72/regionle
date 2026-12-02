@@ -607,6 +607,20 @@ test.describe('the addresses of the bingo', () => {
     await expect(page).toHaveURL(/#\/regiones$/);
   });
 
+  test('explains calling and checking a bingo in both languages', async ({ page }) => {
+    await seed(page);
+    await open(page, '/bingo');
+    const steps = page.locator('.how-steps');
+    await expect(steps).toContainText('Puedes sacar las piezas por su lugar en el mapa');
+    await expect(steps).toContainText('3 × 3, 4 × 4 o 5 × 5 casillas');
+    await expect(steps).toContainText('Si alguien canta línea o bingo, comprueba su cartón');
+
+    await page.getByRole('group', { name: 'Idioma' }).getByRole('button', { name: 'EN' }).click();
+    await expect(steps).toContainText('Call each piece by its place on the map');
+    await expect(steps).toContainText('3 × 3, 4 × 4 or 5 × 5 squares');
+    await expect(steps).toContainText('When someone calls a line or bingo, check their card');
+  });
+
   test('say so when they are broken, or when the map is too small for the card', async ({ page }) => {
     await seed(page);
     for (const broken of ['/bingo/7', '/bingo/7/4', '/bingo/7/9/regiones/ES', '/bingo/0/4/regiones/ES', '/bingo/7/map4/regiones/ES:f', '/bingo/7/4/regiones/ZZ', '/bingo/7/4/lista/abc']) {

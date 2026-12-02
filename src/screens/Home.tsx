@@ -419,12 +419,11 @@ export function Home({ world }: { world: World }) {
       <Recents world={world} />
 
       <section className="sections">
-        {SECTION_IDS.map((id, i) => {
+        {SECTION_IDS.map((id) => {
           const s = SECTIONS[id];
           return (
             // Written as the page of the section, which a search engine can follow; a click moves inside the game.
             <a key={id} className="scard" href={screenPage(PATHS[id], getLang())} onClick={inGame(s.path)}>
-              <span className="scard-n">{String(i + 1).padStart(2, '0')}</span>
               <h2>{id === 'physical' ? L('Geografía física', 'Physical geography') : s.name}</h2>
               <p>{s.blurb}</p>
               <ul className="scard-modes">
@@ -454,12 +453,11 @@ export function Home({ world }: { world: World }) {
         })}
         {/* The flags are a section with no map: its card opens where its games are chosen. */}
         <a className="scard" href={screenPage(FLAGS_PATH, getLang())} onClick={inGame(FLAGS_PATH)}>
-          <span className="scard-n">{String(SECTION_IDS.length + 1).padStart(2, '0')}</span>
           <h2>{L('Banderas', 'Flags')}</h2>
           <p>
             {L(
-              'Más de cuatro mil banderas para jugar y para verlas: las de los países, las de sus regiones y sus ciudades, las de países que ya no existen y las del código de señales.',
-              'More than four thousand flags to play with and to look at: those of the countries, of their regions and their cities, of countries that are no more and those of the code of signals.',
+              'Más de cuatro mil banderas de países, regiones, ciudades, países que ya no existen, organizaciones, pueblos y el código internacional de señales. Juega o explora la galería.',
+              'More than four thousand flags from countries, regions, cities, former countries, organisations, peoples and the International Code of Signals. Play or browse the gallery.',
             )}
           </p>
           <ul className="scard-modes">
@@ -493,7 +491,7 @@ export function Home({ world }: { world: World }) {
         </article>
         <article>
           <Filter size={22} aria-hidden="true" />
-          <h3>{L('A tu medida', 'Made to measure')}</h3>
+          <h3>{L('Mapas a tu medida', 'Custom maps')}</h3>
           <p>
             {L(
               'Filtra por continente, tamaño, población, litoral o tipo de territorio, mezcla países en un solo mapa y guarda tus combinaciones.',
@@ -503,21 +501,21 @@ export function Home({ world }: { world: World }) {
         </article>
         <article>
           <CalendarClock size={22} aria-hidden="true" />
-          <h3>{L('Repaso que se acuerda por ti', 'A review that remembers for you')}</h3>
+          <h3>{L('Repaso espaciado', 'Spaced repetition')}</h3>
           <p>
             {L(
-              'Cada respuesta vuelve cuando está a punto de olvidarse: al día siguiente, a los tres días, a la semana, al mes. El repaso de hoy te espera en esta página.',
-              'Each answer comes back when it is about to be forgotten: the next day, three days later, a week, a month. Today’s review waits for you on this page.',
+              'Cada acierto alarga el plazo hasta el siguiente repaso; un fallo trae esa respuesta de vuelta el mismo día. El repaso de hoy te espera en esta página.',
+              'Each correct answer lengthens the gap before the next review; a miss brings that answer back the same day. Today’s review is on this page.',
             )}
           </p>
         </article>
         <article>
           <BookOpen size={22} aria-hidden="true" />
-          <h3>{L('Para aprender de verdad', 'To really learn')}</h3>
+          <h3>{L('Fuentes para estudiar', 'Study resources')}</h3>
           <p>
             {L(
               'Cada respuesta enlaza con Wikipedia, el mapa y vídeos para estudiar. Tu progreso se guarda en este navegador, sin registro.',
-              'Every answer links to Wikipedia, the map and videos to study. Your progress is kept in this browser, with no sign-up.',
+              'Every answer links to Wikipedia, the map and videos for further study. Your progress is kept in this browser, with no sign-up.',
             )}
           </p>
         </article>

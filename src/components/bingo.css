@@ -150,7 +150,7 @@ button.bcell.on.in-line:hover {
 }
 .bingo-way p {
   color: var(--ink-2);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   line-height: 1.4;
 }
 .bingo-way b {
@@ -196,7 +196,7 @@ button.bcell.on.in-line:hover {
 }
 .bingo-check label {
   color: var(--ink-2);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   font-weight: 600;
   line-height: 1.35;
 }
@@ -261,7 +261,7 @@ button.bcell.on.in-line:hover {
   width: fit-content;
   padding: 3px 0;
   color: var(--ink-2);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   font-weight: 600;
   cursor: pointer;
 }
@@ -272,7 +272,7 @@ button.bcell.on.in-line:hover {
   columns: 2;
   column-gap: 18px;
   color: var(--ink);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
@@ -290,7 +290,7 @@ button.bcell.on.in-line:hover {
   align-items: center;
   gap: 8px;
   color: var(--ink-2);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 
 /* The page of a card on a phone: the card as wide as the phone, each cell a square for a finger. */

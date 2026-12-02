@@ -40,7 +40,7 @@
   display: block;
   margin-top: 2px;
   color: var(--ink-3);
-  font-size: calc(12px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
 }
 .fp-credit a {
   color: inherit;
@@ -129,7 +129,7 @@
 }
 .fp-local {
   color: var(--ink-3);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   font-style: italic;
 }
 .fp-about {
@@ -161,7 +161,7 @@
   border-radius: 5px;
   background: color-mix(in srgb, var(--accent) 13%, var(--card));
   color: var(--accent-ink);
-  font-size: calc(12px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
   font-weight: 700;
   line-height: 1.4;
 }
@@ -205,7 +205,7 @@
 }
 .fp-facts dd {
   margin: 0;
-  font-size: calc(16px * var(--fs));
+  font-size: calc(var(--fs-16) * var(--fs));
   font-weight: 600;
   overflow-wrap: anywhere;
 }
@@ -502,7 +502,7 @@
 .fp-links .btn {
   min-height: 40px;
   padding: 7px 14px;
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 
 /* Where to read about the flag, separately from any summary written for the game. */
@@ -592,7 +592,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 
 @media (max-width: 760px) {

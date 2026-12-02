@@ -136,7 +136,7 @@
   padding: 0;
   list-style: none;
   color: var(--ink-2);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .conn-told li {
   display: flex;

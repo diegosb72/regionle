@@ -398,11 +398,11 @@ export function Settings({ world, path }: { world: World; path: string }) {
     <div className="ti">
       <header className="setup-head">
         <p className="kicker">{L('Configuración', 'Settings')}</p>
-        <h1>{L('Qué vale al escribir', 'What you can type')}</h1>
+        <h1>{L('Respuestas aceptadas', 'Accepted answers')}</h1>
         <p className="lead">
           {L(
-            'Todas las piezas del juego, cada una con su id y con las abreviaturas y variantes por las que responde además de por su nombre. Apaga las que no quieras y añade las tuyas: valen en todos los modos en los que se escribe.',
-            'Every piece of the game, each with its id and the short forms and variants it answers to besides its name. Switch off the ones you do not want and add your own: they count wherever answers are typed.',
+            'Cada pieza tiene un ID y admite abreviaturas y variantes además de su nombre. Desactiva las que no quieras o añade las tuyas; se aplican en todos los modos con respuestas escritas.',
+            'Each piece has an ID and accepts short forms and variants alongside its name. Switch off any you do not want or add your own; your changes apply in every mode with typed answers.',
           )}
         </p>
       </header>
@@ -414,8 +414,8 @@ export function Settings({ world, path }: { world: World; path: string }) {
             checked={auto}
             onChange={(v) => setTypeinAuto(v === SHIPPED_AUTO ? null : v)}
             hint={L(
-              'Un nombre de varias palabras vale por sus iniciales: NZ por Nueva Zelanda, BA por Buenos Aires. Las regiones que traen lista propia no las tienen: en ellas vale lo que se ve encendido. Apagado, de las siglas solo valen las que enciendas tú; EEUU, UK o CDMX no dependen de esto y se apagan una a una.',
-              'A name of several words can be typed by its initials: NZ for New Zealand, BA for Buenos Aires. Regions that come with a list of their own have none: what shows switched on is what counts there. Switched off, only the initials you switch on yourself count; USA, UK or CDMX do not depend on this and are switched off one by one.',
+              'Con la opción activa, un nombre de varias palabras también vale por sus iniciales: NZ por Nueva Zelanda, BA por Buenos Aires. No se aplica a las regiones con una lista propia; allí cuentan las variantes activadas. Si la desactivas, solo valen las siglas que actives manualmente. EEUU, UK y CDMX se controlan por separado.',
+              'When this is on, a multi-word name also counts by its initials: NZ for New Zealand, BA for Buenos Aires. This does not apply to regions with their own list; only enabled variants count there. When it is off, only initials you enable manually count. USA, UK and CDMX are controlled separately.',
             )}
           >
             {L('Siglas automáticas', 'Automatic initials')}

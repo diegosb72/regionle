@@ -63,7 +63,7 @@
 }
 .album-full {
   color: var(--ok-ink);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   font-weight: 600;
 }
 .album-grid {

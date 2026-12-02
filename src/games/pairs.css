@@ -144,7 +144,7 @@
 }
 .pair-turns {
   color: var(--ink-2);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .pair > .q-actions {
   gap: 14px;

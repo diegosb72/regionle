@@ -41,12 +41,12 @@
   max-width: 60ch;
   justify-self: center;
   color: var(--ink-2);
-  font-size: calc(16px * var(--fs));
+  font-size: calc(var(--fs-16) * var(--fs));
   line-height: 1.5;
 }
 .d-hint {
   color: var(--ink-3);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .d-list {
   display: grid;
@@ -73,7 +73,7 @@
   background: var(--bg-2);
   color: var(--ink-2);
   font-style: normal;
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   font-weight: 700;
 }
 .d-list span {
@@ -114,7 +114,7 @@
 .d-history h3,
 .d-learn h3 {
   text-align: center;
-  font-size: calc(20px * var(--fs));
+  font-size: calc(var(--fs-20) * var(--fs));
 }
 .d-history summary {
   display: flex;
@@ -144,7 +144,7 @@
 }
 .d-cal-head {
   text-align: center;
-  font-size: calc(12px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
   font-weight: 700;
   color: var(--ink-3);
 }
@@ -160,7 +160,7 @@
   background: var(--card);
   color: var(--ink);
   text-decoration: none;
-  font-size: calc(12px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
   line-height: 1;
 }
 .d-cal-day > span {
@@ -296,12 +296,12 @@ a.d-cal-day:hover {
   background: var(--card);
 }
 .d-vs h3 {
-  font-size: calc(20px * var(--fs));
+  font-size: calc(var(--fs-20) * var(--fs));
   text-align: center;
 }
 .d-vs-verdict {
   text-align: center;
-  font-size: calc(16px * var(--fs));
+  font-size: calc(var(--fs-16) * var(--fs));
   font-weight: 700;
 }
 .d-vs.won .d-vs-verdict {
@@ -456,7 +456,7 @@ a.d-cal-day:hover {
 }
 .d-tiles dd span {
   color: var(--ink-3);
-  font-size: calc(12px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
 }
 .d-dist {
   display: grid;
@@ -548,7 +548,7 @@ a.d-cal-day:hover {
 }
 .d-row-what {
   color: var(--ink-3);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .d-row-bar {
   height: 8px;
@@ -648,7 +648,7 @@ a.d-cal-day:hover {
 .d-clues {
   text-align: center;
   color: var(--ink-2);
-  font-size: calc(16px * var(--fs));
+  font-size: calc(var(--fs-16) * var(--fs));
 }
 .d-flag {
   display: grid;
@@ -717,7 +717,7 @@ a.d-cal-day:hover {
     padding: 14px 10px;
   }
   .d-vs table {
-    font-size: calc(14px * var(--fs));
+    font-size: calc(var(--fs-14) * var(--fs));
   }
   .d-vs th,
   .d-vs td {
@@ -730,7 +730,7 @@ a.d-cal-day:hover {
   .d-vs-who i {
     width: 20px;
     height: 20px;
-    font-size: calc(12px * var(--fs));
+    font-size: calc(var(--fs-12) * var(--fs));
   }
   .d-vs td:last-child {
     width: 26px;

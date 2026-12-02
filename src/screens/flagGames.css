@@ -59,7 +59,7 @@
   font-variant-numeric: tabular-nums;
 }
 .fgm-see {
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 
 @media (max-width: 560px) {

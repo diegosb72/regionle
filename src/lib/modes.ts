@@ -104,7 +104,7 @@ function modesOf(section: Section): ModeDef[] {
     name: L('Tarjetas', 'Flashcards'),
     desc: L(
       'Una tarjeta por pieza: piensas la respuesta, le das la vuelta y dices si la sabías. Las que no, vuelven al final. Tú eliges qué pregunta cada tarjeta.',
-      'A card for each piece: think of the answer, turn it over and say whether you knew it. The ones you did not come back at the end. You choose what each card asks.',
+      'A card for each piece: think of the answer, turn it over and say whether you knew it. The cards you miss come back at the end. You choose what each card asks.',
     ),
     icon: GalleryVerticalEnd,
     level: 1,
@@ -223,7 +223,7 @@ function modesOf(section: Section): ModeDef[] {
   const outline: ModeDef = {
     id: 'outline',
     name: L('Silueta', 'Outline'),
-    desc: L('Reconócelas solo por su forma, sin mapa alrededor. Y si se te queda corto, giradas.', 'Recognise them by their shape alone, with no map around. And if that is not enough, turned round.'),
+    desc: L('Reconoce cada pieza solo por su silueta, sin el mapa alrededor. Para subir la dificultad, puedes girar las siluetas.', 'Recognise each piece by its outline alone, with no map for context. For a harder challenge, you can turn the outlines around.'),
     icon: Shapes,
     level: 3,
     group: 'shape',
@@ -243,7 +243,7 @@ function modesOf(section: Section): ModeDef[] {
   const neighbours: ModeDef = {
     id: 'neighbours',
     name: L('Vecinos', 'Neighbours'),
-    desc: L('De cada pieza, escribe todas las que limitan con ella. El mapa no enseña las fronteras: se va dibujando con tus aciertos.', 'For each piece, type every one that borders it. The map shows no borders: it is drawn as you get them right.'),
+    desc: L('De cada pieza, escribe todas las que limitan con ella. El mapa no enseña las fronteras: se va dibujando con tus aciertos.', 'For each piece, type the name of every piece that borders it. The map shows no borders: it is drawn as you get them right.'),
     icon: Waypoints,
     level: 3,
     group: 'links',
@@ -414,7 +414,7 @@ function modesOf(section: Section): ModeDef[] {
         {
           id: 'flag',
           name: L('Banderas', 'Flags'),
-          desc: L('¿De qué país es cada bandera? Para nota, en gris o desenfocadas.', 'Which country does each flag belong to? For extra credit, in grey or out of focus.'),
+          desc: L('¿De qué país es cada bandera? Si quieres, sube la dificultad con banderas en gris o desenfocadas.', 'Which country does each flag belong to? Make it harder with grey or blurred flags.'),
           icon: Flag,
           level: 2,
           group: 'facts',
@@ -423,8 +423,8 @@ function modesOf(section: Section): ModeDef[] {
           id: 'fact',
           name: L('Datos del país', 'Country facts'),
           desc: L(
-            'De cada país, un dato: su moneda, su idioma oficial, su dominio de internet o su prefijo telefónico. Lo que ya dice su nombre —el francés de Francia— no se pregunta.',
-            'One fact about each country: its currency, its official language, its internet domain or its dialling code. What its name already says — the French of France — is not asked.',
+            'De cada país, un dato: su moneda, su idioma oficial, su dominio de internet o su prefijo telefónico. No se pregunta lo que se deduce del nombre del país: por ejemplo, que en Francia se habla francés.',
+            'One fact about each country: its currency, official language, internet domain or dialling code. We skip what can be inferred from the country’s name, such as that people in France speak French.',
           ),
           icon: IdCard,
           level: 2,
@@ -525,7 +525,7 @@ function modesOf(section: Section): ModeDef[] {
           name: L('El intruso', 'Odd one out'),
           desc: L(
             'Cuatro países y una pregunta: tres tienen algo en común —el continente, el mar, un vecino, el tamaño— y uno no. ¿Cuál?',
-            'Four countries and a question: three have something in common — the continent, the sea, a neighbour, the size — and one has not. Which one?',
+            'Four countries and one question: three share something — a continent, a sea, a neighbour or their size — and one does not. Which one is it?',
           ),
           icon: Grid2x2X,
           level: 2,
@@ -536,7 +536,7 @@ function modesOf(section: Section): ModeDef[] {
           name: L('Parejas', 'Pairs'),
           desc: L(
             'Cartas boca abajo: levanta dos y junta cada bandera con su país, o cada capital con el suyo. Memoria y saber de quién es cada una.',
-            'Cards face down: turn two over and put each flag with its country, or each capital with its own. Memory, and knowing whose each one is.',
+            'Cards face down: turn two over and match each flag to its country, or each capital to its country. The game tests your memory and your knowledge of which flag or capital belongs to which country.',
           ),
           icon: Copy,
           level: 1,

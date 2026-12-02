@@ -62,7 +62,7 @@
 }
 .fq-worth {
   color: var(--ink-2);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   font-variant-numeric: tabular-nums;
 }
 
@@ -95,7 +95,7 @@
 }
 .fq-stray {
   color: var(--ink-2);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 
 /* Four flags to choose from, two by two, each in a box of four by three whatever its shape. */

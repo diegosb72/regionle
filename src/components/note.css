@@ -57,7 +57,7 @@
   background: none;
   color: var(--ink-2);
   font: inherit;
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   text-decoration: underline;
   text-decoration-color: var(--line-2);
   text-underline-offset: 3px;
@@ -149,7 +149,7 @@
   border-radius: 999px;
   background: var(--bg-2);
   color: var(--ink-2);
-  font-size: calc(12px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
   font-weight: 600;
   white-space: nowrap;
 }
@@ -163,7 +163,7 @@
 }
 .history-mix {
   color: var(--ink-2);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   line-height: 1.45;
 }
 .history-mix b {
