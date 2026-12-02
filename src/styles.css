@@ -501,9 +501,13 @@ small {
     gap: 8px;
     font-size: calc(19px * var(--fs));
   }
+  /* The tools share the first row with the brand; these few pixels keep them there from 320 px up. */
+  .top-tools {
+    gap: 6px;
+  }
   .lang button {
-    min-width: 32px;
-    padding: 0 7px;
+    min-width: 30px;
+    padding: 0 6px;
   }
 }
 /* All seven destinations fit on a phone; smaller screens keep the labels legible instead of clipping the last one. */
@@ -530,7 +534,8 @@ small {
     --top-h: 132px;
   }
 }
-@media (max-width: 340px) {
+/* Below 331 px the seven sections need two rows of their own, at a size that keeps every label whole. */
+@media (max-width: 330px) {
   :root {
     --top-h: 165px;
   }

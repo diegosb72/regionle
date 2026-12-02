@@ -238,13 +238,19 @@
 .chart-key .key-ok:first-child {
   margin-left: 0;
 }
+/* The answers right are the darkest part, and the total around them is a tint that stands out on the paper
+   (3 to 1 or more against it, as the graphics of WCAG ask), so that both can be told apart by eye. */
 .key-ok,
 .bar-ok {
-  background: var(--brand);
+  background: var(--brand-2);
 }
 .key-all,
 .bar-all {
-  background: color-mix(in srgb, var(--brand) 32%, var(--bg-2));
+  background: color-mix(in srgb, var(--brand) 60%, var(--bg-2));
+}
+:root[data-theme='dark'] .key-all,
+:root[data-theme='dark'] .bar-all {
+  background: color-mix(in srgb, var(--brand) 50%, var(--bg-2));
 }
 .chart-box {
   position: relative;
