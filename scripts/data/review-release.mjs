@@ -52,7 +52,9 @@ export function reviewedGallery(plan, profiles, audit, inventory, current, decis
       // A 4:1 or wider panorama shrinks to <115 px high in our two-column masonry on desktop.
       if (photo.w / photo.h > 4) { excluded.push({ id, title, reason: 'Panorámica de más de 4:1: demasiado pequeña en la galería a dos columnas.' }); continue; }
       const override = decisions.credits[title];
-      if (override && (Object.keys(override).some((key) => !['by', 'byUrl', 'licence', 'licenceUrl', 'note'].includes(key)) || !override.by?.trim())) stop(`${id}: invalid manual credit for ${title}`);
+      if (override && (Object.keys(override).some((key) => !['by', 'byUrl', 'licence', 'licenceUrl', 'es', 'en', 'note'].includes(key)) || !override.by?.trim())) stop(`${id}: invalid manual credit for ${title}`);
+      // A factual correction to a caption is pinned with the same reviewed photo, never with new WebP bytes.
+      if ((override?.es || override?.en) && (!override.note?.trim() || ['es', 'en'].some((lang) => override[lang] !== undefined && (typeof override[lang] !== 'string' || !override[lang].trim())))) stop(`${id}: a caption correction needs a checked explanation and bilingual text`);
       // extmetadata may report the licence of the depicted *object* (PD), not the photograph (CC BY).
       // Correct only that case, with an explicit note from a review of the Commons file page.
       if (override?.licence && (commons.licence !== 'Public domain' || !override.note?.trim() || !override.licenceUrl)) stop(`${id}: an unverified manual licence correction for ${title}`);
@@ -65,7 +67,7 @@ export function reviewedGallery(plan, profiles, audit, inventory, current, decis
       if (override?.byUrl && !safeUrl(override.byUrl)) stop(`${id}: invalid credit link for ${title}`);
       additions.push({ file, w: photo.w, h: photo.h, sizes: [640], title,
         ...(by ? { by } : {}), ...(override?.byUrl ? { byUrl: override.byUrl } : {}),
-        licence, ...(licenceUrl ? { licenceUrl } : {}), es: photo.es, en: photo.en,
+        licence, ...(licenceUrl ? { licenceUrl } : {}), es: override?.es ?? photo.es, en: override?.en ?? photo.en,
         ...(photo.focus ? { focus: photo.focus } : {}), sha256 });
       titles.add(title);
       hashes.add(file);

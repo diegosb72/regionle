@@ -25,7 +25,7 @@ const mock = () => {
     page: 'https://commons.wikimedia.org/wiki/File:New_Commons.jpg' } } };
   const inventory = { files: [{ path: `public/photos/${file}-640.webp`, sha256, bytes: 32_000 }] };
   const current = { AA: { photos: [{ title: 'Head.jpg', file: '1234567890' }] } };
-  const decisions: { credits: Record<string, { by: string; byUrl?: string; licence?: string; licenceUrl?: string; note?: string }>; excluded: Record<string, string> } = { credits: {}, excluded: {} };
+  const decisions: { credits: Record<string, { by: string; byUrl?: string; licence?: string; licenceUrl?: string; es?: string; en?: string; note?: string }>; excluded: Record<string, string> } = { credits: {}, excluded: {} };
   return { plan, profiles, audit, inventory, current, decisions };
 };
 
@@ -91,6 +91,18 @@ describe('reviewing the candidate ZIP photos', () => {
     expect(reviewedGallery(...Object.values(one)).countries.AA[0].licence).toBe('CC BY 2.0');
     delete one.decisions.credits[title].note;
     expect(() => reviewedGallery(...Object.values(one))).toThrow(/unverified manual licence/);
+  });
+
+  it('allows a checked bilingual caption correction without changing the pinned WebP or Commons licence', () => {
+    const one = mock();
+    one.decisions.credits[title] = { by: 'A. Photographer', es: 'Una estación', en: 'A station', note: 'Commons identifies the station' };
+    const corrected = reviewedGallery(...Object.values(one)).countries.AA[0];
+    expect(corrected).toMatchObject({ es: 'Una estación', en: 'A station', file, sha256, licence: license });
+    delete one.decisions.credits[title].note;
+    expect(() => reviewedGallery(...Object.values(one))).toThrow(/caption correction needs a checked explanation/);
+    one.decisions.credits[title].note = 'Commons identifies the station';
+    one.decisions.credits[title].en = '  ';
+    expect(() => reviewedGallery(...Object.values(one))).toThrow(/caption correction needs a checked explanation/);
   });
 });
 

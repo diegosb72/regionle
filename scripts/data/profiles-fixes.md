@@ -58,9 +58,16 @@ cuando cuenta el mismo lema.
 La fecha de adopción solo se da sola cuando Wikidata y una ficha de Wikipedia coinciden. Donde no coinciden
 se toma el primer día que dan las dos fichas, y si tampoco, nada. Estos se han puesto a mano:
 
-- **AD** 1866 · **CU** 20-5-1902 · **CX** 26-1-2002 · **EC** 26-9-1860 (Wikidata da 1830, la bandera de la
-  Gran Colombia) · **HN** 16-2-1866 (diseño original con estrellas; normalizado en 1949) · **PR** 24-7-1952 ·
-  **RS** 17-8-2004, como es hoy desde el 11-11-2010 · **SV** 27-5-1912.
+- **BG**: `changed` se reduce de **1990-11-27** a **`"1990"`**. [Britannica](https://www.britannica.com/topic/flag-of-Bulgaria) atribuye al 27 de noviembre la restitución de la tricolor sin escudo; la [Constitución de 1971 modificada](https://www.parliament.bg/bg/19) consigna en cambio la *Gaceta* del **7 de diciembre** para el artículo de la bandera. No presentar publicación y restitución como un mismo acto. La [ley de 1998](https://www.parliament.bg/bg/21), art. 15 y anexo 2, regló las franjas y la proporción 3:5; no fue la primera adopción de la tricolor. La imagen de 1947 es **posible**, no oficial acreditada: véanse [FOTW](https://www.crwflags.com/fotw/flags/bg_1946.html) y el [expediente BG](profiles-research/BG.md).
+- **CH**: `adopted` pasa de **1889-12-12** a **`"1848"`**. [Exteriores suizos](https://www.aboutswitzerland.eda.admin.ch/en/swiss-flag) distingue cruz militar, enseña común de 1840 y adopción federal de 1848. Según la [Cancillería](https://www.bk.admin.ch/de/grundlagen), la decisión de 1889 detalló la cruz **en el escudo**, no adoptó por primera vez la bandera. La [ley vigente](https://www.fedlex.admin.ch/eli/cc/2015/613/en) separa signo, escudo triangular y bandera cuadrada. No fijar el día de 1889 al resumirlo: dos fuentes federales discrepan. Véase [CH](profiles-research/CH.md).
+- **FI**: `adopted` pasa de **1918-05-29** a **`"1918"`**. El [Ministerio del Interior](https://intermin.fi/en/flag-and-arms/about-the-flag/history-of-the-flag) sitúa la aprobación parlamentaria el **28 de mayo** y la expedición de la ley dos días después; su [crónica del centenario](https://intermin.fi/en/-/suomen-lippu-tayttaa-sata-vuotta) distingue además la aprobación/firma del proyecto el **29 de mayo**. Esos actos no tienen el mismo significado; no adjudicar uno de sus días a «Adoptada» sin cotejar el texto y la vigencia de la norma. La ley de 1978 no creó otra cruz. Véase [FI](profiles-research/FI.md).
+- **IT**: `adopted` corrige **1946-06-18** a **`"1946-06-19"`**, fecha del **decreto provisional n.º 1**, art. 8, que describe el paño republicano sin escudo y 2:3 ([Archivo Central del Estado](https://acs.cultura.gov.it/festa-del-tricolore-2022/)); **no** es una fecha de entrada en vigor comprobada. `changed` baja de **2006-04-14** a **`"2004"`**, el año de la circular de tonos a la que remite expresamente el [art. 31 del decreto firmado en 2006](https://presidenza.governo.it/ufficio_Cerimoniale/normativa/dpcm_20060414_precedenze.pdf). La etiqueta especial **«Tonos especificados en 2004»** (`changedKind: "shades"`) identifica la **especificación cromática**, no la composición, la fecha de primer uso ni una readopción de la bandera; no se atribuye al icono 3:4 del juego fidelidad colorimétrica Pantone. La etapa anterior de 2003 necesita cotejar su circular original; [expediente IT](profiles-research/IT.md).
+- **CU** 20-5-1902 · **CX** 26-1-2002 (declaración **territorial**, no adopción federal) ·
+  **EC** 26-9-1860 (Wikidata da 1830, la bandera de la Gran Colombia) · **HN** 16-2-1866
+  (diseño original con estrellas; normalizado en 1949) · **PR** 24-7-1952 · **RS** 17-8-2004
+  (recomendación), estándar vigente desde el 23-11-2010 · **SV** 27-5-1912.
+- **BE**: se limita la adopción al **año 1831** y se enumeran los colores de la **bandera dibujada** negro-amarillo-rojo (el orden constitucional de enumeración es diferente), sin presentar como aprobación constitucional del dibujo ni del 13:15 la circular del 12-10-1831 citada por [FOTW](https://www.crwflags.com/fotw/flags/be.html). El [art. 193](https://senlex.senate.be/nl/dia/structure/str_137/article/art_938_nl_2014-01-06/articletext) solo enumera colores; [Belgium.be](https://www.belgium.be/en/about_belgium/country/history/belgium_from_1830) fecha la aprobación de la Constitución el **7-2-1831**, no el 23 de enero que afirma el manuscrito. [Museums in the Park](https://www.museumsinthepark.be/en/anecdotes/the-belgian-flag-hasnt-always-looked-the-way-we-know-it-today/) sitúa el orden final en octubre. Falta abrir el original ministerial para mantener un día de adopción jurídica preciso; el texto propio bilingüe se conserva en la capa editorial y el borrador separado en `sigma-uploads/`.
+- **LR**: se da **1847**, no el **26-7-1847** del borrador (declaración de independencia) ni el **24-8-1847** de la ficha anterior (primer despliegue público, no día de adopción acreditado). [FOTW](https://www.crwflags.com/fotw/flags/lr.html) distingue ambas fechas, menciona un anexo de 1847 y recoge una ley de **1961** sobre la proporción 10:19; ninguna de las dos normas se ha cotejado en su original. El [Ministerio de Exteriores liberiano](https://www.mofa.gov.lr/media/press-releases/president-boakai-declares-saturday-august-24-2024-national-flag-day-calls) atribuye la confección al comité de Susannah Lewis y confirma que la ley del **25-10-1915** estableció el **24 de agosto** como Día de la Bandera. Un [estudio de de Graaf publicado por FIAV](https://fiav.org/wp-content/uploads/2021/03/ICV02-19.pdf) nombra a siete mujeres y relata el primer izado; la proclamación no da ni el número ni la fecha de 1847. Véase [revisión por código](profiles-research/LR.md).
 - **AF**: el gobierno talibán volvió a usar de facto la bandera blanca con la *shahada* en 2021; la
   tricolor republicana sigue en ciertos contextos internacionales y está en la cronología
   ([Britannica](https://www.britannica.com/topic/flag-of-Afghanistan),
@@ -76,8 +83,27 @@ se toma el primer día que dan las dos fichas, y si tampoco, nada. Estos se han 
   a 1929 es **lunar**, no solar: [FOTW 2002](https://www.crwflags.com/fotw/flags/af2002.html#coa) lo precisa;
   [FOTW 1931](https://www.crwflags.com/fotw/flags/af1930.html#des) se contradice al llamarlo solar.
   El 1298 de la tricolor de 2004–2021 sí pertenece al calendario solar (1919).
-- **AS**: 17-4-1960, día en que se izó la bandera territorial de Samoa Estadounidense, según la historia de
-  su bandera; las fuentes traídas daban por error el 27 de abril.
+- **AS**: se deja solo **1960** en «Adoptada». [*Our Flag* (Congreso de EE. UU., 2003)](https://www.govinfo.gov/content/pkg/CDOC-108hdoc97/html/CDOC-108hdoc97.htm) da ese año sin día; [la oficina de la representante territorial (2022)](https://radewagen.house.gov/media-center/press-releases/amata-requests-presidential-proclamation-honor-american-samoa-flag-day) sitúa adopción e izado el **17-04-1960**, mientras [FOTW (2024)](https://www.crwflags.com/fotw/flags/as.html) dice que se izó el **27-04-1960**. La antigua entradilla ES y el borrador Chepin ofrecían el **24** sin acta. El Día de la Bandera del 17 de abril recuerda el izado de la **bandera estadounidense en 1900**, no prueba por sí mismo el día de adopción territorial. Se sustituyeron textos ES/EN y el día afirmado en la cronología; [la revisión independiente](profiles-research/AS.md) registra fuentes, límites y fotos. No se ha visto el acto original.
+- **BY**: se conserva **1995-06-07** para la adopción de la enseña roja y verde. Para la ampliación del
+  ornamento se muestra solo **2012**: [World Atlas](https://www.worldatlas.com/flags/belarus) cita el
+  10-2-2012 como introducción y [FOTW](https://www.crwflags.com/fotw/flags/by.html) sitúa la publicación
+  de la modificación del estándar el 20-2-2012; la fuente normativa primaria no quedó disponible para
+  resolver qué día corresponde a «como es hoy». La ficha explica la diferencia entre la bandera estatal
+  y la blanca-roja-blanca empleada por la oposición; la interpretación de los colores se atribuye a la
+  presidencia, no se presenta como un consenso.
+- **ES**: la fecha leída del catálogo, **28-5-1785**, corresponde a la elección de los pabellones de guerra
+  y mercante para los barcos de Carlos III, **no** a la adopción de la bandera nacional actual. Se muestra
+  **13-10-1843** para la unificación de su uso en el Ejército, según
+  [La Moncloa](https://www.lamoncloa.gob.es/lang/en/espana/statesymbols/paginas/index.aspx), y se explica
+  el origen naval en el texto y los nueve periodos ilustrados. La ley del escudo es de 5-10-1981, pero el
+  **modelo oficial** del escudo de la bandera se publicó y entró en vigor el **19-12-1981**
+  ([RD 2964/1981](https://www.boe.es/buscar/act.php?id=BOE-A-1981-29376)); esa es la fecha de
+  «como es hoy», no el cumpleaños de la tricolor.
+- **LK**: la entradilla inglesa de Wikipedia denomina incorrectamente «teal» a la franja **verde**;
+  se oculta esa entradilla y se sustituye por la explicación bilingüe en `profiles-editorial.json`,
+  contrastada con la [Alta Comisión de Sri Lanka](https://www.hc-wellington.gov.lk/en/country-profile).
+  Sobre las hojas bo, [Britannica](https://www.britannica.com/topic/flag-of-Sri-Lanka) da 1972 y la Alta
+  Comisión las incluye en su descripción del diseño de 1950; la cronología conserva ambas versiones.
 - **UG**: la entradilla española de Wikipedia dice por error «1969», pese a que la fecha que muestra la ficha
   es **9-10-1962**. Se sustituye **solo la explicación de la bandera**, no la del país, por un texto propio
   bilingüe, contrastado con la [ley nacional de símbolos](https://ulii.org/akn/ug/act/ord/1962/64)
@@ -100,19 +126,37 @@ se toma el primer día que dan las dos fichas, y si tampoco, nada. Estos se han 
   adopción. Wikipedia la sitúa en 1831 y Britannica en 1835; se ocultan ambas entradillas de Wikipedia
   sobre la bandera porque afirman sin reservas una de esas fechas. La cronología fecha solo el siglo y
   distingue la ley que precisó el dibujo en 1999 de la creación de la bandera.
+- **NF**: se pone solo **1980**. Los [folletos oficiales de símbolos](https://www.pmc.gov.au/resources/australian-symbols-booklet/state-and-territory-symbols/symbols-norfolk-island)
+  y [banderas](https://www.pmc.gov.au/resources/australian-flags-booklet/part-3-other-official-flags-australia/state-and-territory-flags)
+  atribuyen al **11-1-1980** la proclamación o adopción, respectivamente; la [ley publicada en el
+  Registro Federal](https://www.legislation.gov.au/C2015Q00187/asmade/text) anota su entrada en vigor el
+  **17-1-1980** y declara la bandera en el artículo 3. El año 1979 del título no es un día de vigencia;
+  el supuesto voto del Consejo el 6-6-1979 aún carece de acta original cotejada. Se distinguen los actos
+  en dos hitos, se eliminan las fechas erróneas de las antiguas entradillas ES/EN y se documenta la
+  normalización 3:4 del icono frente al 1:2 legal. Véase [NF.md](profiles-research/NF.md).
 - **GQ**: se oculta la entradilla española, que fecha sin matices el cambio del escudo en 1973:
   [FOTW](https://www.crwflags.com/fotw/flags/gq_1973.html) da ese año, mientras
   [Britannica](https://www.britannica.com/topic/flag-of-Equatorial-Guinea) lo sitúa en 1978. Ambas
   coinciden en el izado de la bandera sin escudo en 1968 y la restauración del escudo del árbol el 21-8-1979;
   no se atribuye una fecha de fin a la imagen de la independencia.
 - **HN**: se conserva el 16-2-1866 para la incorporación de las cinco estrellas
-  ([Britannica](https://www.britannica.com/topic/flag-of-Honduras)); se añade `changed: 1949-01-26`,
-  publicación del decreto de 18-1-1949 que fija su disposición y el turquesa. Se oculta la entradilla
-  inglesa, que afirma sin matices que las franjas son azul marino aunque el dibujo que usa el juego sigue
-  la norma turquesa: en 2022 volvió a usarse en actos oficiales y en enero de 2026 el Congreso recuperó
-  el azul oscuro, sin que conste la derogación del decreto de 1949
+  ([transcripción del Decreto 7](https://www.xplorhonduras.com/decreto-7-creacion-de-la-bandera-nacional-de-honduras/));
+  `changed` se expresa **solo como 1949**: el 26-1-1949 fue la publicación del decreto aprobado el
+  18-1-1949, pero su artículo 2 fijó la entrada en vigor diez días después. La etiqueta de la ficha
+  «Como es hoy, desde» no debe presentar el día de publicación como día de vigencia; no se deduce aquí
+  un nuevo día preciso, ni se ha cotejado el original de *La Gaceta* n.º 13716.
+  La nueva explicación propia ES/EN sustituye la entradilla inglesa antes oculta, que afirmaba sin
+  matices que las franjas son azul marino aunque el dibujo del juego sigue la norma turquesa
+  ([TSC, texto del decreto](https://www.tsc.gob.hn/index.php/2024/09/01/en-acto-solemne-el-tsc-rindio-tributo-a-la-bandera-nacional-en-su-dia/)).
+  En enero de 2026 el Congreso recuperó el azul oscuro, mientras la UNAH izó el turquesa en septiembre;
+  ello no acredita una derogación del decreto de 1949
   ([La Prensa, 25-1-2026](https://www.laprensa.hn/fotogalerias/honduras/honduras-congreso-nacional-regresa-color-azul-marino-bandera-nacional-OO29055391);
-  [El Heraldo, 23-1-2026](https://www.elheraldo.hn/honduras/cambia-color-bandera-honduras-vuelve-azul-marino-congreso-nacional-PI29037459)).
+  [UNAH, 1-9-2026](https://blogs.unah.edu.hn/presencia-universitaria/unah-inicia-el-mes-de-la-patria-honrando-la-bandera-nacional/)).
+- **LV**: `changed` se expresa **solo como 1990**: [el registro legal](https://likumi.lv/ta/id/279663-par-latvijas-padomju-socialistiskas-republikas-valsts-karogu)
+  fecha la aprobación el 15-2 y la entrada en vigor el 4-3, mientras [la Presidencia](https://www.president.lv/en/national-symbols)
+  sitúa la restauración del estatus nacional el 27-2. La etiqueta «Como es hoy, desde» no puede
+  reducir esas tres clases de fecha al día de aprobación. La adopción original del 15-6-1921 se conserva;
+  la entradilla española antes oculta se sustituye por una explicación propia bilingüe con fuentes.
 - **RS**: se corta la entradilla española antes de la anécdota no verificada que sitúa una delegación a
   Rusia antes del primer levantamiento serbio; se conservan la descripción y el enlace a Wikipedia. La
   versión civil sin escudo no es una etapa posterior a la estatal con armas
@@ -131,6 +175,117 @@ se toma el primer día que dan las dos fichas, y si tampoco, nada. Estos se han 
   fueron enseñas de los rebeldes, no sustituyeron a las del Gobierno
   ([FOTW](https://www.crwflags.com/fotw/flags/ve-hist4.html)).
 - **DK**: se quita; la fecha de las fichas (15-6-1219) es la de la leyenda.
+- **FO**: `1940-04-25` fue el reconocimiento británico del Merkið **para barcos**, no la adopción de la enseña territorial en tierra. [El portal oficial feroés](https://www.faroeislands.fo/the-big-picture/national-symbols/flag/) distingue ese hito de la ley de autogobierno de **1948**, que reconoció la bandera también en tierra. En `adopted` se muestra solo **1948**; la cronología conserva y clasifica los tres acontecimientos.
+- **FR**: se quita el diseñador Jacques-Louis David: [el Elíseo](https://www.elysee.fr/la-presidence/le-drapeau-francais) presenta esa atribución como leyenda, no como hecho acreditado. La corrección se hereda por las fichas que muestran la bandera de Francia.
+- **IM**: se quita el 1-12-1932 como día de adopción; no se ha localizado una norma que lo pruebe. [Britannica](https://www.britannica.com/topic/flag-of-the-Isle-of-Man) documenta uso gubernamental desde el 8-7-1929 y normalización en 1966; [FOTW](https://www.crwflags.com/fotw/flags/im.html) cita una adopción terrestre en 1971, pero [su ficha del pabellón civil](https://www.crwflags.com/fotw/flags/im_civen.html) habla de autorización terrestre en 1968 y de un pabellón marítimo diferente en 1971. La historia escrita distingue los hechos sin atribuirles una adopción diaria segura.
+- **IS**: `1944-06-17` era la sanción de la ley republicana, **no** el primer reconocimiento pleno de la bandera ni su fecha de vigencia. [La historia oficial](https://www.government.is/topics/governance-and-national-symbols/icelandic-national-flag/history/) explica el permiso limitado de 1915 y el reconocimiento del paño como bandera del reino soberano el **1-12-1918**; la [ley 34/1944](https://www.government.is/library/04-Legislation/Flag%20Act,%20No%20341944%20of%2017th%20June.pdf) se sancionó el 17-6 pero entró en vigor el **24-8-1944**. `adopted` se refiere al reconocimiento nacional de 1918; `changed: 1944` recoge solo el año en que [Britannica](https://www.britannica.com/topic/flag-of-Iceland) sitúa el oscurecimiento del azul, que no aparece descrito como cambio de dibujo en la traducción oficial de la ley. La cronología distingue los tres hechos y la discrepancia sobre el tono.
+- **LI**: se corrige `adopted: 1982` a **1937** (solo año): el [informe gubernamental 7/1982](https://bua.regierung.li/bua/Services/pdf/bua1982_007.pdf?nr=7&year=1982), apartado II.2, documenta los acuerdos de junio de 1937 que añadieron el sombrero dorado a la bicolor azul y roja. La [ley 58/1982](https://www.gesetze.li/chrono/html/1982058000?sort_col=lgblid&sort_dir=asc) codifica el dibujo y 3:5, pero no acredita una modificación del sombrero en 1982. Ese hito de la historia se corrige sin borrar los otros.
+
+### Fechas contrastadas del piloto P0 (Sigma; revisión local)
+
+La interfaz rotula `flag.adopted` «Adoptada / Adopted»: no puede presentar una fecha de origen,
+una disposición marítima o un primer izado como si fueran el acto de adopción nacional. Las cinco
+presentaciones ES/EN, cuatro explicaciones de banderas propias y sus fuentes están en
+[`profiles-editorial.json`](profiles-editorial.json); SH explica allí en su introducción la
+**Union Flag dibujada** y su historia insular está en [`profiles-history.json`](profiles-history.json),
+que también recoge las narraciones y matices de las fechas junto a
+[`profiles-times.json`](profiles-times.json).
+Los expedientes [`profiles-research/{AD,CA,JP,NZ,SH}.md`](profiles-research/) guardan el
+contraste de fuentes, las fotos previas y las advertencias sobre imágenes. Los cinco Markdown
+entregados originalmente se cotejaron antes de la revisión; la entrega se ha corregido y aquí
+se conserva la versión revisada. Los cinco [originales inalterados](profiles-research/sigma-p0-originals/)
+se archivan por separado para auditoría. **Cambios locales no enviados ni fusionados.**
+
+- **AD**: `adopted: 1942-12-22` corresponde a la declaración oficial documentada por el
+  [Archivo Nacional](https://www.historia.ad/wp-content/uploads/2025/03/ANA_Monografic_BANDERA_WEB.pdf).
+  La tricolor nació en 1866, coexistieron versiones y hacia 1930 se consolidó la disposición vertical
+  con escudo; la [Constitución](https://www.consellgeneral.ad/ca/el-consell-dandorra/constitucio-i-reglament/la-constitucio-del-principat-d-andorra)
+  reconoció los símbolos tradicionales en 1993 y el [anexo de 1996](https://www.consellgeneral.ad/fitxers/documents/lleis-1989-2002/llei-sobre-la-utilitzacio-dels-signes-destat.pdf)
+  los describe **transitoriamente**, sin fijar su dibujo definitivo. No afirmar que la bandera actual
+  nació ya completa en 1866 ni que una norma de 1996 la adoptó por primera vez.
+- **CA**: `adopted: 1965-01-28` fecha la proclamación por Isabel II; el **primer izado** fue
+  el 15-2-1965 ([Patrimonio canadiense](https://www.canada.ca/en/canadian-heritage/services/flag-canada-history.html)).
+  Las tres Red Ensigns anteriores se mantienen como **etapas ilustradas** de una enseña muy usada,
+  pero no banderas nacionales adoptadas formalmente; la Union Jack desempeñaba el papel oficial.
+  La primera imagen `[1868,1921]` tiene muchos emblemas y **no prueba** que ese dibujo existiera en 1868:
+  el [IWM](https://www.iwm.org.uk/collections/item/object/30017173) fecha en 1868–1870
+  otra variante, de solo cuatro provincias. El [póster oficial](https://www.canada.ca/en/canadian-heritage/services/flags-canada-historical/posters.html)
+  muestra composiciones aproximadas de 1871, 1873, 1876 y 1907: la cronología comienza en 1871,
+  **advierte en la fecha visible que el dibujo es posterior** y conserva SVG, autoría y cuatro etapas.
+  `past` sigue siendo un identificador técnico, no una fecha histórica.
+- **JP**: `adopted: 1999-08-13` indica la ley que [declaró bandera nacional](https://laws.e-gov.go.jp/law/411AC0000000127)
+  al Nisshōki. La [orden de 1870](https://hourei.ndl.go.jp/simple/detail?lawId=0000000005&current=-1)
+  regulaba el **pabellón mercante**, no era esa ley nacional. El 27 de enero del calendario lunisolar
+  corresponde al 27 de febrero del gregoriano; el
+  [Observatorio Nacional](https://www.nao.ac.jp/faq/a0304.html) fecha el **primer día** de aquel mes
+  en el 1-2-1870 gregoriano y explica que el mes avanza día a día: su día 27 equivale al 27-2-1870
+  por suma de 26 días. La página no menciona la disposición: la fecha de la orden procede de la
+  Biblioteca Nacional. La ley de 1999 permite transitoriamente el dibujo antiguo 7:10 y fija 2:3
+  para el principal.
+- **NZ**: `adopted: 1902-03-24` indica aprobación real de la ley; la proclamación fue el
+  **12-6-1902** ([NZHistory](https://nzhistory.govt.nz/politics/flags-of-new-zealand/maritime-origins)).
+  El distintivo marítimo con estrellas existía desde 1869 y ya se veía en tierra. La bandera de las
+  Tribus Unidas (1834) y la Union Jack oficial desde 1840 no se borran; la
+  [ley de 1981](https://www.legislation.govt.nz/act/public/1981/47/en/latest/), vigente desde
+  el 1-1-1982, declara expresamente el pabellón bandera nacional. Aotearoa nombra al país.
+- **SH**: `flag.of: GB` significa que el juego enseña la **Union Flag británica**, cuyo diseño
+  data de 1801; no presenta una supuesta bandera azul común de las tres partes. La isla de Santa
+  Elena tiene su propia enseña y armas publicadas en 1984; Ascensión y Tristán también tienen
+  enseñas distintas. No se ha encontrado norma primaria que acredite el día **4-10-1984** para
+  la bandera insular; se deja fuera de los datos mostrados y se distingue en la introducción y
+  la historia de banderas, sin reescribir `flag.text` compartido con GB.
+
+### Correcciones cotejadas de T2 (Chepin)
+
+La fecha breve de la ficha identifica el hito que puede acreditarse para la **enseña dibujada**; no se
+interpreta automáticamente como el primer uso de sus colores. Los expedientes de
+[`profiles-research/`](profiles-research/) distinguen además aprobación, publicación, entrada en vigor,
+primer izado y variantes históricas. Las claves `past` de `profiles-times.json` son identificadores de
+imágenes del catálogo, **no** una datación histórica que se deba copiar a `from` y `to`.
+
+- **AM**: se retira el diseñador único que se atribuía a la bandera restaurada en 1990. La
+  [Presidencia armenia](https://www.president.am/en/state-symbols/) da los significados oficiales;
+  las [memorias sobre el debate de 1918](https://evnreport.com/raw-unfiltered/the-symbols-of-the-first-republic-of-armenia/)
+  describen una decisión colectiva y no prueban una autoría individual del paño final.
+- **BT**: se retira `adopted: 1969`. El [estudio de FIAV](https://fiav.org/wp-content/uploads/2021/06/ICV23-18-Lupant-FlagsOverBhutan.pdf)
+  sitúa cambios del dibujo **hacia 1968** y normas de uso aprobadas el 8-6-1972, pero no una adopción
+  demostrada en 1969; la [Constitución de 2008](https://www.constituteproject.org/constitution/Bhutan_2008.pdf)
+  describe una bandera que ya existía.
+- **IN**: se quita la atribución conjunta de la bandera aprobada el 22-7-1947. Las
+  [actas constituyentes](https://www.constitutionofindia.net/debates/22-jul-1947/) y el
+  [portal estatal](https://www.india.gov.in/explore-india/facts-of-india/national-identity/national-flag)
+  documentan su aprobación y diseño, pero no acreditan una autoría única o conjunta de la versión final.
+  La primera imagen de la cronología es una **enseña colonial hacia 1880**, no una bandera nacional de
+  1858; se conserva `past:[1858,1947]` para identificar el SVG, sin convertir sus años en fecha de uso.
+- **IQ**: `2008-01-22` era el **voto del Parlamento**, no la fecha de emisión de la ley; se muestra
+  solo **2008**. La [gaceta oficial 4059](https://moj.gov.iq/uploaded/4059.pdf) recoge la Ley 9/2008,
+  que entra en vigor «desde su emisión», pero la fecha de sesión no se lee con seguridad en su OCR.
+  Una [transcripción secundaria](https://wiki.dorar-aliraq.net/iraqilaws/law/21065.html) y
+  [FOTW](https://www.fotw.info/flags/iq.html) sitúan la emisión el **29-1-2008**; la publicación y el
+  [primer izado público](https://www.reuters.com/article/uk-iraq-flag/iraq-new-flag-raised-over-parliament-for-first-time-idUKL0533656320080205/)
+  corresponden al **5-2**. No se asigna falsa precisión a `adopted`.
+- **PT**: `1911-06-19` corresponde a la ratificación de la bandera por la Asamblea Constituyente;
+  el [museo presidencial](https://www.museu.presidencia.pt/pt/conhecer/simbolos-nacionais/bandeira-nacional/)
+  distingue ese acto de las especificaciones publicadas el **30-6-1911** y del acuerdo provisional
+  de 1910. La enseña es republicana, no una variante de la monarquía anterior.
+- **RS**: se mantiene `adopted: 2004-08-17` como **recomendación** de la bandera estatal con escudo,
+  no como primer uso de la tricolor civil. El [Gobierno serbio](https://www.srbija.gov.rs/tekst/en/130128/national-symbols.php)
+  distingue ambas enseñas; el [decreto del modelo vigente](https://pravno-informacioni-sistem.rs/eli/rep/sgrs/vlada/uredba/2010/85/1)
+  fue acordado el **11-11-2010**, publicado el **15-11** y entró en vigor ocho días después, el
+  **23-11-2010**: esa es la fecha de `changed`.
+- **SM**: `2011-08-09` es la **entrada en vigor calculada** de la norma constitucional que define
+  el dibujo actual, no la primera vez que se usaron blanco y azul. La
+  [ley y sus anexos](https://www.consigliograndeegenerale.sm/on-line/home/in-evidenza-in-home-page/documento17044527.html)
+  se aprobaron el **20-7**, promulgaron el **22-7**, publicaron el **25-7** y su art. 5 manda contar
+  quince días desde la publicación.
+- **VA**: se reduce `adopted` al año **1929**: la
+  [historia oficial](https://www.vaticanstate.va/en/state-and-government/general-informations/flag.html)
+  documenta el **primer izado el 8-6-1929**, pero no una adopción separada y comprobable el **7-6**.
+  Las leyes fundamentales posteriores regulan el símbolo existente, no crean una bandera nueva.
+- **CX**: se mantiene el **26-1-2002** solo como declaración de la bandera insular por el
+  administrador; la [publicación federal](https://www.pmc.gov.au/resources/australian-symbols-booklet/state-and-territory-symbols/symbols-other-territories-australia)
+  no la presenta como adopción formal por el Gobierno australiano.
+
 - **AR**: proporción 9:14, la oficial (Wikidata y la ficha en inglés dan 5:8).
 - **KP**: se quita el diseñador (atribución discutida). La proporción 20:33 es la de las dos fichas, que
   cuentan el cambio de marzo de 2026; Wikidata aún da 1:2.

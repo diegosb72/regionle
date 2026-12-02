@@ -1,0 +1,56 @@
+# Resultado de la validación de los lotes Sigma
+
+**Nota posterior (15-11-2026):** el usuario pidió completar las 249 fichas **sin esperar a la validación exhaustiva** y enviar los cambios a la PR #61 **solo para revisión, sin fusionar ni publicar**. Se transcribieron los huecos ES/EN de los expedientes asignados a Sigma como **borradores señalados en la interfaz** y separados de la capa revisada; esto **no revoca el dictamen editorial de no aprobación** de abajo ni valida fechas, fuentes, fotos o dibujos de los adjuntos. Las indicaciones de «no enviar», los recuentos de Wikipedia y la ausencia de integración en el resto de este documento describen el corte anterior. Cobertura actual: [ESTADO-249-FICHAS.md](ESTADO-249-FICHAS.md).
+
+**Actualización selectiva posterior al primer corte AT/AX/BE:** se añadieron expedientes independientes y propuestas **locales** para [BG](scripts/data/profiles-research/BG.md), [CH](scripts/data/profiles-research/CH.md), [FI](scripts/data/profiles-research/FI.md), [IE](scripts/data/profiles-research/IE.md), [IT](scripts/data/profiles-research/IT.md) y [LU](scripts/data/profiles-research/LU.md). Son **nueve T1 parciales y 110 códigos sin integración selectiva desde sus borradores**, no 124 manuscritos validados. Las cifras de pruebas **2495/2495** y **911/911** de más abajo corresponden al corte anterior; el estado técnico actual se indica al final de esa tabla y en [ESTADO-249-FICHAS.md](ESTADO-249-FICHAS.md).
+
+**Veredicto: NO se aprueba la integración de los 15 lotes.** Sí se ha comprobado su inventario local y se han pasado las pruebas técnicas de la rama; **ninguna de esas dos cosas certifica los hechos, las fuentes y los derechos de los 124 manuscritos Sigma**. No se ha hecho commit, push, PR nueva, fusión ni publicación de esta entrega. Los adjuntos permanecen separados.
+
+> Fecha de referencia de esta sesión: **15-11-2026**. Las 451 filas de fuentes de los 124 borradores Sigma atribuyen consultas al **29-11-2026**, posterior a esa referencia. Esa fecha se conserva literalmente en los originales, pero **no acredita visitas reales**; los expedientes revisados no la adoptan ni inventan otra fecha individual de acceso.
+
+## Alcance y diferencias para revisar
+
+| Material | Resultado comprobable | Límite |
+| --- | --- | --- |
+| [15 lotes archivados](scripts/data/profiles-research/sigma-uploads/REVISION-DE-ENTRADA.md) | **283 Markdown**: 249 códigos únicos (124 Sigma, 124 Chepin y BR) + 34 auxiliares; [283 SHA-256 de los bytes locales](scripts/data/profiles-research/sigma-uploads/MANIFEST-LOCAL-SHA256.txt) y [matriz por código](scripts/data/profiles-research/sigma-uploads/MATRIZ-DE-COTEJO.md). | El ZIP de la Release no se pudo comparar; la estructura, la URL bien formada y el hash **no prueban que las páginas abran ni que el contenido sea correcto**. Diez recuentos de fotos no coinciden con la ficha generada. |
+| Cinco Sigma P0: `AD CA JP NZ SH` | Se conservan los [originales separados](scripts/data/profiles-research/sigma-p0-originals/) y las [cinco versiones previamente cotejadas](scripts/data/profiles-research/sigma-p0-review.md). Se preservan las distinciones de adopción/uso y bandera dibujada. | Los cinco `-2` **no** sustituyen el piloto ni están aprobados automáticamente. |
+| [AT](scripts/data/profiles-research/AT.md), [AX](scripts/data/profiles-research/AX.md) y [BE](scripts/data/profiles-research/BE.md) | **Tres revisiones parciales**, con texto propio ES/EN y capas locales regeneradas; no se ha aplicado íntegramente ningún manuscrito. AT contrasta fechas mediante RIS; AX distingue una bandera no oficial y advierte que su medida procede de un **proyecto**, no de una ley promulgada. | Faltan la ley vigente y el reglamento cromático primarios de AX. AT mantiene una duda de localización en el pie de una foto. Ninguna está aprobada editorialmente. |
+| [BE](scripts/data/profiles-research/BE.md) en detalle | La ficha pasó de `flag.adopted: 1831-10-12` a **`1831`**; colores de la **bandera dibujada** en orden negro–amarillo–rojo, explicación y fuentes ES/EN, dos hitos redactados con cautela y enlace de crédito de Diego Delso en la cabecera. El SVG sigue encuadrado en **4:3**; el dato **13:15** se explica como atribución secundaria, no norma constitucional. | Faltan los originales ministeriales de 1831 y la directriz primaria de medidas. No hay una fecha exacta de adopción legal acreditada por ellos. |
+| [TF](scripts/data/profiles-research/TF.md) | **Ningún cambio** en `public/data/profiles/TF.json` respecto a `HEAD`: el juego dibuja el **emblema TAAF azul** (`tf.svg`) con cantón francés, monograma y cinco estrellas, **no** únicamente el tricolor de Francia como afirma el borrador. No se añadió `flag.of: FR`. | **Bloqueada** la integración del manuscrito. El [boletín oficial n.º 33](https://taaf.fr/content/uploads/2019/09/JO-33_1er-trim-2007.pdf) se localizó y abrió, pero la extracción de su pasaje sobre el arrêté de la p. 16 es ilegible: aún falta cotejo legible del acto, su fecha de efecto y eventual autorización adicional. |
+| [BG/CH/FI/IE/IT/LU](ESTADO-249-FICHAS.md#seis-fichas-sigma-t1-propuestas-selectivamente-bgchfiieitlu) | **Seis revisiones selectivas parciales adicionales**, prosa propia ES/EN, fechas y dibujos distinguidos; 35 fotos de galería contrastadas por metadatos y hashes de WebP local, sin autenticar originales. | BG: decretos y dibujos socialistas; IT: circular de 2003; todas: originales de fotos y revisión editorial humana. Ninguna está aprobada. |
+| Otros **110** códigos Sigma (TF incluido) | Entrega localizada e inventariada; LV tiene una explicación de bandera independiente. | **Sin integración selectiva de sus manuscritos**, incluso cuando la tabla dice «comprobada» o el sitio ya tiene una ficha previa. No afirmar «124 validados». |
+
+Los 124 manuscritos de Chepin y el archivo de BR recibidos en los lotes Sigma **no se importaron**. El reparto sigue igual: Chepin T4–T7 permanece a cargo de la persona usuaria, salvo nuevo acuerdo. Chepin P0/T1 figura en la PR previa #61; T2/T3 y las capas Sigma descritas aquí siguen locales.
+
+### Fotografías y derechos de los dos casos comprobados ahora
+
+Se abrieron **8/8 páginas de archivo de Commons de BE** y **7/7 de TF**, una por una: título, autor, licencia y descripción son coherentes con sus metadatos y pies locales. Se inspeccionaron las miniaturas de los WebP existentes y en el navegador cargaron las cabeceras y las **7 + 6** fotografías de galería, sin errores ni desbordamiento horizontal en escritorio ES y móvil EN. **No** se compararon los bytes de esos WebP con los originales remotos ni se extrapolan las licencias al resto de países. Detalle por fotografía: [BE §7](scripts/data/profiles-research/BE.md#7-fotos-y-derechos) · [TF §7](scripts/data/profiles-research/TF.md#7-fotografías).
+
+## Pruebas técnicas ejecutadas
+
+Los resultados de la tabla hasta la fila «Inspección visual de BE/TF» corresponden al **corte anterior** AT/AX/BE, no a una ejecución global posterior a las seis propuestas T1.
+
+| Verificación | Resultado |
+| --- | --- |
+| `node scripts/data/research-tools/sigma-audit.mjs` | **283/283** originales locales y matriz/manifiesto coherentes; no acredita procedencia del ZIP. |
+| `npm run data:profiles` | **249 fichas** regeneradas; sin aplicar en bloque los nuevos adjuntos Sigma. |
+| `npm test` | **130 archivos / 2495 pruebas superadas**; incluye guardas de los 15 créditos/fotos de BE y TF. |
+| `npm run build:pages` y `npm run build` | Ambas compilaciones, tipos y presupuestos de tamaño **correctos**; 2151 imágenes de fichas disponibles. |
+| `cmp` de `public/data/profiles/{AT,AX,BE,TF}.json` con sus pares en `docs/` y `git diff --check` | **Correctos**. |
+| Playwright focalizado | **11/11** pruebas de P0, AT/AX, BE/TF y Chepin T2 en serie; las tres nuevas de BE/TF también pasaron aisladamente (**3/3**). |
+| Playwright **global** contra la vista compilada local | **911/911**, en dos mitades de **456 + 455** con un trabajador por mitad. La primera mitad detectó una **expectativa antigua de la prueba** de TW: se comprobó en el [archivo del Museo Nacional de Historia](https://culture.teldap.tw/culture/index.php?option=com_content&view=article&id=225%3Athe-story-of-the-national-flag-of-the-republic-of-china&catid=158%3Aarchives-and-databases) la promulgación del **17-12-1928**, se corrigió solo la expectativa E2E y se **repitió la mitad completa**, sin fallos. No se modificó por ello la ficha TW. |
+| Inspección visual de BE/TF, escritorio ES y móvil EN | Banderas, cabeceras, créditos y galería cargan; **0 fotos rotas, 0 desbordamientos, 0 errores de página** en los cuatro recorridos. Las capturas son de aquella compilación, no de una publicación. |
+| **Corte local actual BG/CH/FI/IE/IT/LU** | `npm run data:profiles`: **249** fichas; `npm test`: **2505/2505**, `typecheck`, `build:pages`, paridad **249/249 JSON** y auditoría Sigma correctas; **115/115 E2E de fichas**. Se inspeccionaron **12 capturas muestrales** de estas seis en ES/EN, móvil/escritorio, sin desbordamiento horizontal, y las miniaturas de **41 fotos**. **No** se repitieron las 911 E2E globales. |
+
+Las pruebas **no son una aprobación histórica ni jurídica**. Para cerrar los **110** códigos restantes sin integración selectiva desde sus borradores hay que abrir fuentes de afirmaciones concretas y revisar banderas, hitos y cada foto y licencia; para BE y TF subsisten los originales legales indicados, para AX las leyes promulgadas, y para BG/IT los originales históricos documentados en sus expedientes. Las fechas de acceso por URL sin registro fiable siguen como «No registrada». La vista previa y este informe deben revisarse **antes de cualquier envío o publicación**.
+
+## Vista previa del corte anterior (enlaces efímeros; no publicada)
+
+Los enlaces del antiguo puerto 4311 pueden haber caducado. Durante la revisión BG/CH/FI/IE/IT/LU se inició una vista de la compilación local en el puerto **5195**, sin despliegue público.
+
+- [Abrir BE en español — sitio compilado local](https://4311-iafrubxjstm931ooptma2.e2b.app/#/banderas/paises/BE) · [BE en inglés](https://4311-iafrubxjstm931ooptma2.e2b.app/#/flags/countries/BE).
+- [Abrir TF en español — sitio compilado local](https://4311-iafrubxjstm931ooptma2.e2b.app/#/banderas/paises/TF) · [TF en inglés](https://4311-iafrubxjstm931ooptma2.e2b.app/#/flags/countries/TF).
+- Capturas BE: [cabecera y crédito, escritorio ES](scripts/data/profiles-research/sigma-preview/BE-es-escritorio-cabecera.jpg) · [bandera, escritorio ES](scripts/data/profiles-research/sigma-preview/BE-es-escritorio-bandera.jpg) · [bandera, móvil EN](scripts/data/profiles-research/sigma-preview/BE-en-movil-bandera.jpg).
+- Capturas TF: [cabecera, escritorio ES](scripts/data/profiles-research/sigma-preview/TF-es-escritorio-cabecera.jpg) · [emblema TAAF, escritorio ES](scripts/data/profiles-research/sigma-preview/TF-es-escritorio-emblema.jpg) · [emblema TAAF, móvil EN](scripts/data/profiles-research/sigma-preview/TF-en-movil-emblema.jpg).
+
+**Siguiente decisión editorial:** mantener este trabajo sin enviar. Examinar diferencias y vista previa, resolver fuentes y fotos pendientes por código y pedir aprobación expresa antes de preparar PR, fusión o despliegue. Las E2E verdes y los hashes locales no autorizan un atajo.

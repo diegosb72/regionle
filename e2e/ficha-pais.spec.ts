@@ -7,8 +7,9 @@ import { open, seed } from './helpers';
  * (screens/FlagProfile.tsx). Every country with a flag has one: with what the game knows of it and what
  * Wikidata and Wikipedia say of it and of its flag, with how Wikipedia begins to tell of both and
  * a photograph at its head; all have sourced territorial histories and either a researched illustrated
- * chronology or documented flag milestones. Five polar territories have authored introductions instead
- * of Wikipedia excerpts; Brazil retains its complete handwritten sheet. One sheet leads to another.
+ * chronology or documented flag milestones. Reviewed territories and the European T1 batch have separately
+ * sourced introductions instead of Wikipedia excerpts; Brazil retains its complete handwritten sheet.
+ * One sheet leads to another.
  */
 
 interface Photo {
@@ -51,7 +52,8 @@ const sheetFile = (id: string) =>
     history?: { es: string[]; en: string[] };
     sources?: Partial<Record<'about' | 'flag' | 'history' | 'flagHistory', { title: { es: string; en: string }; url: string }[]>>;
     flagHistory?: { year: number; when: { es: string; en: string }; text: { es: string; en: string }; status?: 'proposal' | 'unofficial' }[];
-    flag?: { lead?: Lead; text?: { es: string[]; en: string[] }; parts?: { es: [string, string]; en: [string, string] }[]; of?: string; adopted?: string; status?: 'proposal' };
+    flag?: { lead?: Lead; text?: { es: string[]; en: string[] }; parts?: { es: [string, string]; en: [string, string] }[]; of?: string; adopted?: string; status?: 'proposal' | 'unofficial' };
+    reviewPending?: { about?: true; flag?: true };
     read?: { es?: string; en?: string };
     readFlag?: { es?: string; en?: string };
     photos?: (Photo & { focus?: [number, number] })[];
@@ -605,7 +607,11 @@ test.describe('the sheet of a country without a complete handwritten account', (
     await expect(sheet.getByRole('heading', { level: 3 })).toHaveText(['De un vistazo', 'Historia del país o territorio', 'La bandera', 'Sus banderas en el tiempo', 'España en imágenes', 'Las banderas de España']);
     await expect(sheet.locator('.fp-times')).toHaveCount(1);
     await expect(sheet.locator('.fp-photos .fp-masonry figure')).toHaveCount(spain.photos!.length - 1);
-    for (const none of ['.fp-about:not(.fp-lead)', '.fp-parts', '.fp-flown', '.fp-flag-in > div > p']) await expect(sheet.locator(none), none).toHaveCount(0);
+    for (const none of ['.fp-about.fp-lead', '.fp-flagsec .fp-lead', '.fp-flown']) await expect(sheet.locator(none), none).toHaveCount(0);
+    await expect(sheet.locator('.fp-about p:not(.fp-sources)')).toHaveText(spain.about!.es);
+    await expect(sheet.locator('.fp-flagsec .fp-flag-in > div > p').first()).toHaveText(spain.flag!.text!.es[0]);
+    await expect(sheet.locator('.fp-parts dt')).toHaveText(spain.flag!.parts!.map((part) => part.es[0]));
+    await expect(sheet.locator('.fp-about .fp-sources a').first()).toHaveAttribute('href', spain.sources!.about![0].url);
 
     // Its figures, as in every sheet; after them its motto, in its language and with what it means, and its anthem.
     await expect(fact(sheet, 'Capital')).toHaveText('Madrid');
@@ -619,18 +625,20 @@ test.describe('the sheet of a country without a complete handwritten account', (
     const flagSec = sheet.locator('.fp-flagsec');
     await expect(flagSec.locator('.fp-flag-big')).toHaveAttribute('src', /flags\/es\.svg$/);
     await expect(flagSec.locator('.fp-flag-facts dt')).toHaveText(['Adoptada', 'Como es hoy, desde', 'Proporción', 'Colores']);
-    await expect(flagSec.locator('.fp-flag-facts dd')).toHaveText(['28 de mayo de 1785', '5 de octubre de 1981', /^2:3\s+de alto por ancho/, 'rojo, amarillo']);
-    const more = flagSec.locator('.fp-from a').last();
-    await expect(more).toHaveText('Seguir leyendo');
+    await expect(flagSec.locator('.fp-flag-facts dd')).toHaveText(['13 de octubre de 1843', '19 de diciembre de 1981', /^2:3\s+de alto por ancho/, 'rojo, amarillo']);
+    await expect(flagSec).toContainText('buques de guerra españoles');
+    const more = flagSec.locator('.fp-more a');
+    await expect(more).toContainText('Ver también el artículo de Wikipedia');
     await expect(more).toHaveAttribute('href', 'https://es.wikipedia.org/wiki/Bandera_de_Espa%C3%B1a');
     await expect(more).toHaveAttribute('target', '_blank');
 
-    // Under it all, whose each thing is: its photographs, Wikipedia's texts and the independently written timeline.
+    // The sourced editorial account does not mislabel its text as an excerpt from Wikipedia.
     const foot = sheet.locator('.fp-foot');
     await expect(foot).toContainText('The World Factbook');
-    await expect(foot).toContainText('El nombre oficial, el lema, el himno y los datos de la bandera son los que dan Wikidata y Wikipedia.');
+    await expect(foot).toContainText('Los nombres, el lema, el himno y los datos de la bandera se basan en Wikidata y Wikipedia, con las correcciones documentadas en las fuentes enlazadas.');
     await expect(foot).toContainText('El dibujo de la bandera es de la colección flag-icons.');
-    await expect(foot).toContainText('El texto es el comienzo de los artículos de Wikipedia, abreviado, con licencia CC BY-SA 4.0.');
+    await expect(foot).toContainText('Los textos escritos para el juego se basan en las fuentes enlazadas junto a ellos.');
+    await expect(foot).not.toContainText('El texto es el comienzo de los artículos');
     await expect(foot).toContainText('La cronología está escrita para el juego a partir de la fuente enlazada junto a ella.');
     await expect(foot).toContainText('Las fotografías son de Wikimedia Commons, reducidas de tamaño; bajo cada una van su autor y su licencia.');
     await expect(foot.getByRole('link', { name: 'Leer más sobre España en Wikipedia' })).toHaveAttribute('href', 'https://es.wikipedia.org/wiki/Espa%C3%B1a');
@@ -639,49 +647,33 @@ test.describe('the sheet of a country without a complete handwritten account', (
     await expect(page.locator('.crash')).toHaveCount(0);
   });
 
-  test('tells how Wikipedia begins to tell of the country and of its flag, each with whose words they are and where they go on', async ({ page }) => {
+  test('marks provisional country and flag manuscripts without presenting either as Wikipedia excerpts', async ({ page }) => {
     await seed(page);
-    const sheet = await openSheet(page, '/banderas/paises/ES');
-    const told = sheetFile('ES');
-    expect(told.lead!.es!.length).toBeGreaterThan(0);
-    expect(told.flag!.lead!.es!.length).toBeGreaterThan(0);
+    const sheet = await openSheet(page, '/banderas/paises/US');
+    const told = sheetFile('US');
+    expect(told.reviewPending).toEqual({ about: true, flag: true });
+    expect(told.lead).toBeUndefined();
+    expect(told.flag!.lead).toBeUndefined();
 
-    // Of the country, under its name and before its figures: the words of Wikipedia, as the sheet was given them.
-    const about = sheet.locator('section.fp-about.fp-lead');
-    await expect(about.locator('p:not(.fp-from)')).toHaveText(told.lead!.es!);
-    await expect(about.locator('p:not(.fp-from)').first()).toHaveText(/^España, .* es un país /);
+    const about = sheet.locator('section.fp-about');
+    await expect(about.locator('p:not(.fp-from)')).toHaveText(told.about!.es);
+    await expect(about.locator('.fp-review')).toContainText('Borrador editorial · pendiente de revisión');
+    await expect(about.locator('.fp-sources a')).toHaveCount(2);
+    await expect(about.locator('.fp-sources a').first()).toHaveAttribute('href', told.read!.es!);
     const [text, glance] = [(await about.boundingBox())!, (await sheet.locator('.fp-glance').boundingBox())!];
     expect(text.y + text.height).toBeLessThanOrEqual(glance.y + 1);
-    // Under them, whose they are, that they were shortened, on what terms they are given, and where they go on.
-    const from = about.locator('.fp-from');
-    await expect(from).toHaveText(/^De Wikipedia, abreviado · CC BY-SA 4\.0 · Seguir leyendo$/);
-    await expect(from.locator('a')).toHaveCount(2);
-    await expect(from.locator('a').first()).toHaveAttribute('href', 'https://creativecommons.org/licenses/by-sa/4.0/deed.es');
-    await expect(from.locator('a').first()).toHaveAttribute('rel', /license/);
-    await expect(from.locator('a').last()).toHaveAttribute('href', told.read!.es!);
-    await expect(from.locator('a').last()).toHaveAttribute('target', '_blank');
-    await expect(from.locator('a').last()).toHaveAttribute('rel', /noopener/);
-    // Heard apart from the text, as in a list of links, each of the two says where it leads and what of.
-    await expect(about.getByRole('link', { name: 'Seguir leyendo sobre España en Wikipedia', exact: true })).toHaveAttribute('href', told.read!.es!);
-    await expect(sheet.locator('.fp-flagsec').getByRole('link', { name: 'Seguir leyendo sobre la bandera de España en Wikipedia', exact: true })).toHaveAttribute('href', told.readFlag!.es!);
-
-    // Of the flag, beside it and before what is known of it: the same, from its own page.
     const flagSec = sheet.locator('.fp-flagsec');
-    await expect(flagSec.locator('.fp-lead p:not(.fp-from)')).toHaveText(told.flag!.lead!.es!);
-    await expect(flagSec.locator('.fp-lead p:not(.fp-from)').first()).toHaveText(/^La bandera de España /);
-    await expect(flagSec.locator('.fp-from')).toHaveText(/^De Wikipedia, abreviado · CC BY-SA 4\.0 · Seguir leyendo$/);
-    await expect(flagSec.locator('.fp-from a').last()).toHaveAttribute('href', told.readFlag!.es!);
-    const [words, facts] = [(await flagSec.locator('.fp-lead').boundingBox())!, (await flagSec.locator('.fp-flag-facts').boundingBox())!];
-    expect(words.y + words.height).toBeLessThanOrEqual(facts.y + 1);
-    // Where to read of the flag is said once: by the text that comes from there.
-    await expect(flagSec.locator('.fp-more')).toHaveCount(0);
-    // Nothing of what plain text leaves behind is on screen.
-    await expect(sheet.locator('.fp-lead').first()).not.toContainText(/\[\d+\]|\(\s*\)|\u200b/);
+    await expect(flagSec.locator('.fp-flag-in > div > p').first()).toHaveText(told.flag!.text!.es[0]);
+    await expect(flagSec.locator('.fp-review')).toContainText('Las referencias son provisionales');
+    await expect(flagSec.locator('.fp-sources a').first()).toHaveAttribute('href', told.readFlag!.es!);
+    await expect(flagSec.locator('.fp-more a')).toHaveAttribute('href', told.readFlag!.es!);
+    await expect(sheet.locator('.fp-lead')).toHaveCount(0);
 
-    // A sheet somebody wrote tells what was written, and nothing of Wikipedia's.
+    // Reviewed accounts and the complete handwritten Brazil sheet must not inherit the draft marker.
     await openSheet(page, '/banderas/paises/BR');
     await expect(sheet.getByRole('heading', { level: 2 })).toHaveText('Brasil');
     await expect(sheet.locator('.fp-about p')).toHaveText(SHEET.about.es);
+    await expect(sheet.locator('.fp-review')).toHaveCount(0);
     await expect(sheet.locator('.fp-lead, .fp-about .fp-from, .fp-flagsec .fp-from')).toHaveCount(0);
     await expect(sheet.locator('.fp-history p:not(.fp-sources)')).toHaveText(SHEET.history.es);
     await expect(sheet.locator('.fp-history .fp-sources a').first()).toHaveAttribute('href', sheetFile('BR').sources!.history![0].url);
@@ -817,6 +809,19 @@ test.describe('the sheet of a country without a complete handwritten account', (
     }
   });
 
+  test('keeps P0 editorial text, sourced links and existing galleries legible on a phone @movil', async ({ page }) => {
+    await seed(page, { lang: 'en' });
+    for (const id of ['ES', 'AU', 'UG', 'LK', 'AQ']) {
+      const sheet = await openSheet(page, `/flags/countries/${id}`);
+      await expect(sheet.locator('.fp-about p:not(.fp-sources)')).toHaveText(sheetFile(id).about!.en);
+      await sheet.locator('.fp-about .fp-sources a').first().scrollIntoViewIfNeeded();
+      await expect(sheet.locator('.fp-flagsec .fp-flag-big')).toBeVisible();
+      await expect(sheet.locator('.fp-photos .fp-masonry figure')).toHaveCount(sheetFile(id).photos!.length - 1);
+      if (sheetFile(id).sources?.flag) await sheet.locator('.fp-flagsec .fp-sources a').first().scrollIntoViewIfNeeded();
+      expect(await sheet.locator('.dlg-box').evaluate((el) => el.scrollWidth - el.clientWidth), id).toBeLessThanOrEqual(0);
+    }
+  });
+
   test('adds licensed Commons photos to Uganda, Kenya and Tanzania without changing their chosen heads', async ({ page }) => {
     await seed(page);
     const heads: Record<string, string> = {
@@ -877,7 +882,8 @@ test.describe('the sheet of a country without a complete handwritten account', (
     await expect(sheet.locator('.fp-flag-in p').first()).toHaveText(sheetFile('UG').flag!.text!.en[0]);
     await expect(sheet.locator('.fp-flagsec .fp-sources a').first()).toHaveText("Uganda's National Flag and Armorial Ensigns Act");
     await expect(sheet.locator('.fp-flagsec .fp-lead')).toHaveCount(0);
-    await expect(sheet.locator('.fp-about.fp-lead')).toBeVisible(); // Only the flag's introduction was replaced.
+    await expect(sheet.locator('.fp-about.fp-lead')).toHaveCount(0); // Both Uganda accounts now have authored ES/EN text.
+    await expect(sheet.locator('.fp-about p:not(.fp-sources)')).toHaveText(sheetFile('UG').about!.en);
   });
 
   test('loads the three new galleries on a phone without horizontal overflow @movil', async ({ page }) => {
@@ -1247,6 +1253,93 @@ test.describe('the sheet of a country without a complete handwritten account', (
     await expect(sheet.locator('.fp-flag-history')).toContainText('no tiene bandera nacional oficial');
   });
 
+  test('shows Sigma’s five reviewed introductions and the documented adoption dates in Spanish', async ({ page }) => {
+    await seed(page);
+    const dates = { AD: '22 de diciembre de 1942', CA: '28 de enero de 1965', JP: '13 de agosto de 1999', NZ: '24 de marzo de 1902' } as const;
+    for (const id of ['AD', 'CA', 'JP', 'NZ', 'SH'] as const) {
+      const file = sheetFile(id);
+      const sheet = await openSheet(page, `/banderas/paises/${id}`);
+      await expect(sheet.locator('.fp-about p:not(.fp-sources)'), id).toHaveText(file.about!.es);
+      await expect(sheet.locator('.fp-about .fp-sources a'), id).toHaveCount(file.sources!.about!.length);
+      await expect(sheet.locator('.fp-history p:not(.fp-sources)'), id).toHaveText(file.history!.es);
+      await expect(sheet.locator('.fp-hero figcaption'), id).toContainText(file.photos![0].es);
+      await expect(sheet.locator('.fp-hero .fp-credit'), id).toContainText(file.photos![0].licence === 'Public domain' ? 'Dominio público' : file.photos![0].licence);
+      if (id === 'SH') {
+        await expect(sheet.locator('.fp-flag')).toHaveAttribute('src', /flags\/sh\.svg$/); // flag-icons ships the UK design under SH's game code.
+        await expect(sheet.locator('.fp-flag-facts .fp-owner a')).toHaveText('Reino Unido');
+        await expect(sheet.locator('.fp-about')).toContainText('no la bandera propia de la isla');
+        await expect(sheet.locator('.fp-flag-history li')).toHaveCount(5);
+        await expect(sheet.locator('.fp-flag-history li').nth(1)).toContainText('no acreditan un día exacto');
+        continue;
+      }
+      await expect(sheet.locator('.fp-flag-facts dt').first(), id).toHaveText('Adoptada');
+      await expect(sheet.locator('.fp-flag-facts dd').first(), id).toHaveText(dates[id]);
+      await expect(sheet.locator('.fp-flag-in > div > p').first(), id).toHaveText(file.flag!.text!.es[0]);
+      await expect(sheet.locator('.fp-flagsec .fp-sources a'), id).toHaveCount(file.sources!.flag!.length);
+      if (id === 'CA') {
+        const times = sheet.locator('.fp-times');
+        await expect(times.locator('ol > li')).toHaveCount(4);
+        await expect(times.locator('.fp-when').first()).toHaveText('Aproximadamente 1871–1921 · variantes; dibujo posterior');
+        await expect(times.locator('.fp-time-flag img').first()).toHaveAttribute('src', /flags\/commons\/5ead80d525\.svg$/);
+        await expect(times.locator('.fp-note')).toContainText('no está acreditado como dibujo exacto de 1868');
+      } else {
+        await expect(sheet.locator('.fp-flag-history .fp-when'), id).toHaveText(file.flagHistory!.map((event) => event.when.es));
+      }
+      await expect(page.locator('.crash'), id).toHaveCount(0);
+    }
+  });
+
+  test('keeps the Sigma pilot’s flag distinctions and institutional citations in English', async ({ page }) => {
+    await seed(page, { lang: 'en' });
+    const dates = { AD: '22 December 1942', CA: '28 January 1965', JP: '13 August 1999', NZ: '24 March 1902' } as const;
+    for (const id of ['AD', 'CA', 'JP', 'NZ', 'SH'] as const) {
+      const file = sheetFile(id);
+      const sheet = await openSheet(page, `/flags/countries/${id}`);
+      await expect(sheet.locator('.fp-about p:not(.fp-sources)'), id).toHaveText(file.about!.en);
+      await expect(sheet.locator('.fp-history p:not(.fp-sources)'), id).toHaveText(file.history!.en);
+      await expect(sheet.locator('.fp-hero figcaption'), id).toContainText(file.photos![0].en);
+      if (id === 'SH') {
+        await expect(sheet.locator('.fp-about')).toContainText("not the island's own flag");
+        await expect(sheet.locator('.fp-flag-facts .fp-owner a')).toHaveText('United Kingdom');
+        await expect(sheet.locator('.fp-flag-history .fp-when')).toHaveText(file.flagHistory!.map((event) => event.when.en));
+        await expect(sheet.locator('.fp-flag-history li').first()).toContainText('does not mark adoption by Saint Helena');
+        continue;
+      }
+      await expect(sheet.locator('.fp-flag-facts dt').first(), id).toHaveText('Adopted');
+      await expect(sheet.locator('.fp-flag-facts dd').first(), id).toHaveText(dates[id]);
+      await expect(sheet.locator('.fp-flag-in > div > p').first(), id).toHaveText(file.flag!.text!.en[0]);
+      if (id === 'CA') {
+        await expect(sheet.locator('.fp-times .fp-when').first()).toHaveText('About 1871–1921 · variants; later drawing');
+        await expect(sheet.locator('.fp-times .fp-note')).toContainText('not established as the exact 1868 design');
+      } else {
+        await expect(sheet.locator('.fp-flag-history .fp-when'), id).toHaveText(file.flagHistory!.map((event) => event.when.en));
+      }
+      if (id === 'JP') await expect(sheet.locator('.fp-flagsec .fp-sources a').first()).toHaveAttribute('href', 'https://laws.e-gov.go.jp/law/411AC0000000127');
+      if (id === 'NZ') await expect(sheet.locator('.fp-flag-history li').nth(4)).toContainText('1981 act');
+      await expect(page.locator('.crash'), id).toHaveCount(0);
+    }
+  });
+
+  test('shows Australia’s checked star changes and Sri Lanka’s green stripe without losing their history', async ({ page }) => {
+    await seed(page, { lang: 'en' });
+    const sheet = await openSheet(page, '/flags/countries/AU');
+    await expect(sheet.locator('.fp-about p:not(.fp-sources)')).toHaveText(sheetFile('AU').about!.en);
+    await expect(sheet.locator('.fp-flag-in > div > p').first()).toContainText('Southern Cross stars were simplified in 1903');
+    await expect(sheet.locator('.fp-flag-history .fp-when')).toHaveText(sheetFile('AU').flagHistory!.map((event) => event.when.en));
+    await expect(sheet.locator('.fp-flag-history li').nth(1)).toContainText('four larger Southern Cross stars');
+    await expect(sheet.locator('.fp-parts dt')).toHaveText(sheetFile('AU').flag!.parts!.map((part) => part.en[0]));
+    await expect(sheet.locator('.fp-flagsec .fp-sources a').last()).toHaveAttribute('href', 'https://www.legislation.gov.au/C1954A00001/asmade/text');
+    await expect(sheet.locator('.fp-photos .fp-masonry figure')).toHaveCount(7);
+
+    await openSheet(page, '/flags/countries/LK');
+    await expect(sheet.locator('.fp-about p:not(.fp-sources)')).toHaveText(sheetFile('LK').about!.en);
+    await expect(sheet.locator('.fp-flag-in > div > p').first()).toContainText('green and orange stripes');
+    await expect(sheet.locator('.fp-flag-in > div > p').nth(1)).toContainText('Sources disagree');
+    await expect(sheet.locator('.fp-parts dt')).toHaveText(sheetFile('LK').flag!.parts!.map((part) => part.en[0]));
+    await expect(sheet.locator('.fp-flagsec')).not.toContainText('teal');
+    await expect(sheet.locator('.fp-photos .fp-masonry figure')).toHaveCount(5);
+  });
+
   test('documents disputed local dates rather than using dates from the drawing catalogue', async ({ page }) => {
     await seed(page, { lang: 'en' });
     const sheet = await openSheet(page, '/flags/countries/LK');
@@ -1322,7 +1415,12 @@ test.describe('the sheet of a country without a complete handwritten account', (
         await expect(sheet.locator('.fp-times ol > li'), id).toHaveCount(said.times!.length);
         await expect(sheet.locator('.fp-flown'), id).toHaveCount(0);
         await expect(sheet.locator('.fp-hero img'), id).toHaveAttribute('src', /photos\//);
-        await expect(sheet.locator('section.fp-about.fp-lead'), id).toBeVisible();
+        if (said.about) {
+          // T1 replaces the borrowed Wikipedia excerpt with a separately sourced account.
+          await expect(sheet.locator('section.fp-about.fp-lead'), id).toHaveCount(0);
+          await expect(sheet.locator('section.fp-about p:not(.fp-sources)'), id).toHaveText(said.about.es);
+          await expect(sheet.locator('section.fp-about .fp-sources a').first(), id).toHaveAttribute('href', said.sources!.about![0].url);
+        } else await expect(sheet.locator('section.fp-about.fp-lead'), id).toBeVisible();
         await expect(sheet.locator('.fp-times h4').first(), id).toHaveText(said.times![0].name.es);
         await expect(sheet.locator('.fp-times li.fp-now'), id).toHaveCount(1);
         await expect(sheet.locator('.fp-times .fp-note'), id).toContainText(said.timeNote?.es ?? 'Una selección de enseñas históricas');
@@ -1383,9 +1481,10 @@ test.describe('the sheet of a country without a complete handwritten account', (
   test('translates the narrated periods and their caveats, not only the country text', async ({ page }) => {
     await seed(page, { lang: 'en' });
     const sheet = await openSheet(page, '/flags/countries/CA');
-    await expect(sheet.locator('.fp-times h4')).toHaveText(['An ensign with provincial arms', "Canada's new coat of arms", 'The leaves turn red', 'A single maple leaf']);
+    await expect(sheet.locator('.fp-times h4')).toHaveText(['Provincial-arms ensign variants', "Canada's new coat of arms", 'The leaves turn red', 'A single maple leaf']);
+    await expect(sheet.locator('.fp-times .fp-when').first()).toHaveText('About 1871–1921 · variants; later drawing');
     await expect(sheet.locator('.fp-times .fp-note')).toContainText('not formally adopted national flags');
-    await expect(sheet.locator('.fp-times').getByRole('link', { name: 'See the source' })).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Canadian_Red_Ensign');
+    await expect(sheet.locator('.fp-times').getByRole('link', { name: 'See the source' })).toHaveAttribute('href', 'https://www.canada.ca/en/canadian-heritage/services/flag-canada-history/timeline-national-flag.html');
     await openSheet(page, '/flags/countries/DE');
     await expect(sheet.locator('.fp-when').first()).toHaveText('1867–1918 and 1933–1935');
     await expect(sheet.locator('.fp-times .fp-time-text').nth(2)).toContainText('merchant ships');
@@ -1410,7 +1509,7 @@ test.describe('the sheet of a country without a complete handwritten account', (
     await expect(times.locator('li').nth(3).locator('img')).toHaveAttribute('src', /flags\/commons\/c868c6d62e\.svg$/);
     await expect(times.locator('li').nth(5).locator('img')).toHaveAttribute('src', /flags\/commons\/c868c6d62e\.svg$/);
     await openSheet(page, '/flags/countries/RO');
-    await expect(times.locator('.fp-when').nth(1)).toHaveText('January–March 1948');
+    await expect(times.locator('.fp-when').nth(1)).toHaveText('Early 1948');
     await openSheet(page, '/flags/countries/SV');
     await expect(times.locator('.fp-when').last()).toHaveText('1916–1921 and since 1922');
     await expect(times.locator('.fp-note')).toContainText('1912–1916');
@@ -1468,8 +1567,11 @@ test.describe('the sheet of a country without a complete handwritten account', (
   test('corrects adoption dates where sources and the catalogue disagree', async ({ page }) => {
     await seed(page);
     const sheet = await openSheet(page, '/banderas/paises/AS');
-    await expect(sheet.locator('.fp-flag-facts dd').first()).toContainText('17 de abril de 1960');
+    await expect(sheet.locator('.fp-flag-facts dd').first()).toHaveText('1960');
+    await expect(sheet.locator('.fp-flag-in')).toContainText('FOTW señala el 27');
+    await expect(sheet.locator('.fp-flagsec .fp-lead')).toHaveCount(0);
     await expect(sheet.locator('.fp-times ol > li')).toHaveCount(3);
+    await expect(sheet.locator('.fp-times ol > li').last()).toContainText('las fuentes discrepan');
     await expect(sheet.locator('.fp-times .fp-note')).toContainText('bandera de Estados Unidos');
     await openSheet(page, '/banderas/paises/BH');
     await expect(sheet.locator('.fp-times .fp-when').first()).toHaveText('Reconocida en 1933 · hasta 1972');
@@ -1515,7 +1617,8 @@ test.describe('the sheet of a country without a complete handwritten account', (
     await expect(times.locator('.fp-note')).toContainText('three-green-star flag are omitted');
     await openSheet(page, '/flags/countries/TW');
     await expect(times.locator('li')).toHaveCount(2);
-    await expect(times.locator('.fp-when').last()).toHaveText('Republic of China since 1928; in Taiwan since 1945');
+    // National Museum of History: promulgated on 17 Dec 1928, not the earlier October sizing memo.
+    await expect(times.locator('.fp-when').last()).toHaveText('National in the Republic of China since 17 Dec 1928; in Taiwan since 1945');
     await expect(times.locator('.fp-note')).toContainText('not a sequence of flags flown on the island');
     await openSheet(page, '/flags/countries/HN');
     await expect(times.locator('li')).toHaveCount(3);
@@ -1591,13 +1694,77 @@ test.describe('the sheet of a country without a complete handwritten account', (
     await expect(times.locator('.fp-note')).toContainText('Los rangos técnicos del catálogo');
   });
 
+  test('shows corrected Chepin P0 facts and legal flag status in Spanish, without replacing the illustrations', async ({ page }) => {
+    await seed(page);
+    const sheet = await openSheet(page, '/banderas/paises/NC');
+    await expect(sheet.locator('.fp-flag')).toHaveAttribute('alt', 'Enseña no oficial usada en Nueva Caledonia');
+    await expect(sheet.locator('.fp-id .fp-flagstatus')).toHaveText('Enseña no oficial · sin adopción legal');
+    await expect(sheet.locator('.fp-flagsec h3')).toHaveText('La enseña mostrada (no oficial)');
+    await expect(sheet.locator('.fp-flag-facts dt').filter({ hasText: 'Adoptada' })).toHaveCount(0);
+    await expect(sheet.locator('.fp-flag-in')).toContainText('no fue vinculante');
+    await expect(sheet.locator('.fp-flag-history .fp-flagstatus')).toHaveCount(2);
+    await expect(sheet.locator('.fp-flag')).toHaveAttribute('src', /flags\/nc\.svg$/);
+    await expect(sheet.locator('.fp-hero .fp-credit')).toBeVisible();
+
+    await openSheet(page, '/banderas/paises/ZA');
+    await expect(sheet.locator('.fp-flag-in')).toContainText('Fred Brownell');
+    await expect(sheet.locator('.fp-flag-in')).toContainText('triángulo negro');
+    await expect(sheet.locator('.fp-flag-in')).toContainText('ninguno tiene un significado universal');
+    await expect(sheet.locator('.fp-flag-facts dd').first()).toHaveText('27 de abril de 1994');
+    await expect(sheet.locator('.fp-times li')).toHaveCount(4);
+    await expect(sheet.locator('.fp-photos figure').filter({ hasText: 'Costa sudafricana' })).toContainText('coordenadas discrepan');
+
+    await openSheet(page, '/banderas/paises/TN');
+    await expect(sheet.locator('.fp-flag-in')).toContainText('30 de junio de 1999');
+    await expect(sheet.locator('.fp-flagsec .fp-sources')).toContainText('Diario Oficial tunecino');
+    await expect(sheet.locator('.fp-flag-facts dt').filter({ hasText: 'Adoptada' })).toHaveCount(0);
+    await expect(sheet.locator('.fp-times li')).toHaveCount(2);
+
+    await openSheet(page, '/banderas/paises/YT');
+    await expect(sheet.locator('.fp-about')).toContainText('Mayotte');
+    await expect(sheet.locator('.fp-about')).toContainText('el juego muestra la tricolor francesa');
+    await expect(sheet.locator('.fp-about')).not.toContainText('Yibuti');
+    await expect(sheet.locator('.fp-flag-facts .fp-owner')).toContainText('Francia');
+    await expect(sheet.locator('.fp-flag')).toHaveAttribute('src', /flags\/yt\.svg$/);
+
+    await openSheet(page, '/banderas/paises/LR');
+    await expect(sheet.locator('.fp-flag-facts dd').first()).toHaveText('1847');
+    await expect(sheet.locator('.fp-flag-in')).toContainText('24 de agosto de 1847');
+    await expect(sheet.locator('.fp-flag-in')).toContainText('26 de julio');
+    await expect(sheet.locator('.fp-flag-history li')).toHaveCount(1);
+    await expect(sheet.locator('.fp-hero img')).toHaveAttribute('src', /photos\/ae59737448-/);
+
+    await openSheet(page, '/banderas/paises/NF');
+    await expect(sheet.locator('.fp-flag-facts dd').first()).toHaveText('1980');
+    await expect(sheet.locator('.fp-flag-in')).toContainText('11 de enero de 1980');
+    await expect(sheet.locator('.fp-flag-in')).toContainText('17 de enero');
+    await expect(sheet.locator('.fp-flagsec .fp-lead')).toHaveCount(0);
+    await expect(sheet.locator('.fp-flag-history li')).toHaveCount(2);
+    await expect(sheet.locator('.fp-flagsec .fp-sources')).toContainText('Registro Federal australiano');
+    await expect(sheet.locator('.fp-flag')).toHaveAttribute('src', /flags\/nf\.svg$/);
+  });
+
+  test('keeps the corrected English P0 facts legible on a phone @movil', async ({ page }) => {
+    await seed(page, { lang: 'en' });
+    const sheet = await openSheet(page, '/flags/countries/NC');
+    await expect(sheet.locator('.fp-flag')).toHaveAttribute('alt', 'Unofficial flag used in New Caledonia');
+    await expect(sheet.locator('.fp-id .fp-flagstatus')).toHaveText('Unofficial flag · not legally adopted');
+    await expect(sheet.locator('.fp-flag-in')).toContainText('no law of the territory adopted it');
+    await expect(sheet.locator('.fp-flag-history li').last()).toContainText('non-binding');
+    for (const [id, claim] of [['ZA', 'no colour has a universal meaning'], ['TN', 'Organic Law 99-56'], ['YT', 'the French tricolour'], ['LR', 'first unfurling'], ['NF', 'the Act takes effect'], ['AS', 'without the original record']] as const) {
+      await openSheet(page, `/flags/countries/${id}`);
+      await expect(sheet.locator('article.fp'), id).toContainText(claim);
+      expect(await sheet.locator('.dlg-box').evaluate((el) => el.scrollWidth - el.clientWidth), id).toBeLessThanOrEqual(0);
+    }
+  });
+
   test('does not display disputed adoption days as verified flag facts or Wikipedia quotations', async ({ page }) => {
     await seed(page);
     const sheet = await openSheet(page, '/banderas/paises/JE');
     await expect(sheet.locator('.fp-flag-facts dd').first()).toContainText('7 de abril de 1981');
     await expect(sheet.locator('.fp-flagsec .fp-lead')).toHaveCount(0);
     await expect(sheet.locator('.fp-flagsec .fp-more a')).toHaveAttribute('href', sheetFile('JE').readFlag!.es!);
-    await expect(sheet.locator('.fp-times .fp-when').first()).toHaveText('Desde al menos la década de 1830 hasta 1981');
+    await expect(sheet.locator('.fp-times .fp-when').first()).toHaveText('Desde la década de 1820 hasta 1981');
     await openSheet(page, '/banderas/paises/RW');
     await expect(sheet.locator('.fp-flag-facts dd').first()).toContainText('31 de diciembre de 2001');
     await expect(sheet.locator('.fp-flagsec .fp-lead')).toHaveCount(0);
@@ -1885,24 +2052,28 @@ test.describe('the sheet of a country without a complete handwritten account', (
     await expect(sheet.locator('.fp-flag-big')).toHaveAttribute('src', /flags\/re\.svg$/);
     await expect(sheet.locator('.fp-glance .fp-owner a')).toHaveText('Francia');
     const flagFacts = sheet.locator('.fp-flag-facts');
-    await expect(flagFacts.locator('dt')).toHaveText(['Es la de', 'Adoptada', 'Proporción', 'Colores', 'Diseño de']);
-    await expect(flagFacts.locator('dd')).toHaveText(['Francia', '15 de febrero de 1794', /^2:3\s+de alto por ancho/, 'rojo, azul, blanco', 'Jacques-Louis David']);
-    // What is told of it is how the page of the flag of France begins, and it is there that it goes on.
-    await expect(sheet.locator('.fp-flagsec .fp-lead p:not(.fp-from)')).toHaveText(sheetFile('FR').flag!.lead!.es!);
-    await expect(sheet.locator('.fp-flagsec .fp-lead p:not(.fp-from)').first()).toHaveText(/^La bandera de Francia /);
-    const more = sheet.locator('.fp-flagsec .fp-from a').last();
-    await expect(more).toHaveText('Seguir leyendo');
+    await expect(flagFacts.locator('dt')).toHaveText(['Es la de', 'Adoptada', 'Proporción', 'Colores']);
+    await expect(flagFacts.locator('dd')).toHaveText(['Francia', '15 de febrero de 1794', /^2:3\s+de alto por ancho/, 'rojo, azul, blanco']);
+    // France's reviewed account is inherited, not passed off as a Wikipedia quotation. The
+    // unverifiable attribution to Jacques-Louis David was removed from both sets of facts.
+    await expect(sheet.locator('.fp-flagsec .fp-lead')).toHaveCount(0);
+    await expect(sheet.locator('.fp-flagsec .fp-flag-in > div > p').first()).toHaveText(sheetFile('FR').flag!.text!.es[0]);
+    await expect(sheet.locator('.fp-flagsec .fp-sources a').first()).toHaveAttribute('href', sheetFile('FR').sources!.flag![0].url);
+    const more = sheet.locator('.fp-flagsec .fp-more a');
     await expect(more).toHaveAttribute('href', 'https://es.wikipedia.org/wiki/Bandera_de_Francia');
-    await expect(more).toHaveAccessibleName('Seguir leyendo sobre la bandera de Francia en Wikipedia');
-    // Of the territory, what its own page begins with.
-    await expect(sheet.locator('section.fp-about.fp-lead p:not(.fp-from)').first()).toHaveText(/^Reunión /);
+    // The territory now has its own provisional account; its displayed national flag is still France's reviewed one.
+    await expect(sheet.locator('section.fp-about.fp-lead')).toHaveCount(0);
+    await expect(sheet.locator('section.fp-about p:not(.fp-from)').first()).toHaveText(sheetFile('RE').about!.es[0]);
+    await expect(sheet.locator('section.fp-about .fp-review')).toContainText('Borrador editorial');
+    await expect(sheet.locator('.fp-flagsec .fp-review')).toHaveCount(0);
     // Of the territory itself, its own page.
     await expect(sheet.locator('.fp-foot').getByRole('link', { name: 'Leer más sobre Reunión en Wikipedia' })).toHaveAttribute('href', 'https://es.wikipedia.org/wiki/Reuni%C3%B3n_(Francia)');
     // Whose flag it is leads to the sheet of that country, which says the same of it.
     await flagFacts.locator('.fp-owner a').click();
     await expect(title(sheet)).toHaveText('Francia');
-    await expect(flagFacts.locator('dt')).toHaveText(['Adoptada', 'Proporción', 'Colores', 'Diseño de']);
-    await expect(flagFacts.locator('dd')).toHaveText(['15 de febrero de 1794', /^2:3\s+de alto por ancho/, 'rojo, azul, blanco', 'Jacques-Louis David']);
+    await expect(flagFacts.locator('dt')).toHaveText(['Adoptada', 'Proporción', 'Colores']);
+    await expect(flagFacts.locator('dd')).toHaveText(['15 de febrero de 1794', /^2:3\s+de alto por ancho/, 'rojo, azul, blanco']);
+    await expect(sheet.locator('.fp-flagsec .fp-flag-in > div > p').first()).toHaveText(sheetFile('FR').flag!.text!.es[0]);
     await expect(page.locator('.crash')).toHaveCount(0);
   });
 
@@ -1949,19 +2120,17 @@ test.describe('the sheet of a country without a complete handwritten account', (
     await expect(sheet.locator('.fp-glance .label')).toHaveText('Borders 5 countries and territories');
     await expect(sheet.locator('.fp-nb li a')).toHaveText(['Andorra', 'France', 'Gibraltar', 'Morocco', 'Portugal']);
     await expect(sheet.locator('.fp-flag-facts dt')).toHaveText(['Adopted', 'As it is today, since', 'Proportions', 'Colours']);
-    await expect(sheet.locator('.fp-flag-facts dd')).toHaveText(['28 May 1785', '5 October 1981', /^2:3\s+height to width/, 'red, yellow']);
-    // The words of Wikipedia are those of its page in English, and so is where they go on.
-    await expect(sheet.locator('section.fp-about.fp-lead p:not(.fp-from)')).toHaveText(sheetFile('ES').lead!.en!);
-    await expect(sheet.locator('section.fp-about.fp-lead p:not(.fp-from)').first()).toHaveText(/^Spain, officially the Kingdom of Spain, is a country /);
-    await expect(sheet.locator('section.fp-about .fp-from')).toHaveText(/^From Wikipedia, abridged · CC BY-SA 4\.0 · Read on$/);
-    await expect(sheet.locator('section.fp-about .fp-from a').first()).toHaveAttribute('href', 'https://creativecommons.org/licenses/by-sa/4.0/');
-    await expect(sheet.locator('section.fp-about .fp-from a').last()).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Spain');
-    await expect(sheet.locator('.fp-flagsec .fp-lead p:not(.fp-from)')).toHaveText(sheetFile('ES').flag!.lead!.en!);
-    await expect(sheet.locator('.fp-flagsec .fp-from a').last()).toHaveText('Read on');
-    await expect(sheet.locator('.fp-flagsec .fp-from a').last()).toHaveAccessibleName('Read on about the flag of Spain on Wikipedia');
-    await expect(sheet.locator('section.fp-about .fp-from a').last()).toHaveAccessibleName('Read on about Spain on Wikipedia');
-    await expect(sheet.locator('.fp-flagsec .fp-from a').last()).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Flag_of_Spain');
-    await expect(sheet.locator('.fp-foot')).toContainText('The text is the opening of the articles of Wikipedia, abridged, under the CC BY-SA 4.0 licence.');
+    await expect(sheet.locator('.fp-flag-facts dd')).toHaveText(['13 October 1843', '19 December 1981', /^2:3\s+height to width/, 'red, yellow']);
+    // Authored accounts and citations replace both Wikipedia extracts, but its links remain available.
+    await expect(sheet.locator('section.fp-about p:not(.fp-sources)')).toHaveText(sheetFile('ES').about!.en);
+    await expect(sheet.locator('section.fp-about p:not(.fp-sources)').first()).toContainText('Iberian Peninsula');
+    await expect(sheet.locator('section.fp-about .fp-sources a').first()).toHaveAttribute('href', sheetFile('ES').sources!.about![0].url);
+    await expect(sheet.locator('.fp-flagsec .fp-flag-in > div > p').first()).toHaveText(sheetFile('ES').flag!.text!.en[0]);
+    await expect(sheet.locator('.fp-parts dt')).toHaveText(sheetFile('ES').flag!.parts!.map((part) => part.en[0]));
+    await expect(sheet.locator('.fp-lead')).toHaveCount(0);
+    await expect(sheet.locator('.fp-flagsec .fp-more a')).toContainText("See also Wikipedia's article on the flags of Spain");
+    await expect(sheet.locator('.fp-flagsec .fp-more a')).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Flag_of_Spain');
+    await expect(sheet.locator('.fp-foot')).toContainText('The text written for the game is based on the sources linked beside it.');
     await expect(sheet.locator('.fp-times .fp-when').first()).toHaveText('1701–1760');
     await expect(sheet.locator('.fp-times .fp-when').last()).toHaveText('Since 1981');
     await expect(sheet.locator('.fp-times h4').first()).toHaveText("Philip V's naval ensign");
@@ -1971,17 +2140,19 @@ test.describe('the sheet of a country without a complete handwritten account', (
     await expect(sheet.locator('.fp-times').getByRole('link', { name: 'See the source' })).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Flag_of_Spain');
     await expect(sheet.locator('.fp-foot')).toContainText('The timeline is written for the game from the source linked beside it.');
     await expect(sheet.locator('.fp-own .label')).toHaveText('Those of 43 of its 52 provinces');
-    await expect(sheet.locator('.fp-foot')).toContainText('The official name, the motto, the anthem and the facts of the flag are those that Wikidata and Wikipedia give.');
+    await expect(sheet.locator('.fp-foot')).toContainText('The names, motto, anthem and flag facts are based on Wikidata and Wikipedia, with corrections documented by the linked sources.');
     await expect(sheet.locator('.fp-foot')).toContainText('The drawing of the flag is from the flag-icons collection.');
     await expect(sheet.locator('.fp-foot').getByRole('link', { name: 'Read more about Spain on Wikipedia' })).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Spain');
 
     // A territory, and one that flies the flag of its country.
     await openSheet(page, '/banderas/paises/RE');
     await expect(sheet.locator('.fp-glance .fp-facts dt').first()).toHaveText('Depends on');
-    await expect(sheet.locator('.fp-flag-facts dt')).toHaveText(['It is that of', 'Adopted', 'Proportions', 'Colours', 'Designed by']);
+    await expect(sheet.locator('.fp-flag-facts dt')).toHaveText(['It is that of', 'Adopted', 'Proportions', 'Colours']);
     await expect(sheet.locator('.fp-flag-facts .fp-owner a')).toHaveText('France');
-    await expect(sheet.locator('.fp-flagsec .fp-lead p:not(.fp-from)').first()).toHaveText(/^The national flag of France /);
-    await expect(sheet.locator('.fp-flagsec .fp-from a').last()).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Flag_of_France');
+    await expect(sheet.locator('.fp-flagsec .fp-lead')).toHaveCount(0);
+    await expect(sheet.locator('.fp-flagsec .fp-flag-in > div > p').first()).toHaveText(sheetFile('FR').flag!.text!.en[0]);
+    await expect(sheet.locator('.fp-flagsec .fp-sources a').first()).toHaveAttribute('href', sheetFile('FR').sources!.flag![0].url);
+    await expect(sheet.locator('.fp-flagsec .fp-more a')).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Flag_of_France');
     // Nothing of it is left in the other language.
     await expect(sheet.locator('article.fp')).not.toContainText(/Depende de|Adoptada|Es la de|Limita con|habitantes|Francia/);
   });
@@ -2117,4 +2288,463 @@ test.describe('the sheet of a country without a complete handwritten account', (
     await expect(sheet).toHaveCount(0);
     await expect(page).toHaveURL(/#\/banderas\/paises$/);
   });
+});
+
+/** The first 17 of Chepin's 124 assigned sheets, not a claim about the other person's batch. */
+const T1_GROUPS = [
+  ['AL', 'BA', 'BY', 'CZ', 'DE', 'DK', 'EE', 'FO', 'FR'],
+  ['GI', 'HR', 'IM', 'IS', 'JE', 'LI', 'MC', 'MT'],
+] as const;
+
+test.describe('Chepin’s T1 sheets as seen by readers', () => {
+  for (const [batch, ids] of T1_GROUPS.entries()) {
+    test(`shows the sourced prose and the earlier illustrations in Spanish, group ${batch + 1}`, async ({ page }) => {
+      await seed(page);
+      for (const id of ids) {
+        const file = sheetFile(id);
+        const sheet = await openSheet(page, `/banderas/paises/${id}`);
+        await expect(sheet.locator('.fp-about p:not(.fp-sources)'), id).toHaveText(file.about!.es);
+        await expect(sheet.locator('.fp-history p:not(.fp-sources)'), id).toHaveText(file.history!.es);
+        await expect(sheet.locator('.fp-flag-in > div > p').first(), id).toHaveText(file.flag!.text!.es[0]);
+        await expect(sheet.locator('.fp-parts dt'), id).toHaveText(file.flag!.parts!.map((part) => part.es[0]));
+        await expect(sheet.locator('.fp-lead'), id).toHaveCount(0);
+        await expect(sheet.locator('.fp-about .fp-sources a'), id).toHaveCount(file.sources!.about!.length);
+        await expect(sheet.locator('.fp-flagsec .fp-sources a'), id).toHaveCount(file.sources!.flag!.length);
+        await expect(sheet.locator('.fp-history .fp-sources a'), id).toHaveCount(file.sources!.history!.length);
+        const head = sheet.locator('.fp-hero');
+        await expect(head.locator('figcaption'), id).toContainText(file.photos![0].es);
+        await expect.poll(() => drawn(head.locator('img')), { message: `${id} hero` }).toBe(true);
+        await expect(sheet.locator('.fp-photos figure'), id).toHaveCount(file.photos!.length - 1);
+        if (file.times) {
+          await expect(sheet.locator('.fp-times ol > li'), id).toHaveCount(file.times.length);
+          await expect(sheet.locator('.fp-times .fp-when').first(), id).toHaveText(file.times[0].when?.es ?? /.+/);
+          await expect(sheet.locator('.fp-flag-history'), id).toHaveCount(0);
+        } else {
+          await expect(sheet.locator('.fp-flag-history li'), id).toHaveCount(file.flagHistory!.length);
+          await expect(sheet.locator('.fp-flag-history .fp-sources a'), id).toHaveCount(file.sources!.flagHistory!.length);
+        }
+        await expect(page.locator('.crash'), id).toHaveCount(0);
+      }
+    });
+
+    test(`keeps the bilingual accounts, artwork, credits and layout usable on a phone, group ${batch + 1} @movil`, async ({ page }) => {
+      await seed(page, { lang: 'en' });
+      for (const id of ids) {
+        const file = sheetFile(id);
+        const sheet = await openSheet(page, `/flags/countries/${id}`);
+        await expect(sheet.locator('.fp-about p:not(.fp-sources)'), id).toHaveText(file.about!.en);
+        await expect(sheet.locator('.fp-history p:not(.fp-sources)'), id).toHaveText(file.history!.en);
+        await expect(sheet.locator('.fp-flag-in > div > p').first(), id).toHaveText(file.flag!.text!.en[0]);
+        await expect(sheet.locator('.fp-parts dt'), id).toHaveText(file.flag!.parts!.map((part) => part.en[0]));
+        await expect(sheet.locator('.fp-about .fp-sources a').first(), id).toHaveAttribute('href', file.sources!.about![0].url);
+        await expect(sheet.locator('.fp-flagsec .fp-sources a').first(), id).toHaveAttribute('href', file.sources!.flag![0].url);
+        await expect(sheet.locator('.fp-hero figcaption'), id).toContainText(file.photos![0].en);
+        const gallery = sheet.locator('.fp-photos figure');
+        await expect(gallery, id).toHaveCount(file.photos!.length - 1);
+        const first = gallery.first();
+        await first.locator('img').scrollIntoViewIfNeeded();
+        await expect.poll(() => drawn(first.locator('img')), { message: `${id} gallery` }).toBe(true);
+        await expect(first.locator('figcaption'), id).toContainText(file.photos![1].en);
+        await expect(first.locator('.fp-credit'), id).toContainText(`${file.photos![1].by} · ${file.photos![1].licence} · Wikimedia Commons`);
+        if (file.times) {
+          await expect(sheet.locator('.fp-times ol > li'), id).toHaveCount(file.times.length);
+          const earlier = sheet.locator('.fp-times .fp-time-flag img').first();
+          await earlier.scrollIntoViewIfNeeded();
+          await expect.poll(() => drawn(earlier), { message: `${id} earlier flag` }).toBe(true);
+        } else await expect(sheet.locator('.fp-flag-history li'), id).toHaveCount(file.flagHistory!.length);
+        expect(await sheet.locator('.dlg-box').evaluate((el) => el.scrollWidth - el.clientWidth), id).toBeLessThanOrEqual(0);
+        await expect(page.locator('.crash'), id).toHaveCount(0);
+      }
+    });
+  }
+});
+
+/** Only these two Sigma T1 manuscripts had independent partial reviews before the BE audit. */
+test.describe('the checked Sigma AT and AX drafts, not the whole received batch', () => {
+  test('shows the revised Spanish text, actual 4:3 icons, retained photos and linked credit', async ({ page }) => {
+    await seed(page);
+    for (const id of ['AT', 'AX']) {
+      const file = sheetFile(id);
+      const sheet = await openSheet(page, `/banderas/paises/${id}`);
+      await expect(sheet.locator('.fp-about p:not(.fp-sources)'), id).toHaveText(file.about!.es);
+      await expect(sheet.locator('.fp-flag-in > div > p:not(.fp-more):not(.fp-note)'), id).toHaveText(file.flag!.text!.es);
+      await expect(sheet.locator('.fp-flag-big'), id).toHaveAttribute('src', new RegExp(`flags/${id.toLowerCase()}\\.svg$`));
+      await expect.poll(() => drawn(sheet.locator('.fp-flag-big')), { message: `${id} icon` }).toBe(true);
+      // Browsers choose their own intrinsic pixel size for a viewBox-only SVG; its ratio stays 4:3.
+      expect(await sheet.locator('.fp-flag-big').evaluate((img: HTMLImageElement) => img.naturalWidth / img.naturalHeight), id).toBeCloseTo(4 / 3, 2);
+      await expect(sheet.locator('.fp-flag-facts'), id).toContainText(id === 'AX' ? '17:26' : '2:3');
+      await expect(sheet.locator('.fp-flag-facts'), id).toContainText('aquí se dibuja en 3:4');
+      await expect(sheet.locator('.fp-photos figure'), id).toHaveCount(file.photos!.length - 1);
+      await expect(sheet.locator('.fp-flagsec .fp-sources a'), id).toHaveCount(file.sources!.flag!.length);
+      await expect(page.locator('.crash'), id).toHaveCount(0);
+    }
+    const aland = sheetOf(page);
+    await expect(aland.locator('.fp-flag-history .fp-when')).toHaveText([
+      'Desde 1922 · tricolor local', '1952 · derecho a una bandera propia', '3 de abril de 1954 · cruz nórdica',
+    ]);
+    await expect(aland.locator('.fp-flag-history .fp-flagstatus')).toHaveText('Símbolo no oficial');
+    await expect(aland.locator('.fp-flagsec .fp-sources a').first()).toHaveAttribute('href', 'https://dokument.lagtinget.ax/tidigare_handlingar/ls_fr_31_1991-92.pdf');
+    await expect(aland.locator('.fp-photos figure').last().locator('.fp-credit')).toContainText('MrFinland / AlMare (retoque) · CC BY-SA 3.0');
+    const austria = await openSheet(page, '/banderas/paises/AT');
+    await expect(austria.locator('.fp-times ol > li')).toHaveCount(2);
+    await expect(austria.locator('.fp-times .fp-note')).toContainText('1804–1867');
+    await expect(austria.locator('.fp-photos figure').filter({ has: page.locator('img[src*="a77952921c"]') }).locator('figcaption'))
+      .toContainText('Una calle nevada de Austria');
+    const cathedral = austria.locator('.fp-photos figure').filter({ has: page.locator('img[src*="f1c503d7cc"]') });
+    await cathedral.locator('img').scrollIntoViewIfNeeded();
+    await expect.poll(() => drawn(cathedral.locator('img'))).toBe(true);
+    await expect(cathedral.getByRole('link', { name: 'Diego Delso' })).toHaveAttribute('href', 'https://delso.photo/');
+    await expect(cathedral.getByRole('link', { name: 'CC BY-SA 4.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by-sa/4.0');
+  });
+
+  test('fits the revised English explanations and credits without horizontal clipping on a phone @movil', async ({ page }) => {
+    await seed(page, { lang: 'en' });
+    for (const id of ['AT', 'AX']) {
+      const file = sheetFile(id);
+      const sheet = await openSheet(page, `/flags/countries/${id}`);
+      await expect(sheet.locator('.fp-about p:not(.fp-sources)'), id).toHaveText(file.about!.en);
+      await expect(sheet.locator('.fp-flag-in > div > p:not(.fp-more):not(.fp-note)'), id).toHaveText(file.flag!.text!.en);
+      await expect(sheet.locator('.fp-parts dt'), id).toHaveText(file.flag!.parts!.map((part) => part.en[0]));
+      await expect(sheet.locator('.fp-hero figcaption'), id).toContainText(file.photos![0].en);
+      await sheet.locator('.fp-photos figure').last().locator('img').scrollIntoViewIfNeeded();
+      await expect.poll(() => drawn(sheet.locator('.fp-photos figure').last().locator('img')), { message: `${id} photo` }).toBe(true);
+      expect(await sheet.locator('.dlg-box').evaluate((el) => el.scrollWidth - el.clientWidth), id).toBeLessThanOrEqual(0);
+      await expect(page.locator('.crash'), id).toHaveCount(0);
+    }
+    await openSheet(page, '/flags/countries/AT');
+    const cathedral = sheetOf(page).locator('.fp-photos figure').filter({ has: page.locator('img[src*="f1c503d7cc"]') });
+    await cathedral.locator('.fp-credit').scrollIntoViewIfNeeded();
+    await expect(cathedral.getByRole('link', { name: 'Diego Delso' })).toBeVisible();
+    expect(await sheetOf(page).locator('.dlg-box').evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+  });
+});
+
+test.describe('partial BE revision and the unimported TF manuscript', () => {
+  test('shows BE’s cautiously dated tricolour, the unchanged photos and the photographer’s requested credit', async ({ page }) => {
+    await seed(page);
+    const file = sheetFile('BE');
+    const sheet = await openSheet(page, '/banderas/paises/BE');
+    await expect(sheet.locator('.fp-about p:not(.fp-sources)')).toHaveText(file.about!.es);
+    await expect(sheet.locator('.fp-flag-in > div > p:not(.fp-more):not(.fp-note)')).toHaveText(file.flag!.text!.es);
+    await expect(sheet.locator('.fp-flag-facts')).toContainText('1831');
+    await expect(sheet.locator('.fp-flag-facts')).not.toContainText('12 de octubre');
+    await expect(sheet.locator('.fp-flag-facts')).toContainText('13:15');
+    await expect(sheet.locator('.fp-flag-big')).toHaveAttribute('src', /flags\/be\.svg$/);
+    await expect.poll(() => drawn(sheet.locator('.fp-flag-big'))).toBe(true);
+    expect(await sheet.locator('.fp-flag-big').evaluate((img: HTMLImageElement) => img.naturalWidth / img.naturalHeight)).toBeCloseTo(4 / 3, 2);
+    await expect(sheet.locator('.fp-flag-history li')).toHaveCount(2);
+    await expect(sheet.locator('.fp-flagsec .fp-sources a').first()).toHaveAttribute('href', 'https://senlex.senate.be/nl/dia/structure/str_137/article/art_938_nl_2014-01-06/articletext');
+    await expect.poll(() => drawn(sheet.locator('.fp-hero img'))).toBe(true);
+    await expect(sheet.locator('.fp-hero figcaption')).toContainText(file.photos![0].es);
+    await expect(sheet.locator('.fp-hero').getByRole('link', { name: 'Diego Delso' })).toHaveAttribute('href', 'https://delso.photo/');
+    await expect(sheet.locator('.fp-hero').getByRole('link', { name: 'CC BY-SA 4.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by-sa/4.0');
+    await expect(sheet.locator('.fp-photos figure')).toHaveCount(7);
+    expect(await sheet.locator('.dlg-box').evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+    await expect(page.locator('.crash')).toHaveCount(0);
+  });
+
+  test('fits BE’s reviewed English text and link credit on a phone @movil', async ({ page }) => {
+    await seed(page, { lang: 'en' });
+    const file = sheetFile('BE');
+    const sheet = await openSheet(page, '/flags/countries/BE');
+    await expect(sheet.locator('.fp-about p:not(.fp-sources)')).toHaveText(file.about!.en);
+    await expect(sheet.locator('.fp-flag-in > div > p:not(.fp-more):not(.fp-note)')).toHaveText(file.flag!.text!.en);
+    await expect(sheet.locator('.fp-parts dt')).toHaveText(file.flag!.parts!.map((part) => part.en[0]));
+    await expect(sheet.locator('.fp-hero').getByRole('link', { name: 'Diego Delso' })).toBeVisible();
+    expect(await sheet.locator('.dlg-box').evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+    await expect(page.locator('.crash')).toHaveCount(0);
+  });
+
+  test('does not replace TF’s drawn TAAF emblem with the French tricolour from the rejected draft', async ({ page }) => {
+    await seed(page);
+    const sheet = await openSheet(page, '/banderas/paises/TF');
+    await expect(sheet.locator('.fp-flag-big')).toHaveAttribute('src', /flags\/tf\.svg$/);
+    await expect.poll(() => drawn(sheet.locator('.fp-flag-big'))).toBe(true);
+    await expect(sheet.locator('.fp-flag-in')).toContainText('monograma blanco TAAF');
+    await expect(sheet.locator('.fp-flag-facts .fp-owner')).toHaveCount(0);
+    await expect(page.locator('.crash')).toHaveCount(0);
+  });
+});
+
+test.describe('six Sigma T1 revisions staged locally for review', () => {
+  const ids = ['BG', 'CH', 'FI', 'IE', 'IT', 'LU'] as const;
+  const years = { BG: '1879', CH: '1848', FI: '1918', IE: '1922', IT: '1946', LU: '1972' } as const;
+
+  for (const [lang, route] of [['es', '/banderas/paises'], ['en', '/flags/countries']] as const) {
+    test(`shows the original bilingual accounts, sources and retained photos in ${lang}`, async ({ page }) => {
+      await seed(page, { lang });
+      for (const id of ids) {
+        const file = sheetFile(id);
+        const sheet = await openSheet(page, `${route}/${id}`);
+        await expect(sheet.locator('.fp-about.fp-lead, .fp-flagsec .fp-lead'), id).toHaveCount(0);
+        await expect(sheet.locator('.fp-about p:not(.fp-sources)'), id).toHaveText(file.about![lang]);
+        await expect(sheet.locator('.fp-flag-in > div > p:not(.fp-more):not(.fp-note)'), id).toHaveText(file.flag!.text![lang]);
+        await expect(sheet.locator('.fp-parts dt'), id).toHaveText(file.flag!.parts!.map((part) => part[lang][0]));
+        await expect(sheet.locator('.fp-about .fp-sources a'), id).toHaveCount(file.sources!.about!.length);
+        await expect(sheet.locator('.fp-flagsec .fp-sources a'), id).toHaveCount(file.sources!.flag!.length);
+        await expect(sheet.locator('.fp-about .fp-sources a').first(), id).toHaveAttribute('href', file.sources!.about![0].url);
+        await expect(sheet.locator('.fp-flagsec .fp-sources a').first(), id).toHaveAttribute('href', file.sources!.flag![0].url);
+        await expect(sheet.locator('.fp-flag-facts dd').first(), id).toContainText(years[id]);
+        await expect(sheet.locator('.fp-hero figcaption'), id).toContainText(file.photos![0][lang]);
+        await expect(sheet.locator('.fp-hero .fp-credit'), id).toContainText(file.photos![0].by!);
+        await expect(sheet.locator('.fp-hero').getByRole('link', { name: file.photos![0].licence }), id).toHaveAttribute('href', file.photos![0].licenceUrl!);
+        await expect(sheet.locator('.fp-photos figure'), id).toHaveCount(file.photos!.length - 1);
+        await expect.poll(() => drawn(sheet.locator('.fp-hero img')), { message: `${id} head` }).toBe(true);
+        await expect.poll(() => drawn(sheet.locator('.fp-flag-big')), { message: `${id} flag` }).toBe(true);
+        await expect(sheet.locator('.fp-flagsec .fp-more a'), id).toHaveAttribute('href', file.readFlag![lang]!);
+        await expect(page.locator('.crash'), id).toHaveCount(0);
+      }
+    });
+  }
+
+  test('dates adoption separately from the drawing catalogue and the Italian shade specification', async ({ page }) => {
+    await seed(page);
+    const sheet = await openSheet(page, '/banderas/paises/BG');
+    await expect(sheet.locator('.fp-flag-facts')).toContainText('1990');
+    await expect(sheet.locator('.fp-times .fp-when').first()).toContainText('dibujo posible');
+    const rectorate = sheet.locator('.fp-photos figure').filter({ has: page.locator('img[src*="aa98c09aa2"]') });
+    await expect(rectorate.locator('.fp-credit')).toContainText('Deensel · CC BY 2.0'); // The photo, not its PD architecture.
+    await openSheet(page, '/banderas/paises/CH');
+    await expect(sheet.locator('.fp-flag-history .fp-when').last()).toContainText('escudo');
+    await openSheet(page, '/banderas/paises/FI');
+    await expect(sheet.locator('.fp-flag-facts dd').first()).toHaveText('1918');
+    await expect(sheet.locator('.fp-photos')).toContainText('Una sauna de humo tradicional en Finlandia');
+    await expect(sheet.locator('.fp-photos')).not.toContainText('Ruka');
+    await openSheet(page, '/banderas/paises/IE');
+    await expect(sheet.locator('.fp-flag-facts dd').first()).toHaveText('1922');
+    await openSheet(page, '/banderas/paises/IT');
+    await expect(sheet.locator('.fp-flag-facts dt').nth(1)).toHaveText('Tonos especificados en');
+    await expect(sheet.locator('.fp-flag-facts dt').nth(1)).not.toHaveText('Como es hoy, desde');
+    await expect(sheet.locator('.fp-flag-facts dd').first()).toHaveText('19 de junio de 1946');
+    await expect(sheet.locator('.fp-flag-facts dd').nth(1)).toHaveText('2004');
+    await expect(sheet.locator('.fp-times li').nth(2).locator('.fp-when')).toContainText('tonos sin fechar');
+    await expect(sheet.locator('.fp-times .fp-note')).toContainText('ni sus SVG son muestras Pantone certificadas');
+    await openSheet(page, '/banderas/paises/LU');
+    await expect(sheet.locator('.fp-flag-in')).toContainText('5:3 o 2:1');
+  });
+
+  test('keeps the Italian date and Bulgarian/Luxembourg author credits legible in English on a phone @movil', async ({ page }) => {
+    await seed(page, { lang: 'en' });
+    for (const id of ['BG', 'IT', 'LU'] as const) {
+      const file = sheetFile(id);
+      const sheet = await openSheet(page, `/flags/countries/${id}`);
+      await expect(sheet.locator('.fp-about p:not(.fp-sources)'), id).toHaveText(file.about!.en);
+      await sheet.locator('.fp-hero figcaption').scrollIntoViewIfNeeded();
+      await expect(sheet.locator('.fp-hero .fp-credit'), id).toBeVisible();
+      await expect(sheet.locator('.fp-hero .fp-credit'), id).toContainText(file.photos![0].by!);
+      if (id === 'LU') {
+        await expect(sheet.locator('.fp-hero').getByRole('link', { name: 'Diego Delso, delso.photo' })).toHaveAttribute('href', 'https://delso.photo/');
+        await expect(sheet.locator('.fp-hero').getByRole('link', { name: 'CC BY-SA 4.0' })).toBeVisible();
+      }
+      if (id === 'IT') {
+        await expect(sheet.locator('.fp-flag-facts dt').nth(1)).toHaveText('Shades specified in');
+        await expect(sheet.locator('.fp-times .fp-when').nth(2)).toContainText('shades not dated');
+      }
+      await sheet.locator('.fp-flagsec .fp-sources a').first().scrollIntoViewIfNeeded();
+      await expect(sheet.locator('.fp-flagsec .fp-sources a').first()).toBeVisible();
+      expect(await sheet.locator('.dlg-box').evaluate((el) => el.scrollWidth - el.clientWidth), id).toBeLessThanOrEqual(0);
+      await expect(page.locator('.crash'), id).toHaveCount(0);
+    }
+  });
+});
+
+test.describe('GW, ST and MS: cautious local editorial proposals', () => {
+  const ids = ['GW', 'ST', 'MS'] as const;
+  test('shows independent Spanish explanations instead of misleading flag excerpts', async ({ page }) => {
+    await seed(page);
+    for (const id of ids) {
+      const file = sheetFile(id);
+      const sheet = await openSheet(page, `/banderas/paises/${id}`);
+      await expect(sheet.locator('.fp-about p:not(.fp-sources)'), id).toHaveText(file.about!.es);
+      await expect(sheet.locator('.fp-flag-in > div > p:not(.fp-more):not(.fp-note)'), id).toHaveText(file.flag!.text!.es);
+      await expect(sheet.locator('.fp-lead'), id).toHaveCount(0);
+      await expect(sheet.locator('.fp-flagsec .fp-lead'), id).toHaveCount(0);
+      await expect(sheet.locator('.fp-flag-facts dd').first(), id).toHaveText(file.flag!.adopted!);
+      await expect(sheet.locator('.fp-flag-history li'), id).toHaveCount(file.flagHistory!.length);
+      await expect(sheet.locator('.fp-about .fp-sources a'), id).toHaveCount(file.sources!.about!.length);
+      await expect(sheet.locator('.fp-flagsec .fp-sources a'), id).toHaveCount(file.sources!.flag!.length);
+      await expect.poll(() => drawn(sheet.locator('.fp-hero img')), { message: `${id} hero` }).toBe(true);
+      await expect(sheet.locator('.fp-photos figure'), id).toHaveCount(file.photos!.length - 1);
+      await expect(page.locator('.crash'), id).toHaveCount(0);
+    }
+    const st = await openSheet(page, '/banderas/paises/ST');
+    await expect(st.locator('.fp-flag-facts dd').first()).toHaveText('1975');
+    await expect(st.locator('.fp-flag-history li')).toContainText('no acreditan un único acto legal');
+    await openSheet(page, '/banderas/paises/MS');
+    await expect(st.locator('.fp-flag-facts')).toContainText('1999');
+    await expect(st.locator('.fp-flag-facts')).not.toContainText('25 de enero');
+  });
+
+  test('fits sourced English prose and unchanged photo credits on a phone @movil', async ({ page }) => {
+    await seed(page, { lang: 'en' });
+    for (const id of ids) {
+      const file = sheetFile(id);
+      const sheet = await openSheet(page, `/flags/countries/${id}`);
+      await expect(sheet.locator('.fp-about p:not(.fp-sources)'), id).toHaveText(file.about!.en);
+      await expect(sheet.locator('.fp-flag-in > div > p:not(.fp-more):not(.fp-note)'), id).toHaveText(file.flag!.text!.en);
+      await expect(sheet.locator('.fp-parts dt'), id).toHaveText(file.flag!.parts!.map((part) => part.en[0]));
+      await expect(sheet.locator('.fp-hero figcaption'), id).toContainText(file.photos![0].en);
+      const image = sheet.locator('.fp-photos figure').first().locator('img');
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => drawn(image), { message: `${id} first gallery image` }).toBe(true);
+      await expect(sheet.locator('.fp-photos figure').first().locator('.fp-credit'), id)
+        .toContainText(`${file.photos![1].by} · ${file.photos![1].licence} · Wikimedia Commons`);
+      expect(await sheet.locator('.dlg-box').evaluate((el) => el.scrollWidth - el.clientWidth), id).toBeLessThanOrEqual(0);
+      await expect(page.locator('.crash'), id).toHaveCount(0);
+    }
+  });
+});
+
+test.describe('GF, GP, MF and WF: French flag, distinct local histories', () => {
+  const ids = ['GF', 'GP', 'MF', 'WF'] as const;
+  const france = sheetFile('FR');
+
+  test('shows sourced territorial introductions and France’s inherited tricolour in Spanish', async ({ page }) => {
+    await seed(page);
+    for (const id of ids) {
+      const file = sheetFile(id);
+      const sheet = await openSheet(page, `/banderas/paises/${id}`);
+      await expect(sheet.locator('.fp-about p:not(.fp-sources)'), id).toHaveText(file.about!.es);
+      await expect(sheet.locator('.fp-lead'), id).toHaveCount(0);
+      await expect(sheet.locator('.fp-flagsec .fp-lead'), id).toHaveCount(0);
+      await expect(sheet.locator('.fp-flag-facts .fp-owner a'), id).toHaveText('Francia');
+      await expect(sheet.locator('.fp-flag-facts dd').nth(1), id).toHaveText('15 de febrero de 1794');
+      await expect(sheet.locator('.fp-flag-in > div > p:not(.fp-more):not(.fp-note)'), id).toHaveText(france.flag!.text!.es);
+      await expect(sheet.locator('.fp-about .fp-sources a'), id).toHaveCount(file.sources!.about!.length);
+      await expect(sheet.locator('.fp-flagsec .fp-sources a'), id).toHaveCount(france.sources!.flag!.length);
+      await expect(sheet.locator('.fp-flag-history li'), id).toHaveCount(file.flagHistory!.length);
+      await expect(sheet.locator('.fp-photos figure'), id).toHaveCount(file.photos!.length - 1);
+      await expect.poll(() => drawn(sheet.locator('.fp-hero img')), { message: `${id} head` }).toBe(true);
+      await expect(page.locator('.crash'), id).toHaveCount(0);
+    }
+    const gf = await openSheet(page, '/banderas/paises/GF');
+    await expect(gf.locator('.fp-about')).toContainText('antiguo Consejo General en 2010');
+    await expect(gf.locator('.fp-photos')).toContainText('Saint-Joseph');
+    await expect(gf.locator('.fp-photos')).toContainText('Thilo Kranz');
+    const gp = await openSheet(page, '/banderas/paises/GP');
+    await expect(gp.locator('.fp-photos')).toContainText('Fumarolas en la cima');
+    const wf = await openSheet(page, '/banderas/paises/WF');
+    await expect(wf.locator('.fp-flag-history')).toContainText('fuera de las islas');
+  });
+
+  test('fits the English text, sources and unchanged photographs on a phone @movil', async ({ page }) => {
+    await seed(page, { lang: 'en' });
+    for (const id of ids) {
+      const file = sheetFile(id);
+      const sheet = await openSheet(page, `/flags/countries/${id}`);
+      await expect(sheet.locator('.fp-about p:not(.fp-sources)'), id).toHaveText(file.about!.en);
+      await expect(sheet.locator('.fp-flag-in > div > p:not(.fp-more):not(.fp-note)'), id).toHaveText(france.flag!.text!.en);
+      await expect(sheet.locator('.fp-flag-facts .fp-owner a'), id).toHaveText('France');
+      await expect(sheet.locator('.fp-about .fp-sources a').first(), id).toHaveAttribute('href', file.sources!.about![0].url);
+      await expect(sheet.locator('.fp-hero figcaption'), id).toContainText(file.photos![0].en);
+      const photo = sheet.locator('.fp-photos figure').first();
+      await photo.locator('img').scrollIntoViewIfNeeded();
+      await expect.poll(() => drawn(photo.locator('img')), { message: `${id} gallery` }).toBe(true);
+      await expect(photo.locator('.fp-credit'), id).toContainText(`${file.photos![1].by} · ${file.photos![1].licence} · Wikimedia Commons`);
+      expect(await sheet.locator('.dlg-box').evaluate((el) => el.scrollWidth - el.clientWidth), id).toBeLessThanOrEqual(0);
+      await expect(page.locator('.crash'), id).toHaveCount(0);
+    }
+  });
+});
+
+test.describe('the six formerly one-language flag descriptions', () => {
+  const ids = ['AF', 'GQ', 'HN', 'LV', 'RW', 'TK'] as const;
+
+  for (const [lang, route] of [['es', '/banderas/paises'], ['en', '/flags/countries']] as const) {
+    test(`shows both sourced paragraphs, not a one-sided Wikipedia flag lead, in ${lang}`, async ({ page }) => {
+      await seed(page, { lang });
+      for (const id of ids) {
+        const file = sheetFile(id);
+        const sheet = await openSheet(page, `${route}/${id}`);
+        await expect(sheet.locator('section.fp-about.fp-lead'), id).toHaveCount(0); // The later draft replaces the country excerpt, not the reviewed flag account.
+        await expect(sheet.locator('.fp-about p:not(.fp-sources)'), id).toHaveText(file.about![lang]);
+        await expect(sheet.locator('.fp-about .fp-review'), id).toContainText(lang === 'es' ? 'Borrador editorial' : 'Editorial draft');
+        await expect(sheet.locator('.fp-flagsec .fp-review'), id).toHaveCount(0);
+        await expect(sheet.locator('.fp-flagsec .fp-lead'), id).toHaveCount(0);
+        await expect(sheet.locator('.fp-flag-in > div > p:not(.fp-more):not(.fp-note)'), id).toHaveText(file.flag!.text![lang]);
+        await expect(sheet.locator('.fp-flagsec .fp-sources a'), id).toHaveCount(file.sources!.flag!.length);
+        await expect(sheet.locator('.fp-flagsec .fp-sources a').first(), id).toHaveAttribute('href', file.sources!.flag![0].url);
+        await expect(sheet.locator('.fp-hero figcaption'), id).toContainText(file.photos![0][lang]);
+        await expect(sheet.locator('.fp-photos figure'), id).toHaveCount(file.photos!.length - 1);
+        await expect(page.locator('.crash'), id).toHaveCount(0);
+      }
+      const hn = await openSheet(page, `${route}/HN`);
+      await expect(hn.locator('.fp-flag-facts dd').nth(1), 'HN: not the publication day').toHaveText('1949');
+      const lv = await openSheet(page, `${route}/LV`);
+      await expect(lv.locator('.fp-flag-facts dd').nth(1), 'LV: not the approval day').toHaveText('1990');
+    });
+  }
+
+  test('keeps the longer English explanations and flag sources inside the phone viewport @movil', async ({ page }) => {
+    await seed(page, { lang: 'en' });
+    for (const id of ids) {
+      const file = sheetFile(id);
+      const sheet = await openSheet(page, `/flags/countries/${id}`);
+      await expect(sheet.locator('.fp-flag-in > div > p:not(.fp-more):not(.fp-note)'), id).toHaveText(file.flag!.text!.en);
+      await sheet.locator('.fp-flagsec .fp-sources a').first().scrollIntoViewIfNeeded();
+      await expect(sheet.locator('.fp-flagsec .fp-sources a').first(), id).toBeVisible();
+      expect(await sheet.locator('.dlg-box').evaluate((el) => el.scrollWidth - el.clientWidth), id).toBeLessThanOrEqual(0);
+      await expect(page.locator('.crash'), id).toHaveCount(0);
+    }
+  });
+});
+
+/** These seventeen are Chepin's T2; a Sigma archive is not imported by merely being linked in a release. */
+const T2_GROUPS = [
+  ['NO', 'PT', 'RO', 'RS', 'SE', 'SM', 'UA', 'VA', 'AM'],
+  ['BN', 'BT', 'CX', 'GE', 'ID', 'IL', 'IN', 'IQ'],
+] as const;
+
+test.describe('Chepin’s T2 sheets as seen by readers', () => {
+  for (const [batch, ids] of T2_GROUPS.entries()) {
+    test(`shows both original accounts, citations and retained images in Spanish, group ${batch + 1}`, async ({ page }) => {
+      await seed(page);
+      for (const id of ids) {
+        const file = sheetFile(id);
+        const sheet = await openSheet(page, `/banderas/paises/${id}`);
+        await expect(sheet.locator('.fp-about p:not(.fp-sources)'), id).toHaveText(file.about!.es);
+        await expect(sheet.locator('.fp-history p:not(.fp-sources)'), id).toHaveText(file.history!.es);
+        await expect(sheet.locator('.fp-flag-in > div > p').first(), id).toHaveText(file.flag!.text!.es[0]);
+        await expect(sheet.locator('.fp-parts dt'), id).toHaveText(file.flag!.parts!.map((part) => part.es[0]));
+        await expect(sheet.locator('.fp-lead'), id).toHaveCount(0);
+        await expect(sheet.locator('.fp-about .fp-sources a'), id).toHaveCount(file.sources!.about!.length);
+        await expect(sheet.locator('.fp-flagsec .fp-sources a'), id).toHaveCount(file.sources!.flag!.length);
+        await expect(sheet.locator('.fp-history .fp-sources a'), id).toHaveCount(file.sources!.history!.length);
+        await expect(sheet.locator('.fp-hero figcaption'), id).toContainText(file.photos![0].es);
+        await expect(sheet.locator('.fp-photos figure'), id).toHaveCount(file.photos!.length - 1);
+        if (file.times) {
+          await expect(sheet.locator('.fp-times ol > li'), id).toHaveCount(file.times.length);
+          await expect(sheet.locator('.fp-flag-history'), id).toHaveCount(0);
+        } else {
+          await expect(sheet.locator('.fp-flag-history li'), id).toHaveCount(file.flagHistory!.length);
+          await expect(sheet.locator('.fp-flag-history .fp-sources a'), id).toHaveCount(file.sources!.flagHistory!.length);
+        }
+        await expect(page.locator('.crash'), id).toHaveCount(0);
+      }
+    });
+
+    test(`fits the English accounts, sources and photo credits on a phone, group ${batch + 1} @movil`, async ({ page }) => {
+      await seed(page, { lang: 'en' });
+      for (const id of ids) {
+        const file = sheetFile(id);
+        const sheet = await openSheet(page, `/flags/countries/${id}`);
+        await expect(sheet.locator('.fp-about p:not(.fp-sources)'), id).toHaveText(file.about!.en);
+        await expect(sheet.locator('.fp-history p:not(.fp-sources)'), id).toHaveText(file.history!.en);
+        await expect(sheet.locator('.fp-flag-in > div > p').first(), id).toHaveText(file.flag!.text!.en[0]);
+        await expect(sheet.locator('.fp-parts dt'), id).toHaveText(file.flag!.parts!.map((part) => part.en[0]));
+        await expect(sheet.locator('.fp-about .fp-sources a').first(), id).toHaveAttribute('href', file.sources!.about![0].url);
+        await expect(sheet.locator('.fp-flagsec .fp-sources a').first(), id).toHaveAttribute('href', file.sources!.flag![0].url);
+        await expect(sheet.locator('.fp-hero figcaption'), id).toContainText(file.photos![0].en);
+        const image = sheet.locator('.fp-photos figure').first().locator('img');
+        await image.scrollIntoViewIfNeeded();
+        await expect.poll(() => drawn(image), { message: `${id} first gallery photo` }).toBe(true);
+        await expect(sheet.locator('.fp-photos figure').first().locator('.fp-credit'), id)
+          .toContainText(`${file.photos![1].by} · ${file.photos![1].licence} · Wikimedia Commons`);
+        if (file.times) await expect(sheet.locator('.fp-times ol > li'), id).toHaveCount(file.times.length);
+        else await expect(sheet.locator('.fp-flag-history li'), id).toHaveCount(file.flagHistory!.length);
+        expect(await sheet.locator('.dlg-box').evaluate((el) => el.scrollWidth - el.clientWidth), id).toBeLessThanOrEqual(0);
+        await expect(page.locator('.crash'), id).toHaveCount(0);
+      }
+    });
+  }
 });

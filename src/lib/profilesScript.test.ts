@@ -211,6 +211,7 @@ function run(
   opts: {
     before?: (dirs: { data: string; photos: string }) => void;
     fixes?: Record<string, unknown>;
+    editorial?: Record<string, unknown>;
     said?: unknown;
     texts?: Record<string, string> | null;
     heads?: Record<string, unknown>;
@@ -228,6 +229,8 @@ function run(
   for (const [name, sheet] of Object.entries(sheets)) fs.writeFileSync(path.join(written, `${name}.json`), JSON.stringify(sheet));
   const fixes = path.join(dir, 'fixes.json');
   if (opts.fixes) fs.writeFileSync(fixes, JSON.stringify({ _: 'Why this file is here.', ...opts.fixes }));
+  const editorial = path.join(dir, 'editorial.json');
+  if (opts.editorial) fs.writeFileSync(editorial, JSON.stringify({ _: 'Reviewed text.', ...opts.editorial }));
   let said = path.join(TMP, 'said.json');
   if (opts.said !== undefined) {
     said = path.join(dir, 'said.json');
@@ -260,7 +263,7 @@ function run(
   let out = '';
   let code = 0;
   try {
-    out = execFileSync('node', [SCRIPT, '--sheets', written, '--brought', brought, '--arms', named, '--said', said, '--texts', texts, '--fixes', fixes, '--heads', heads, '--gallery', gallery, '--times', times, '--history', history, '--data', mine, '--photos', photos, ...(opts.flags ?? [])], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    out = execFileSync('node', [SCRIPT, '--sheets', written, '--brought', brought, '--arms', named, '--said', said, '--texts', texts, '--fixes', fixes, ...(opts.editorial ? ['--editorial', editorial] : []), '--heads', heads, '--gallery', gallery, '--times', times, '--history', history, '--data', mine, '--photos', photos, ...(opts.flags ?? [])], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
   } catch (err) {
     const failed = err as { status?: number; stderr?: string; stdout?: string };
     code = failed.status ?? 1;
@@ -502,8 +505,15 @@ describe('the sheet of a country nobody has written of', () => {
     expect(wrong({ CC: { flag: { ratio: '1,5' } } })).toContain('CC: the proportions of its flag are not two numbers: 1,5');
     expect(wrong({ CC: { flag: { adopted: 'ayer' } } })).toContain('CC: the day its flag was adopted on is not a day or a year: ayer');
     expect(wrong({ CC: { flag: { adopted: '1960-02-30' } } })).toContain('is not a day or a year');
-    expect(wrong({ CC: { flag: { changed: '1950-01-01' } } })).toContain('which is not a day after the one it was adopted on');
-    expect(wrong({ BB: { flag: { changed: '1950-01-01' } } })).toContain('BB: its flag is said to be as it is since');
+    expect(wrong({ CC: { flag: { changed: '1950-01-01' } } })).toContain('which is not a day or year after the one it was adopted on');
+    expect(wrong({ AA: { flag: { changed: '1950' } } })).toContain('which is not a day or year after the one it was adopted on');
+    expect(wrong({ AA: { flag: { changed: 'ayer' } } })).toContain('which is not a day or year after the one it was adopted on');
+    expect(wrong({ BB: { flag: { changed: '1950-01-01' } } })).toContain('BB: its flag is said to have changed in');
+    expect(wrong({ AA: { flag: { changedKind: 'shades' } } })).toContain('a separately dated shade specification needs a documented change');
+    expect(wrong({ AA: { flag: { changed: '1990', changedKind: 'design' } } })).toContain('a separately dated shade specification needs a documented change');
+    const yearOnly = run({}, { fixes: { AA: { flag: { changed: '1990' } } } });
+    expect(yearOnly.code).toBe(0);
+    expect(yearOnly.sheet('AA').flag?.changed).toBe('1990');
     expect(wrong({ CC: { official: { fr: 'République' } } })).toContain('CC: its official name is not a text in a language of the game');
     expect(wrong({ CC: { official: { es: ' Cc ' } } })).toContain('its official name');
     expect(wrong({ CC: { motto: { text: '' } } })).toContain('CC: its motto has no words');
@@ -923,8 +933,53 @@ describe('sourced accounts on generated sheets', () => {
     // A borrowed flag's historical date and designer still come from its owner, not this territory's text.
     expect(r.sheet('BB').flag?.of).toBe('CC');
     expect(r.sheet('BB').flag?.adopted).toBe(r.sheet('CC').flag?.adopted);
-    expect(r.sheet('BB').flag?.text).toBeUndefined();
+    expect(r.sheet('BB').flag?.text).toEqual(r.sheet('CC').flag?.text);
+    expect(r.sheet('BB').sources?.flag).toEqual(r.sheet('CC').sources?.flag);
     expect(r.sheet('BB').about?.en).toEqual(['Another island.']);
+  });
+
+  it('layers reviewed prose over source facts and an older authored flag account without replacing either', () => {
+    const editorial = { about: { es: ['Un país nuevo.'], en: ['A new country.'] }, sources: { about: SOURCES.about } };
+    const r = run({}, {
+      fixes: { CC: { flag: FIX().flag, sources: { flag: SOURCES.flag } } },
+      editorial: { CC: editorial },
+      heads: { CC: { file: 'Falls.jpg', ...both('La costa') } },
+      history: { CC: { history: { es: ['Antes era otro reino.'], en: ['Once another kingdom.'] } } },
+      texts: { 'es:Cc (país)': 'Antes un texto de Wikipedia.', 'en:Cc': 'An older Wikipedia text.' },
+    });
+    expect(r.code, r.out).toBe(0);
+    const sheet = r.sheet('CC');
+    expect(sheet.about).toEqual(editorial.about);
+    expect(sheet.sources?.about).toEqual(SOURCES.about);
+    expect(sheet.flag?.text).toEqual(FIX().flag.text);
+    expect(sheet.flag?.parts).toEqual(FIX().flag.parts);
+    expect(sheet.sources?.flag).toEqual(SOURCES.flag);
+    expect(sheet.flag?.adopted).toBe('1960-08-07');
+    expect(sheet.history?.en).toEqual(['Once another kingdom.']);
+    expect(sheet.lead).toBeUndefined();
+    expect(sheet.photos[0]).toMatchObject({ title: 'Falls.jpg', licence: 'CC0' });
+    expect(r.sheet('AA').about).toBeUndefined(); // The real-world editorial file is not read for fixture ids.
+  });
+
+  it('refuses unsourced editorial prose, overlapping authorship, flag facts and borrowed-flag rewrites', () => {
+    const about = { about: FIX().about, sources: { about: SOURCES.about } };
+    const flag = { flag: FIX().flag, sources: { flag: SOURCES.flag } };
+    const wrong = (editorial: Record<string, unknown>, fixes?: Record<string, unknown>, sheets: Record<string, unknown> = {}) => {
+      const r = run(sheets, { editorial, fixes });
+      expect(r.code).not.toBe(0);
+      expect(r.written()).toEqual([]);
+      return r.out;
+    };
+    expect(wrong({ ZZ: about })).toContain('editorial text names no country');
+    expect(wrong({ AA: about }, undefined, { AA: SHEET() })).toContain('needs an unwritten country');
+    expect(wrong({ CC: { about: FIX().about } })).toContain('needs sources');
+    expect(wrong({ CC: { ...about, photos: [] } })).toContain('only about, flag and sources');
+    expect(wrong({ CC: { flag: { ...FIX().flag, adopted: '1900' }, sources: flag.sources } })).toContain('only explain the flag and its parts');
+    expect(wrong({ CC: { ...about, sources: { about: [{ title: SOURCES.about[0].title, url: 'http://example.org/islands' }] } } })).toContain('needs a safe https address');
+    expect(wrong({ CC: { ...about, about: { es: ['Solo una lengua.'] } } })).toContain('no paragraphs in «en»');
+    expect(wrong({ CC: about }, { CC: { ...about } })).toContain('overwrite an authored account');
+    expect(wrong({ CC: flag }, { CC: { ...flag } })).toContain('overwrite an authored account');
+    expect(wrong({ BB: flag }, { BB: { flag: { of: 'CC' } } })).toContain('a borrowed flag cannot have a different editorial explanation');
   });
 
   it('rejects unsourced or unsafe accounts and untranslated flag parts', () => {
@@ -984,10 +1039,17 @@ describe('sourced histories separate from introductions and illustrated flag tim
     expect(rejected({ flagHistory: events(), flagHistorySources: [{ title: both('Fuente'), url: 'https://x:password@example.org/' }] })).toContain('needs a safe https address');
     expect(rejected({ flagHistory: events() }, { times: { CC: { source: 'https://example.org/flag', times: [] } } })).toContain('must not replace a researched illustrated timeline');
     const proposal = run({}, { fixes: { CC: { flag: { status: 'proposal' } } } });
-    expect(proposal.out).toContain('an unofficial flag must be identified as a proposal and its explanation must have sources');
-    const cited = run({}, { fixes: { CC: { flag: { status: 'proposal', text: { es: ['Propuesta.'], en: ['Proposal.'] } }, sources: { flag: [{ title: both('Archivo'), url: 'https://example.org/flag' }] } } } });
+    expect(proposal.out).toContain('a non-official design must be labelled as a proposal or an unofficial symbol, cited and not given an adoption date');
+    const cited = run({}, { fixes: { CC: { flag: { status: 'proposal', adopted: null, text: { es: ['Propuesta.'], en: ['Proposal.'] } }, sources: { flag: [{ title: both('Archivo'), url: 'https://example.org/flag' }] } } } });
     expect(cited.code, cited.out).toBe(0);
     expect(cited.sheet('CC').flag?.status).toBe('proposal');
+    const unofficial = run({}, { fixes: { CC: { flag: { status: 'unofficial', adopted: null, text: { es: ['En uso, sin adopción legal.'], en: ['In use without legal adoption.'] } }, sources: { flag: [{ title: both('Archivo'), url: 'https://example.org/flag' }] } } } });
+    expect(unofficial.code, unofficial.out).toBe(0);
+    expect(unofficial.sheet('CC').flag?.status).toBe('unofficial');
+    expect(unofficial.sheet('CC').flag?.adopted).toBeUndefined();
+    const falselyAdopted = run({}, { fixes: { CC: { flag: { status: 'unofficial', adopted: '2010', text: { es: ['Sin oficialidad.'], en: ['Not official.'] } }, sources: { flag: [{ title: both('Archivo'), url: 'https://example.org/flag' }] } } } });
+    expect(falselyAdopted.code).not.toBe(0);
+    expect(falselyAdopted.out).toContain('not given an adoption date');
   });
 });
 

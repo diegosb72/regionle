@@ -1,7 +1,7 @@
 {
   "_": "Corrections by hand to what Wikidata and Wikipedia say of each country (scripts/data/profiles-said.mjs), by the id of the country. Each entry is laid over what was read: a value replaces the one read, null takes it away. For a few territories, about and flag.text/parts are bilingual summaries written for the game rather than Wikipedia excerpts; sources.about and sources.flag link the institutional or vexillological references for each. They do not replace photographs or historical flag timelines. «arms» is the coat of arms that the sheet shows, which is otherwise the one Wikidata names: file, the title in Wikimedia Commons of another, which the source arms then brings (scripts/data/outside.mjs); kind, what it is where the name of its file does not tell (arms, emblem, seal); by, who drew it, where Commons does not say it in a few words; null, that none is shown. «flag.drawing» names a sourced country SVG that replaces flag-icons in the games and the sheet, with its Commons credit and a bilingual explanation of flags in competing use. «leads» is not laid over anything: it says what to do with the opening of the pages of Wikipedia that the sheet shows (about: that of the country; flag: that of its flag), by language: false, that it is not shown; a number, how many of its sentences are. A new run of «npm run data:profiles» keeps them: this file is never written by a program. Why each is here is told in scripts/data/profiles-fixes.md.",
 
-  "AD": { "flag": { "adopted": "1866" } },
+  "AD": { "flag": { "adopted": "1942-12-22" } },
   "AF": {
     "motto": { "en": "There is no god but God; Muhammad is the messenger of God" },
     "arms": { "kind": "emblem" },
@@ -18,7 +18,7 @@
     "leads": { "flag": { "en": false } }
   },
   "AL": { "motto": { "en": "You, Albania, give me honour, give me the name Albanian" } },
-  "AM": { "motto": { "en": "One Nation, One Culture" }, "leads": { "flag": { "es": 1 } } },
+  "AM": { "motto": { "en": "One Nation, One Culture" }, "flag": { "by": null }, "leads": { "flag": { "es": 1 } } },
   "AO": { "motto": { "en": "Virtue is stronger when united" } },
   "AQ": {
     "about": {
@@ -58,19 +58,22 @@
     "leads": { "flag": { "es": false } }
   },
   "AR": { "flag": { "ratio": "9:14" } },
-  "AS": { "flag": { "adopted": "1960-04-17" } },
+  "AS": { "flag": { "adopted": "1960" } },
   "AU": { "motto": null },
   "AW": { "motto": null },
   "AX": { "motto": null },
   "AZ": { "motto": null },
   "BB": { "arms": { "by": "Neville C. Connell" } },
+  "BE": { "flag": { "adopted": "1831", "colours": { "es": ["negro", "amarillo", "rojo"], "en": ["black", "yellow", "red"] } } },
   "BF": { "arms": { "file": "Coat of arms of Burkina Faso (2025-present).svg", "by": "Government of Burkina Faso, F l a n k e r" } },
+  "BG": { "flag": { "changed": "1990" } },
   "BI": { "motto": { "text": "Ubumwe, Ibikorwa, Amajambere", "en": "Unity, Work, Progress" } },
   "BL": { "flag": { "of": "FR" } },
   "BM": { "motto": { "text": "Quo Fata Ferunt", "lang": "la", "es": "Adonde el destino nos lleve", "en": "Whither the Fates carry us" } },
   "BO": { "leads": { "about": { "es": 1 } } },
   "BQ": { "flag": { "of": "NL" } },
   "BR": { "motto": { "text": "Ordem e Progresso" } },
+  "BT": { "flag": { "adopted": null } },
   "BV": {
     "local": "Bouvetøya", "localLang": "nb",
     "flag": { "of": "NO" },
@@ -87,9 +90,10 @@
     "sources": { "about": [{ "title": { "es": "Instituto Polar Noruego", "en": "Norwegian Polar Institute" }, "url": "https://npolar.no/en/themes/bouvetoya/" }] }
   },
   "BW": { "local": "Lefatshe la Botswana", "localLang": "tn" },
-  "BY": { "local": "Рэспубліка Беларусь", "localLang": "be" },
-  "CA": { "arms": { "by": "Sodacan" } },
+  "BY": { "local": "Рэспубліка Беларусь", "localLang": "be", "flag": { "changed": "2012" } },
+  "CA": { "arms": { "by": "Sodacan" }, "flag": { "adopted": "1965-01-28" } },
   "CC": { "arms": null },
+  "CH": { "flag": { "adopted": "1848" } },
   "CD": { "motto": { "en": "Justice, Peace, Work" } },
   "CG": { "motto": { "en": "Unity, Work, Progress" } },
   "CN": { "anthem": { "es": "Marcha de los Voluntarios" } },
@@ -103,10 +107,12 @@
   "EC": { "flag": { "adopted": "1860-09-26" } },
   "EH": { "flag": { "adopted": "1976-02-27", "ratio": "1:2", "colours": { "es": ["rojo", "verde", "blanco", "negro"], "en": ["red", "green", "white", "black"] } }, "readFlag": { "en": "https://en.wikipedia.org/wiki/Flag_of_Western_Sahara" } },
   "ER": { "motto": null },
-  "ES": { "anthem": { "es": "Marcha Real", "en": "Marcha Real" }, "arms": { "file": "Escudo de España (mazonado).svg", "by": "Gobierno de España, SanchoPanzaXXI" } },
+  "ES": { "anthem": { "es": "Marcha Real", "en": "Marcha Real" }, "arms": { "file": "Escudo de España (mazonado).svg", "by": "Gobierno de España, SanchoPanzaXXI" }, "flag": { "adopted": "1843-10-13", "changed": "1981-12-19" } },
   "ET": { "motto": null },
+  "FI": { "flag": { "adopted": "1918" } },
   "FK": { "motto": { "lang": "en", "en": "Desire the Right" } },
-  "FR": { "arms": { "kind": "emblem" } },
+  "FO": { "flag": { "adopted": "1948" } },
+  "FR": { "arms": { "kind": "emblem" }, "flag": { "by": null } },
   "GB": { "motto": { "en": "God and my right" }, "arms": { "by": "Sodacan, Colohisto" } },
   "GF": { "flag": { "of": "FR" } },
   "GP": { "flag": { "of": "FR" } },
@@ -161,24 +167,34 @@
       { "title": { "es": "Programa Antártico Australiano: expediciones", "en": "Australian Antarctic Program: research expeditions" }, "url": "https://www.antarctica.gov.au/about-antarctica/history/stations/heard-island-and-mcdonald-islands/research-expeditions/" }
     ] }
   },
-  "HN": { "flag": { "adopted": "1866-02-16", "changed": "1949-01-26" }, "leads": { "flag": { "en": false } } },
+  "HN": { "flag": { "adopted": "1866-02-16", "changed": "1949" }, "leads": { "flag": { "en": false } } },
   "HT": { "motto": { "text": "L’union fait la force", "lang": "fr", "es": "La unión hace la fuerza", "en": "Unity makes strength" }, "local": "Repiblik d Ayiti", "flag": { "adopted": null } },
   "HU": { "official": { "es": "Hungría" } },
   "ID": { "flag": { "by": null } },
   "IE": { "official": { "es": "Irlanda" }, "local": "Éire", "localLang": "ga", "anthem": { "es": "Amhrán na bhFiann" } },
-  "IN": { "motto": { "en": "Truth alone triumphs" } },
+  "IN": { "motto": { "en": "Truth alone triumphs" }, "flag": { "by": null } },
   "IO": { "motto": { "en": "Limuria is in our trust" } },
-  "IQ": { "motto": { "en": "God is the greatest" } },
+  "IM": { "flag": { "adopted": null } },
+  "IS": { "flag": { "adopted": "1918-12-01", "changed": "1944" } },
+  "IQ": { "motto": { "en": "God is the greatest" }, "flag": { "adopted": "2008" } },
+  "IT": { "flag": { "adopted": "1946-06-19", "changed": "2004", "changedKind": "shades" } },
   "JE": { "arms": { "by": "PaD" }, "leads": { "flag": { "es": false } } },
+  "JP": { "flag": { "adopted": "1999-08-13" } },
   "KH": { "motto": { "text": "ជាតិ សាសនា ព្រះមហាក្សត្រ" } },
-  "KP": { "flag": { "by": null } },
+  "KP": {
+    "flag": {
+      "by": null,
+      "changed": "2026"
+    }
+  },
   "KR": { "flag": { "by": null } },
   "LA": { "arms": { "file": "Emblem of Laos (2025-).svg", "by": "Hlticgh" } },
-  "LI": { "arms": { "by": "Added Ramos" } },
-  "LK": { "official": { "en": "Democratic Socialist Republic of Sri Lanka" }, "flag": { "adopted": "1951-03-02", "changed": "1978-09-07" } },
+  "LI": { "arms": { "by": "Added Ramos" }, "flag": { "adopted": "1937" } },
+  "LK": { "official": { "en": "Democratic Socialist Republic of Sri Lanka" }, "flag": { "adopted": "1951-03-02", "changed": "1978-09-07" }, "leads": { "flag": { "en": false } } },
+  "LR": { "flag": { "adopted": "1847", "by": { "es": "Comité de siete mujeres dirigido por Susannah Lewis", "en": "A committee of seven women led by Susannah Lewis" } } },
   "LT": { "motto": { "en": "May unity flourish" } },
   "LU": { "local": "Groussherzogtum Lëtzebuerg", "localLang": "lb" },
-  "LV": { "flag": { "adopted": "1921-06-15", "changed": "1990-02-15" }, "leads": { "flag": { "es": false } } },
+  "LV": { "flag": { "adopted": "1921-06-15", "changed": "1990" }, "leads": { "flag": { "es": false } } },
   "MA": { "motto": { "en": "God, Homeland, King" } },
   "MC": { "arms": { "by": "Denelson83, Echando una mano" } },
   "MD": { "motto": null },
@@ -187,16 +203,17 @@
   "MG": { "motto": { "text": "Fitiavana, Tanindrazana, Fandrosoana", "es": "Amor, Patria, Progreso", "en": "Love, Fatherland, Progress" } },
   "MK": { "motto": { "en": "Freedom or death" } },
   "MM": { "flag": { "by": null } },
+  "MN": {"flag":{"changed":null}},
   "MO": { "anthem": { "es": "Marcha de los Voluntarios" } },
   "MR": { "flag": { "adopted": "2017-10-25" } },
-  "MS": { "flag": { "adopted": "1962", "changed": "1999-01-25" }, "leads": { "flag": { "es": false, "en": false } } },
+  "MS": { "flag": { "adopted": "1962", "changed": "1999" }, "leads": { "flag": { "es": false, "en": false } } },
   "MV": { "motto": null, "anthem": { "es": "Qaumii Salaam", "en": "Qaumii Salaam" } },
   "MX": { "anthem": { "es": "Himno Nacional Mexicano", "en": "Mexican National Anthem" } },
   "MY": { "motto": { "text": "Bersekutu Bertambah Mutu", "en": "Unity is Strength" } },
   "MZ": { "motto": { "en": "Unity, Work, Vigilance" } },
-  "NC": { "motto": { "text": "Terre de parole, terre de partage", "lang": "fr", "es": "Tierra de palabra, tierra de compartir", "en": "Land of speech, land of sharing" }, "flag": { "adopted": "2010", "ratio": "1:2", "colours": { "es": ["azul", "rojo", "verde", "amarillo", "negro"], "en": ["blue", "red", "green", "yellow", "black"] }, "by": null }, "readFlag": { "es": "https://es.wikipedia.org/wiki/Bandera_de_Nueva_Caledonia", "en": "https://en.wikipedia.org/wiki/Flags_of_New_Caledonia" } },
+  "NC": { "motto": { "text": "Terre de parole, terre de partage", "lang": "fr", "es": "Tierra de palabra, tierra de compartir", "en": "Land of speech, land of sharing" }, "flag": { "adopted": null, "status": "unofficial", "ratio": "1:2", "colours": { "es": ["azul", "rojo", "verde", "amarillo", "negro"], "en": ["blue", "red", "green", "yellow", "black"] }, "by": null }, "readFlag": { "es": "https://es.wikipedia.org/wiki/Bandera_de_Nueva_Caledonia", "en": "https://en.wikipedia.org/wiki/Flags_of_New_Caledonia" } },
   "NE": { "motto": { "en": "Fraternity, Work, Progress" } },
-  "NF": { "motto": { "text": "Inasmuch", "en": "Inasmuch" } },
+  "NF": { "motto": { "text": "Inasmuch", "en": "Inasmuch" }, "flag": { "adopted": "1980" } },
   "NI": { "arms": { "by": "C records" } },
   "NL": { "official": { "es": "Reino de los Países Bajos", "en": "Kingdom of the Netherlands" }, "local": "Koninkrijk der Nederlanden", "motto": { "text": "Je maintiendrai", "lang": "fr", "es": "Mantendré", "en": "I will maintain" } },
   "NO": { "motto": { "en": "All for Norway" }, "local": "Kongeriket Norge", "localLang": "nb" },
@@ -209,11 +226,48 @@
   "PM": { "flag": { "of": "FR" } },
   "PN": { "motto": { "lang": "en", "en": "Come ye Blessed" } },
   "PR": { "flag": { "adopted": "1952-07-24", "changed": null } },
-  "PS": { "official": { "es": "Estado de Palestina", "en": "State of Palestine" }, "local": "دولة فلسطين", "localLang": "ar", "flag": { "adopted": "1964-05-28", "ratio": "1:2", "colours": { "es": ["rojo", "verde", "blanco", "negro"], "en": ["red", "green", "white", "black"] } }, "readFlag": { "es": "https://es.wikipedia.org/wiki/Bandera_de_Palestina", "en": "https://en.wikipedia.org/wiki/Flag_of_Palestine" }, "read": { "es": "https://es.wikipedia.org/wiki/Palestina", "en": "https://en.wikipedia.org/wiki/Palestine" }, "arms": { "file": "Coat of arms of Palestine.svg" } },
-  "PT": { "anthem": { "es": "A Portuguesa", "en": "A Portuguesa" } },
+  "PS": {
+    "official": {
+      "es": "Estado de Palestina",
+      "en": "State of Palestine"
+    },
+    "local": "دولة فلسطين",
+    "localLang": "ar",
+    "flag": {
+      "adopted": "1964-12-01",
+      "ratio": "1:2",
+      "colours": {
+        "es": [
+          "rojo",
+          "verde",
+          "blanco",
+          "negro"
+        ],
+        "en": [
+          "red",
+          "green",
+          "white",
+          "black"
+        ]
+      }
+    },
+    "readFlag": {
+      "es": "https://es.wikipedia.org/wiki/Bandera_de_Palestina",
+      "en": "https://en.wikipedia.org/wiki/Flag_of_Palestine"
+    },
+    "read": {
+      "es": "https://es.wikipedia.org/wiki/Palestina",
+      "en": "https://en.wikipedia.org/wiki/Palestine"
+    },
+    "arms": {
+      "file": "Coat of arms of Palestine.svg"
+    }
+  },
+  "PT": { "anthem": { "es": "A Portuguesa", "en": "A Portuguesa" }, "flag": { "adopted": "1911-06-19" } },
   "PW": { "motto": null },
+  "QA": {"flag":{"adopted":"1960","by":null}},
   "RE": { "motto": { "en": "I will flourish wherever I am brought" }, "flag": { "of": "FR" } },
-  "RS": { "motto": { "en": "Only unity saves the Serbs" }, "flag": { "adopted": "2004-08-17", "changed": "2010-11-11" }, "leads": { "flag": { "es": 2 } } },
+  "RS": { "motto": { "en": "Only unity saves the Serbs" }, "flag": { "adopted": "2004-08-17", "changed": "2010-11-23" }, "leads": { "flag": { "es": 2 } } },
   "RW": { "motto": { "en": "Unity, Work, Patriotism" }, "flag": { "adopted": "2001-12-31" }, "leads": { "flag": { "es": false } } },
   "SA": { "motto": { "en": "There is no god but God; Muhammad is the messenger of God" } },
   "SD": { "official": { "es": "República del Sudán" } },
@@ -222,9 +276,10 @@
   "SH": { "flag": { "of": "GB" } },
   "SJ": { "flag": { "of": "NO" } },
   "SL": { "arms": { "by": "Yuma; Bluebear2, Rinaldum, S@m, Zigeuner, Thommy9" } },
+  "SM": { "flag": { "adopted": "2011-08-09" } },
   "SO": { "official": { "es": "República Federal de Somalia" } },
   "SR": { "motto": { "en": "Justice, Piety, Loyalty" } },
-  "ST": { "flag": { "adopted": null }, "leads": { "flag": { "es": false, "en": false } } },
+  "ST": { "flag": { "adopted": "1975" }, "leads": { "flag": { "es": false, "en": false } } },
   "SV": { "flag": { "adopted": "1912-05-27", "changed": null } },
   "SY": { "flag": { "adopted": "2025-03-13" } },
   "SZ": { "local": "Umbuso weSwatini", "localLang": "ss" },
@@ -264,7 +319,15 @@
   "TM": { "official": { "es": "Turkmenistán" }, "anthem": { "es": "Himno nacional de Turkmenistán" } },
   "TN": { "motto": { "en": "Freedom, Dignity, Justice, Order" }, "flag": { "adopted": null }, "leads": { "flag": { "es": false, "en": false } } },
   "TO": { "motto": { "en": "God and Tonga are my inheritance" } },
-  "TW": { "flag": { "adopted": "1928-10-28", "by": { "es": "Lu Haodong (cantón) y Sun Yat-sen (campo rojo)", "en": "Lu Haodong (canton) and Sun Yat-sen (red field)" } } },
+  "TW": {
+    "flag": {
+      "adopted": "1928-12-17",
+      "by": {
+        "es": "Lu Haodong (cantón) y Sun Yat-sen (campo rojo)",
+        "en": "Lu Haodong (canton) and Sun Yat-sen (red field)"
+      }
+    }
+  },
   "UA": { "motto": null },
   "UG": {
     "flag": {
@@ -286,6 +349,7 @@
   },
   "UY": { "flag": { "adopted": "1830-07-12" } },
   "UZ": { "motto": { "en": "Strength is in justice" } },
+  "VA": { "flag": { "adopted": "1929" } },
   "VE": { "flag": { "adopted": "2006-03-09" } },
   "VN": { "official": { "en": "Socialist Republic of Vietnam" }, "local": "Cộng hòa Xã hội chủ nghĩa Việt Nam", "motto": { "text": "Độc lập – Tự do – Hạnh phúc", "es": "Independencia – Libertad – Felicidad", "en": "Independence – Freedom – Happiness" } },
   "WF": { "flag": { "of": "FR" } },
