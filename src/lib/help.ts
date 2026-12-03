@@ -41,8 +41,8 @@ const comesBack = (): string =>
 /** The other ways the question-by-question games can be played. */
 const formats = (): string =>
   L(
-    'Si quieres más reto, antes de empezar puedes elegir otro formato: «Examen» (no se corrige hasta el final y pone nota), «Contrarreloj» (un minuto) o «Supervivencia» (tres vidas). De forma predeterminada, en los tres tienes un intento por pregunta y no hay pistas. También puedes jugar «Contra tu fantasma», que se ofrece al acabar una partida: tu mejor partida en ese mapa juega a tu lado con las mismas preguntas. Si jugáis dos, «Dos jugadores» reparte las preguntas por turnos en el mismo dispositivo y lleva la cuenta de los puntos. En «Reglas», dentro de los ajustes, puedes cambiar estos valores: los intentos por pregunta, si hay pistas, la duración de la contrarreloj y el número de vidas.',
-    'For more of a challenge, choose a different format before starting: “Exam” (nothing is marked until the end, and it gives a grade), “Time attack” (one minute) or “Survival” (three lives). By default, all three give you one try per question and no hints. You can also play “Against your ghost”, offered at the end of a game: your best game on that map plays alongside you with the same questions. For two players, “Two players” takes turns on the same device and keeps score. In “Rules”, under settings, you can change those defaults: tries per question, whether hints are on, the time attack duration and the number of lives.',
+    'Para más reto, elige antes de empezar otro formato: «Examen» (sin correcciones hasta el final, y con nota), «Contrarreloj» (un minuto) o «Supervivencia» (tres vidas). Por defecto hay un intento por pregunta y no hay pistas. También puedes jugar «Contra tu fantasma» al terminar una partida, o «Dos jugadores» para jugar por turnos en el mismo dispositivo. Estos valores se cambian en «Reglas».',
+    'For more of a challenge, choose another format before starting: “Exam” (no marks until the end, and a grade), “Time attack” (one minute) or “Survival” (three lives). By default there is one try per question and no hints. You can also play “Against your ghost” when a game ends, or “Two players” to take turns on one device. These settings are changed in “Rules”.',
   );
 
 /** The menu of hints of the question-by-question games. */
@@ -844,8 +844,8 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
           L('La partida acaba cuando todas tienen pareja.', 'The game ends when every card has its pair.'),
         ],
         score: L(
-          'Cuenta cuántas parejas juntas sin un intento de más. Es un fallo levantar una carta cuya otra mitad ya había salido y no ir a por ella, o juntarla con una que ya habías visto y no era la suya. Levantar dos cartas nuevas que no casan no es fallo: no hay otra manera de saber qué son. El juego guarda tu partida con menos intentos de cada tamaño.',
-          'What counts is how many pairs you put together without a turn too many. It is a miss to turn a card whose other half had already come up and not go for it, or to put it with one you had already seen that was not its own. Turning two new cards that do not match is not a miss: there is no other way to find out what they are. The game keeps your game with the fewest turns of each size.',
+          'Cuenta las parejas que haces sin un intento de más. Falla quien levanta una carta cuya pareja ya había salido y no va a por ella, o la junta con otra que ya había visto y no era la suya. Levantar dos cartas nuevas que no casan no es fallo. El juego guarda tu mejor partida de cada tamaño, con menos intentos.',
+          'Pairs are counted by how many you make without a turn too many. A miss is turning a card whose other half has already come up without going for it, or putting it with one you had already seen that was not its pair. Turning two new cards that do not match is no miss. The game keeps your best game of each size, with the fewest turns.',
         ),
         tip: L(
           'Si sabes de quién es la bandera, o de qué país es la capital, te basta con recordar dónde está una carta, no dos.',
@@ -856,8 +856,8 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
       return {
         steps: [
           L(
-            'El juego recorre las iniciales de los países que has elegido, de la A a la Z. En cada letra con una pista clara, sale un país y una pista sobre él: su capital, su bandera, sus vecinos, dónde está o si es el más grande o el más poblado de los que empiezan por esa letra.',
-            'The game goes through the initials of the countries you chose, from A to Z. For each letter with a clear clue, it gives you a country and a clue about it: its capital, flag, neighbours, location, or whether it is the largest or most populous country with that initial.',
+            'El juego recorre las iniciales de tus países, de la A a la Z. En cada letra con pista clara sale un país y una pista: su capital, su bandera, sus vecinos, dónde está o si es el más grande o el más poblado de su letra.',
+            'The game goes through the initials of your countries, from A to Z. For each letter with a clear clue, it gives a country and a clue: its capital, flag, neighbours, location, or whether it is the largest or most populous of its letter.',
           ),
           L(
             'Escribe el país. Tienes un intento por letra: si aciertas, pasas a la siguiente; si no, el juego te dice cuál era.',
@@ -881,8 +881,8 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
       return {
         steps: [
           L(
-            'En la mesa hay dieciséis países que van de cuatro en cuatro. Los de cada grupo tienen algo en común que no se dice: una parte del mundo, el mar, un país con el que limitan, una organización o una lengua, el tamaño, la letra de su capital o algo de su nombre (la inicial, la terminación, una palabra).',
-            'There are sixteen countries on the table, and they go four by four. Those of each group have something in common that is not said: a part of the world, the sea, a country they border, an organisation or a language, their size, the letter of their capital or something of their name (how it begins, how it ends, a word in it).',
+            'Hay dieciséis países en la mesa, de cuatro en cuatro. Los de cada grupo comparten algo que no se dice: una parte del mundo, el mar, un país vecino, una organización o una lengua, el tamaño, la letra de su capital o algo de su nombre (la inicial, la terminación o una palabra).',
+            'There are sixteen countries on the table, four by four. Those in each group share something that is not said: a part of the world, the sea, a neighbour, an organisation or a language, their size, the letter of their capital or something in their name (its first letter, its ending or a word in it).',
           ),
           L(
             'Elige cuatro y pulsa «Comprobar». Si son un grupo, sube arriba con lo que tienen en común. Si no, el juego te dice si tres de los cuatro van juntos.',
@@ -895,8 +895,8 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
           L('Al cuarto fallo se acaba la partida, y el juego enseña los grupos que faltaban.', 'The fourth miss ends the game, and the game shows the groups that were left.'),
         ],
         score: L(
-          'Cuenta cada grupo que encuentras sin haber fallado antes y sin pista; el que sale después de un fallo o con su pista cuenta «con ayuda». Cuatro países que tienen en común algo que no es ninguno de los grupos no son un fallo: el juego te dice qué es. Si te quedas sin intentos, los grupos que faltaban cuentan como fallos; si terminas tú antes, no cuentan.',
-          'Each group you find with no miss before it and no hint counts; one found after a miss or with its hint counts as “with help”. Four countries that have in common something that is none of the groups are no miss: the game tells you what it is. If you run out of guesses, the groups that were left count as misses; if you end the game before that, they are not counted.',
+          'Cuenta cada grupo que encuentras sin fallar antes y sin pista; si fallaste antes o usaste la pista, cuenta «con ayuda». Cuatro países con algo en común que no es ninguno de los grupos no son un fallo: el juego te dice qué es. Si te quedas sin intentos, los grupos que faltan cuentan como fallos; si terminas antes, no.',
+          'Each group found with no miss before and no hint counts; one found after a miss or with a hint counts as “with help”. Four countries sharing something that is none of the groups are not a miss: the game tells you what it is. If you run out of tries, the missing groups count as misses; if you finish first, they do not.',
         ),
         aid: L(
           '«Pista» te dice lo que tienen en común los de uno de los grupos que faltan; ese grupo ya no cuenta «a la primera». «Barajar» cambia los países de sitio, que a veces basta para ver un grupo.',
