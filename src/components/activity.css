@@ -240,9 +240,12 @@
 }
 /* The answers right are the darkest part, and the total around them is a tint that stands out on the paper
    (3 to 1 or more against it, as the graphics of WCAG ask), so that both can be told apart by eye. */
+/* The answers right first time are hatched as well as dark, so that they can be told apart without the colour. */
 .key-ok,
 .bar-ok {
-  background: var(--brand-2);
+  background:
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--on-brand) 30%, transparent) 0 2px, transparent 2px 6px),
+    var(--brand-2);
 }
 .key-all,
 .bar-all {
