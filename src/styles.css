@@ -552,6 +552,22 @@ small {
   }
 }
 
+/* At 320 px the brand, the language switch and the two tools must share one row (292 px of room): the tools
+   keep 32 px targets, above the 24 px minimum, and the language switch keeps its two labels, legible. */
+@media (max-width: 330px) {
+  .top-tools {
+    gap: 4px;
+  }
+  .top-tools .icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .lang button {
+    min-width: 26px;
+    padding: 0 5px;
+  }
+}
+
 /* ---------------------------------------------------------------- controls */
 
 .kicker {
