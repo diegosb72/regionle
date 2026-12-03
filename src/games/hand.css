@@ -90,7 +90,7 @@
 .hand-say {
   margin: 0;
   color: var(--ink-2);
-  font-size: calc(14.5px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 /* What each colour in use stands for: how many pieces have it, and a line to say it. */
 .hand-legend {
@@ -118,7 +118,7 @@
 .hand-legend b {
   flex: none;
   min-width: 1.6em;
-  font-size: calc(14.5px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
@@ -131,7 +131,7 @@
   background: var(--bg);
   color: var(--ink);
   font: inherit;
-  font-size: calc(14.5px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .hand-acts {
   display: flex;
@@ -151,5 +151,5 @@
   flex-basis: 100%;
   margin: 0;
   color: var(--ink);
-  font-size: calc(14.5px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }

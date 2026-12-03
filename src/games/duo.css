@@ -63,7 +63,7 @@
   border: 1.5px solid var(--line);
   border-radius: 999px;
   color: var(--ink-2);
-  font-size: calc(13px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
   line-height: 1.35;
 }
 .duo-seat .duo-name {
@@ -80,7 +80,7 @@
 .duo-pts {
   margin-left: auto;
   padding-left: 4px;
-  font-size: calc(15px * var(--fs));
+  font-size: calc(var(--fs-15) * var(--fs));
   font-weight: 750;
   font-variant-numeric: tabular-nums;
 }
@@ -164,7 +164,7 @@
   align-items: center;
   gap: 6px;
   min-width: 0;
-  font: 650 calc(15px * var(--fs)) / 1.3 var(--sans);
+  font: 650 calc(var(--fs-15) * var(--fs)) / 1.3 var(--sans);
 }
 .duo-card h3 svg {
   flex: none;
@@ -183,7 +183,7 @@
 .duo-card dl {
   display: grid;
   gap: 2px;
-  font-size: calc(13px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
 }
 .duo-card dl > div {
   display: flex;
@@ -199,7 +199,7 @@
 }
 .duo-how {
   color: var(--ink-2);
-  font-size: calc(13.5px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
   line-height: 1.45;
 }
 
@@ -263,7 +263,7 @@
   gap: 3px;
   min-width: 0;
   color: var(--ink-2);
-  font-size: calc(12.5px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
   font-weight: 600;
 }
 .duo-names label > span {

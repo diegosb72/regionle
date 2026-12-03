@@ -108,7 +108,7 @@ button.bcell.on.in-line:hover {
 }
 .bingo-lead {
   color: var(--ink-2);
-  font-size: calc(15px * var(--fs));
+  font-size: calc(var(--fs-15) * var(--fs));
   font-weight: 600;
 }
 /* The name of the piece that has come out, when it is asked for: its room is there before it, so that nothing below moves. */
@@ -127,7 +127,7 @@ button.bcell.on.in-line:hover {
 }
 .bingo-small {
   color: var(--ink-3);
-  font-size: calc(13px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
   line-height: 1.4;
 }
 .bingo-deal {
@@ -139,7 +139,7 @@ button.bcell.on.in-line:hover {
   background: var(--card);
 }
 .bingo-deal h3 {
-  font: 700 calc(12px * var(--fs)) / 1.3 var(--sans);
+  font: 700 calc(var(--fs-12) * var(--fs)) / 1.3 var(--sans);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -164,7 +164,7 @@ button.bcell.on.in-line:hover {
   align-items: center;
   gap: 7px;
   color: var(--ink-2);
-  font-size: calc(13.5px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
   font-weight: 600;
 }
 .bingo-count input,
@@ -175,7 +175,7 @@ button.bcell.on.in-line:hover {
   border-radius: var(--r-1);
   background: var(--card);
   color: var(--ink);
-  font: 600 calc(16px * var(--fs)) / 1.2 var(--sans);
+  font: 600 calc(var(--fs-16) * var(--fs)) / 1.2 var(--sans);
   font-variant-numeric: tabular-nums;
 }
 .bingo-count input {
@@ -203,7 +203,7 @@ button.bcell.on.in-line:hover {
 .bingo-check input {
   width: calc(96px * var(--fs));
   min-height: 42px;
-  font-size: calc(19px * var(--fs));
+  font-size: calc(var(--fs-18) * var(--fs));
   text-align: center;
 }
 .bingo-check input[aria-invalid='true'] {
@@ -218,7 +218,7 @@ button.bcell.on.in-line:hover {
 }
 .bingo-said > p {
   color: var(--ink-2);
-  font-size: calc(14.5px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   line-height: 1.4;
 }
 .bingo-said[class*='is-'] {
@@ -228,7 +228,7 @@ button.bcell.on.in-line:hover {
   background: var(--bg-2);
 }
 .bingo-said strong {
-  font: 600 calc(26px * var(--fs)) / 1.05 var(--serif);
+  font: 600 calc(var(--fs-28) * var(--fs)) / 1.05 var(--serif);
   letter-spacing: -0.02em;
 }
 .bingo-said.is-bingo,
@@ -333,7 +333,7 @@ button.bcell.on.in-line:hover {
   border-radius: var(--r-2);
   background: var(--bg-2);
   color: var(--ink-2);
-  font-size: calc(15px * var(--fs));
+  font-size: calc(var(--fs-15) * var(--fs));
   line-height: 1.4;
 }
 .bingo-status b {
@@ -348,7 +348,7 @@ button.bcell.on.in-line:hover {
 .bingo-status.is-line b,
 .bingo-status.is-bingo b {
   color: var(--ok-ink);
-  font-size: calc(17px * var(--fs));
+  font-size: calc(var(--fs-16) * var(--fs));
 }
 
 /* The sheet of cards. What is said about it and its buttons stay on the screen; the paper is white with

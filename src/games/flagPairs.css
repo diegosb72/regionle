@@ -17,7 +17,7 @@
 /* What tells a name from another like it: the country of a capital, the years of a country that is no more. */
 .fp-under {
   color: var(--ink-3);
-  font-size: calc(10.5px * var(--fs));
+  font-size: calc(var(--fs-11) * var(--fs));
   font-weight: 600;
   line-height: 1.15;
   text-align: center;

@@ -18,7 +18,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font: 600 calc(21px * var(--fs)) / 1.15 var(--serif);
+  font: 600 calc(var(--fs-22) * var(--fs)) / 1.15 var(--serif);
   letter-spacing: -0.01em;
 }
 .help-icon {
@@ -33,7 +33,7 @@
 }
 .help-lead {
   color: var(--ink-2);
-  font-size: calc(15px * var(--fs));
+  font-size: calc(var(--fs-15) * var(--fs));
   line-height: 1.5;
 }
 .help-steps {
@@ -48,7 +48,7 @@
   position: relative;
   min-height: 26px;
   padding-left: 38px;
-  font-size: calc(15px * var(--fs));
+  font-size: calc(var(--fs-15) * var(--fs));
   line-height: 1.5;
   counter-increment: help;
 }
@@ -64,7 +64,7 @@
   border-radius: 999px;
   background: var(--ink);
   color: var(--bg);
-  font-size: calc(13px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -81,7 +81,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: calc(13px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--ink);
@@ -99,7 +99,7 @@
   display: grid;
   gap: 8px;
   color: var(--ink-2);
-  font-size: calc(13px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
   line-height: 1.4;
 }
 .help-auto {
@@ -157,7 +157,7 @@
 }
 .help-note {
   color: var(--ink-3);
-  font-size: calc(13px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
   line-height: 1.35;
 }
 @media (max-width: 420px) {

@@ -25,7 +25,7 @@
     background 0.12s;
 }
 .rose-btn b {
-  font: 700 calc(17px * var(--fs)) var(--sans);
+  font: 700 calc(var(--fs-16) * var(--fs)) var(--sans);
   letter-spacing: 0.02em;
 }
 /* Its key: the buttons lie as the keys of a numeric keypad do. */
@@ -34,7 +34,7 @@
   top: 4px;
   left: 6px;
   color: var(--ink-3);
-  font: 700 calc(10.5px * var(--fs)) var(--sans);
+  font: 700 calc(var(--fs-11) * var(--fs)) var(--sans);
   opacity: 0.8;
 }
 @media (hover: none) {
@@ -96,7 +96,7 @@
 }
 .rose-mid small {
   color: var(--ink-3);
-  font-size: calc(10.5px * var(--fs));
+  font-size: calc(var(--fs-11) * var(--fs));
 }
 .rose-mid b {
   display: -webkit-box;
@@ -115,7 +115,7 @@
   align-items: baseline;
   gap: 2px 8px;
   margin-top: 4px;
-  font-size: calc(18px * var(--fs));
+  font-size: calc(var(--fs-18) * var(--fs));
   line-height: 1.25;
 }
 .bearing-from span {
@@ -133,7 +133,7 @@
 }
 .bearing-from small {
   color: var(--ink-2);
-  font-size: calc(14.5px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .bearing-line {
   margin-top: 2px;

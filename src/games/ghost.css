@@ -104,7 +104,7 @@
   margin-top: 10px;
 }
 .ghost-say {
-  font-size: calc(15px * var(--fs));
+  font-size: calc(var(--fs-15) * var(--fs));
   line-height: 1.4;
 }
 .ghost-go {
