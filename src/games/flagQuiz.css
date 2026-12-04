@@ -34,10 +34,13 @@
 }
 
 /* «Poco a poco»: the pieces over the flag. Each is a hair wider than its cell, so that no line of the flag shows between two. */
+/* The cover is a grid of 4 by 3 pieces: the size of REVEAL in flagGames.ts. */
 .fq-cover {
   position: absolute;
   inset: 0;
   display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
 }
 .fq-cover i {
   background: var(--fq-cover, #23383c);
