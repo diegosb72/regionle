@@ -4,15 +4,15 @@
   display: grid;
   /*
    * As many in a row as the table asks for (--cols) where they fit, and fewer where a card would be narrower
-   * than 5,6 letters of the size the player reads with: three on the narrowest phones, two with a large letter.
+   * than 5,8 letters of the size the player reads with: three on the narrowest phones, two with a large letter.
    */
-  grid-template-columns: repeat(auto-fill, minmax(max(5.6em, calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols))), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(5.8em, calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols))), 1fr));
   /* Every row as tall as the tallest card: the table does not move when a long name is turned up. */
   grid-auto-rows: 1fr;
   gap: var(--gap);
   /* No wider than what lets the whole table be seen at once on a screen that is wider than tall. */
   width: min(100%, 760px, max(300px, calc((100dvh - 270px) * var(--cols) / var(--rows) / 0.75)));
-  font-size: calc(13.5px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
 }
 .pair-card {
   position: relative;
@@ -115,7 +115,7 @@
    * the widest piece of the name that cannot be cut (--w, measured in letters of its own size) does not fit
    * in one line with a little to spare.
    */
-  font-size: min(clamp(calc(13.5px * var(--fs)), 10cqi, calc(19px * var(--fs))), calc(96cqi / var(--w)));
+  font-size: min(clamp(calc(var(--fs-13) * var(--fs)), 10cqi, calc(19px * var(--fs))), calc(96cqi / var(--w)));
   font-weight: 600;
   line-height: 1.15;
   text-align: center;
@@ -133,7 +133,7 @@
   align-items: center;
   gap: 3px;
   color: var(--ink-3);
-  font-size: calc(10.5px * var(--fs));
+  font-size: calc(var(--fs-11) * var(--fs));
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -144,7 +144,7 @@
 }
 .pair-turns {
   color: var(--ink-2);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .pair > .q-actions {
   gap: 14px;

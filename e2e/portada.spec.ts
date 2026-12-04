@@ -13,7 +13,45 @@ test.describe('the first page and the addresses of the game', () => {
     await expect(page.locator('h1')).toHaveCount(1);
     for (const path of ['regiones', 'paises', 'ciudades', 'fisica', 'poblaciones', 'banderas']) await expect(page.locator(`nav.nav a[href="#/${path}"]`)).toBeVisible();
     await expect(page.locator('.sections a.scard')).toHaveCount(6);
+    await expect(page.locator('.why h3')).toHaveText(['Sin límite', 'Mapas a tu medida', 'Repaso espaciado', 'Fuentes para estudiar', 'Reta a quien quieras', 'Listas, tareas y bingo']);
     await expect(page.locator('.welcome')).toHaveCount(0);
+  });
+
+  test('fits the home page on a phone without losing the section summaries @movil', async ({ page }) => {
+    await seed(page);
+    await open(page);
+    await expect(page.locator('.why h3')).toHaveText(['Sin límite', 'Mapas a tu medida', 'Repaso espaciado', 'Fuentes para estudiar', 'Reta a quien quieras', 'Listas, tareas y bingo']);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  });
+
+  test('keeps all seven navigation links in view on narrow phones in both languages @movil', async ({ page }) => {
+    await seed(page);
+    await open(page);
+    for (const [lang, width] of [['es', 320], ['es', 341], ['es', 344], ['es', 345], ['es', 360], ['es', 390], ['en', 320], ['en', 341], ['en', 344], ['en', 345], ['en', 360], ['en', 390]] as const) {
+      if (lang === 'en' && (await page.locator('html').getAttribute('lang')) !== 'en') await page.locator('.lang button[lang="en"]').click();
+      if (lang === 'es' && (await page.locator('html').getAttribute('lang')) !== 'es') await page.locator('.lang button[lang="es"]').click();
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await page.setViewportSize({ width, height: 844 });
+      const nav = page.locator('nav.nav');
+      await expect(nav.locator('a')).toHaveCount(7);
+      const fit = await nav.evaluate((element) => {
+        const box = element.getBoundingClientRect();
+        const header = document.querySelector('.top')!;
+        return {
+          scrollWidth: element.scrollWidth,
+          clientWidth: element.clientWidth,
+          headerHeight: Math.round(header.getBoundingClientRect().height),
+          stickyOffset: Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top-h'))),
+          clipped: [...element.querySelectorAll('a')].filter((link) => {
+            const linkBox = link.getBoundingClientRect();
+            return linkBox.left < box.left - 1 || linkBox.right > box.right + 1;
+          }).map((link) => link.textContent?.trim()),
+        };
+      });
+      expect(fit.scrollWidth, `${lang} at ${width}px`).toBeLessThanOrEqual(fit.clientWidth);
+      expect(fit.clipped, `${lang} at ${width}px`).toEqual([]);
+      expect(Math.abs(fit.headerHeight - fit.stickyOffset), `${lang} sticky header at ${width}px`).toBeLessThanOrEqual(1);
+    }
   });
 
   test('welcomes whoever has never played, until they put the welcome away', async ({ page }) => {
@@ -120,6 +158,7 @@ test.describe('the page of each language', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page).toHaveTitle('Regionle ∞ — Learn the regions of the world');
     await expect(page.locator('nav.nav a[href="#/regiones"]')).toHaveText(/Regions/);
+    await expect(page.locator('.why h3')).toHaveText(['No limit', 'Custom maps', 'Spaced repetition', 'Study resources', 'Challenge anyone you like', 'Lists, homework and bingo']);
   });
 
   test('the language chosen in the game wins over the one of the page', async ({ page }) => {

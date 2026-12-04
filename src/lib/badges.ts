@@ -182,7 +182,7 @@ export function badgesOf(ctx: BadgeCtx): Badge[] {
   // lives: the usual ones count here, and the harder ones, which are the same feat and more.
   add('timed20', 'modes', L('Contrarreloj', 'Against the clock'), L('Consigue 20 aciertos en un minuto.', 'Get 20 right in a minute.'), top('timed:', 'timed30:'), 20);
   add('lives30', 'modes', L('Superviviente', 'Survivor'), L('Consigue 30 aciertos en supervivencia, con tres vidas como mucho.', 'Get 30 right in survival, with three lives at most.'), top('lives:', 'lives1:'), 30);
-  add('list', 'modes', L('A tu medida', 'Made to measure'), L('Crea una lista a medida.', 'Make a custom list.'), lists.length, 1);
+  add('list', 'modes', L('A tu medida', 'Custom list'), L('Crea una lista a medida.', 'Make a custom list.'), lists.length, 1);
   // Kept in tenths: 100 is a 10.
   add('exam10', 'modes', L('Matrícula de honor', 'Top of the class'), L('Saca un 10 en el examen de un mapa entero.', 'Get a 10 in the exam of a whole map.'), top('exam:') >= 100 ? 1 : 0, 1);
   add('cards100', 'modes', L('Baraja gastada', 'A well-worn pack'), L('Pasa 100 tarjetas.', 'Go through 100 flashcards.'), tot.cards ?? 0, 100);
