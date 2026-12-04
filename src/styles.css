@@ -7442,6 +7442,17 @@ button.ti-chip:hover,
 .about-src dt {
   font-weight: 600;
 }
+/* A licence is a small label of its own, so that the terms that bind each source can be found at a glance. */
+.about-lic {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: calc(var(--fs-12) * var(--fs));
+  line-height: 1.6;
+  white-space: nowrap;
+}
 .about-keys dd,
 .about-src dd {
   color: var(--ink-2);
