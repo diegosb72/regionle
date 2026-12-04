@@ -784,7 +784,7 @@ small {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 32px;
+  min-height: 40px;
   padding: 4px 12px;
   border: 1px solid var(--line-2);
   border-radius: 999px;
@@ -8544,5 +8544,15 @@ kbd {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* On a phone a field whose text is under 16 px makes iOS Safari zoom in when it is tapped. */
+@media (max-width: 560px) {
+  .search input,
+  .select select,
+  .chip-form input,
+  .ti-add input {
+    font-size: calc(var(--fs-16) * var(--fs));
   }
 }
