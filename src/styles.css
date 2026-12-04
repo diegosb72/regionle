@@ -27,7 +27,7 @@
   --ok: #2e8b57;
   --ok-ink: #1b673e;
   --ok-soft: #dbeee0;
-  --warn: #d6951a;
+  --warn: #a86d00;
   --warn-ink: #775205;
   --warn-soft: #f8ebc8;
   --bad: #cf4527;
@@ -813,6 +813,7 @@ button.chip.on:hover:not(:disabled) {
   opacity: 0.5;
 }
 .chip small {
+  font-size: calc(var(--fs-11) * var(--fs));
   color: var(--ink-3);
   font-weight: 400;
 }
