@@ -859,7 +859,7 @@ button.chip.on:hover:not(:disabled) {
   color: var(--ink-3);
 }
 .select select {
-  min-height: 36px;
+  min-height: 40px;
   padding: 4px 8px;
   border: 1px solid var(--line-2);
   border-radius: 10px;
@@ -1558,8 +1558,9 @@ button.chip.on:hover:not(:disabled) {
   gap: 8px;
   font-size: calc(var(--fs-18) * var(--fs));
 }
+/* The count beside a heading never goes under 11 px, whatever the size the reader has chosen. */
 .pgroup h3 small {
-  font: 600 calc(var(--fs-12) * var(--fs)) var(--sans);
+  font: 600 max(11px, calc(var(--fs-12) * var(--fs))) var(--sans);
   color: var(--ink-3);
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
