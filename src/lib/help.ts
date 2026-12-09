@@ -41,8 +41,8 @@ const comesBack = (): string =>
 /** The other ways the question-by-question games can be played. */
 const formats = (): string =>
   L(
-    'Para más reto, elige antes otro formato: «Examen» (sin correcciones hasta el final, con nota), «Contrarreloj» (un minuto) o «Supervivencia» (tres vidas). Por defecto hay un intento por pregunta y no hay pistas. También puedes jugar «Contra tu fantasma» al terminar una partida, o «Dos jugadores» por turnos en el mismo dispositivo. Estos valores se cambian en «Reglas».',
-    'For more of a challenge, pick another format first: “Exam” (no marks until the end, with a grade), “Time attack” (one minute) or “Survival” (three lives). By default there is one try per question and no hints. You can also play “Against your ghost” after a game, or “Two players” for turns on one device. These settings change in “Rules”.',
+    'Para más reto, elige antes de empezar otro formato: «Examen» (sin correcciones hasta el final, y con nota), «Contrarreloj» (un minuto) o «Supervivencia» (tres vidas). Por defecto hay un intento por pregunta y no hay pistas. También puedes jugar «Contra tu fantasma» al terminar una partida, o «Dos jugadores» para jugar por turnos en el mismo dispositivo. Estos valores se cambian en «Reglas».',
+    'For more of a challenge, choose another format before starting: “Exam” (no marks until the end, and a grade), “Time attack” (one minute) or “Survival” (three lives). By default there is one try per question and no hints. You can also play “Against your ghost” when a game ends, or “Two players” to take turns on one device. These settings are changed in “Rules”.',
   );
 
 /** The menu of hints of the question-by-question games. */
