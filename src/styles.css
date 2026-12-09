@@ -5621,6 +5621,10 @@ button.chip.on:hover:not(:disabled) {
 }
 /* The three things to say stay in sight: where the panel is short (a phone, with the map below) they keep
    to its bottom edge while the rest of the card scrolls under them. */
+/* When a card is turned, its panel scrolls the answer clear of the grades that stay at its foot. */
+.panel:has(.fcard-grades) {
+  scroll-padding-bottom: 112px;
+}
 .fcard-grades {
   position: sticky;
   bottom: 0;
