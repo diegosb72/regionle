@@ -263,7 +263,7 @@ strong {
 }
 
 small {
-  font-size: 0.82em;
+  font-size: max(calc(var(--fs-11) * var(--fs)), 0.82em);
 }
 
 :focus-visible {
@@ -8557,7 +8557,12 @@ kbd {
   .search input,
   .select select,
   .chip-form input,
-  .ti-add input {
+  .ti-add input,
+  .goal-form input,
+  .goal-date input,
+  .duel-send input,
+  .duel-link,
+  .maplink-url {
     font-size: calc(var(--fs-16) * var(--fs));
   }
 }

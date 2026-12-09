@@ -614,6 +614,13 @@ a.d-cal-day:hover {
   text-align: center;
   resize: none;
 }
+
+/* On a phone a field whose text is under 16 px makes iOS Safari zoom in when it is tapped. */
+@media (max-width: 560px) {
+  .d-share textarea {
+    font-size: calc(var(--fs-16) * var(--fs));
+  }
+}
 .d-learn {
   display: grid;
   gap: 12px;
