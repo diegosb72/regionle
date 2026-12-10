@@ -375,8 +375,12 @@ test.describe('«El intruso»', () => {
     await open(page, '/banderas/jugar/el-intruso/regiones-ES/10');
     await expect(page.locator('.fq-name')).toHaveText('Regiones de España');
     const spain = new Set(FLAGS.regions.ES.flatMap((r) => [r[4], r[6] ?? r[4]]));
-    const whose = new Map<string, { name: string; land: string }>();
-    for (const [country, rows] of Object.entries(FLAGS.regions)) for (const r of rows) for (const file of [r[4], r[6] ?? r[4]]) if (!whose.has(file) || country === 'ES') whose.set(file, { name: r[2], land: country });
+    // A flag can sit under two rows of the same country (Latvia's Rēzekne is listed as «Rezekne» and «Rezeknes»): any of their names is right.
+    const whose = new Map<string, { names: Set<string>; land: string }>();
+    for (const [country, rows] of Object.entries(FLAGS.regions)) for (const r of rows) for (const file of [r[4], r[6] ?? r[4]]) {
+      if (country === 'ES' || !whose.has(file)) whose.set(file, { names: new Set(), land: country });
+      whose.get(file)!.names.add(r[2]);
+    }
     for (let i = 0; i < 3; i++) {
       await expect(hud(page)).toHaveText(`${i + 1} / 10`);
       const files: string[] = [];
@@ -390,7 +394,9 @@ test.describe('«El intruso»', () => {
       expect(byId.get(from.land)!.ct).toBe('EU');
       await flags(page).nth(at).click();
       await expect(verdict(page)).toHaveClass(/verdict-ok/);
-      await expect(page.locator('.fq-cap span').nth(at)).toHaveText(`${from.name} · ${byId.get(from.land)!.n.es}`);
+      const options = [...from.names].map((name) => `${name} · ${byId.get(from.land)!.n.es}`);
+      const caption = page.locator('.fq-cap span').nth(at);
+      await expect.poll(async () => options.includes((await caption.textContent()) ?? '')).toBe(true);
       await page.keyboard.press('Enter');
     }
   });
