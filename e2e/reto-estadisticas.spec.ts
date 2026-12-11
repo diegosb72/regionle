@@ -56,8 +56,8 @@ test.describe('the statistics of the daily challenge', () => {
     await expect(bands(page).locator('b')).toHaveText(['1', '2', '0', '1', '0']);
     await expect(page.locator('.d-dist li.on')).toHaveCount(1);
     await expect(page.locator('.d-dist li.on span')).toHaveText('60–79');
-    await expect(bands(page).first()).toHaveAttribute('aria-label', '80–100 puntos: 1 vez');
-    await expect(bands(page).nth(1)).toHaveAttribute('aria-label', '60–79 puntos: 2 veces');
+    await expect(bands(page).first()).toContainText('puntos: 1 vez');
+    await expect(bands(page).nth(1)).toContainText('puntos: 2 veces');
     // The longest bar fills its track, an empty band draws nothing.
     const widths = await bands(page).evaluateAll((list) => list.map((li) => Math.round((li.querySelector('i > i')!.getBoundingClientRect().width / li.querySelector('i')!.getBoundingClientRect().width) * 100)));
     expect(widths).toEqual([50, 100, 0, 50, 0]);

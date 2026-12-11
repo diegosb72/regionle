@@ -27,7 +27,7 @@
 }
 .fgm-set-name {
   color: var(--ink-2);
-  font-size: calc(15px * var(--fs));
+  font-size: calc(var(--fs-15) * var(--fs));
 }
 .fgm-set-name strong {
   color: var(--ink);
@@ -54,12 +54,12 @@
   align-items: center;
   padding: 0 4px;
   color: var(--ink-3);
-  font-size: calc(13.5px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .fgm-see {
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 
 @media (max-width: 560px) {

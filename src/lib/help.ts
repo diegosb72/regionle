@@ -41,8 +41,8 @@ const comesBack = (): string =>
 /** The other ways the question-by-question games can be played. */
 const formats = (): string =>
   L(
-    'Si quieres más reto, cambia el formato antes de empezar: «Examen» (no se corrige nada hasta el final, y pone nota), «Contrarreloj» (un minuto) o «Supervivencia» (tres vidas). En los tres hay un solo intento por pregunta y ninguna pista. O juega «Contra tu fantasma», que se ofrece al acabar una partida: tu mejor partida en ese mapa avanza a tu lado, con sus mismas preguntas. Y si sois dos, el formato «Dos jugadores» os reparte las preguntas por turnos en el mismo dispositivo y lleva la cuenta de los puntos. Y en «Reglas», entre los ajustes, se cambia lo que aquí se da por fijo: los intentos de cada pregunta, si hay pistas, lo que dura la contrarreloj y las vidas de la supervivencia.',
-    'For more of a challenge, change the format before starting: “Exam” (nothing is marked until the end, and it gives a grade), “Time attack” (one minute) or “Survival” (three lives). In all three there is one try for each question and no hints. Or play “Against your ghost”, which is offered when a game ends: your best game on that map moves alongside you, with its same questions. And if there are two of you, the “Two players” format deals the questions by turns on the same device and keeps the score. And “Rules”, among the settings, changes what is taken as fixed here: the tries of each question, whether there are hints, how long the time attack lasts and the lives of the survival.',
+    'Para más reto, elige antes de empezar otro formato: «Examen» (sin correcciones hasta el final, y con nota), «Contrarreloj» (un minuto) o «Supervivencia» (tres vidas). Por defecto hay un intento por pregunta y no hay pistas. También puedes jugar «Contra tu fantasma» al terminar una partida, o «Dos jugadores» para jugar por turnos en el mismo dispositivo. Estos valores se cambian en «Reglas».',
+    'For more of a challenge, choose another format before starting: “Exam” (no marks until the end, and a grade), “Time attack” (one minute) or “Survival” (three lives). By default there is one try per question and no hints. You can also play “Against your ghost” when a game ends, or “Two players” to take turns on one device. These settings are changed in “Rules”.',
   );
 
 /** The menu of hints of the question-by-question games. */
@@ -157,7 +157,7 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
             'Elige cómo quieres la hoja: con un número en cada pieza y una línea para cada nombre, o sin números; y con las soluciones en otra hoja, si las quieres.',
             'Choose how you want the sheet: with a number on each piece and a line for each name, or without numbers; and with the answers on another sheet, if you want them.',
           ),
-          L('Pulsa «Imprimir» y, en el cuadro de tu navegador, elige la impresora, o guardarla como PDF.', 'Press “Print” and, in the box of your browser, choose the printer, or to save it as a PDF.'),
+          L('Pulsa «Imprimir». En el cuadro de impresión del navegador, elige una impresora o guarda la hoja como PDF.', 'Press “Print”. In your browser’s print dialog, choose a printer or save the sheet as a PDF.'),
         ],
         score: L('No es un juego: es el mismo mapa en papel, para clase o para estudiar sin pantalla.', 'It is not a game: it is the same map on paper, for class or to study away from a screen.'),
       };
@@ -237,7 +237,7 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
           ),
           L(
             'La palabra bien escrita se queda fija, y su nombre aparece en el mapa. La que completas mal se queda en rojo hasta que la corriges.',
-            'A word written rightly stays, and its name comes up on the map. One you complete wrongly stays red until you put it right.',
+            'A correctly answered word stays in place, and its name appears on the map. A word you complete incorrectly stays red until you correct it.',
           ),
           L(
             'En el móvil, el mapa y el crucigrama se turnan la pantalla: «Ver el mapa» enseña uno y «Volver al crucigrama», el otro.',
@@ -246,7 +246,7 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
         ],
         score: L(
           'Cuenta «a la primera» la palabra que escribes bien sin pedir letras y sin haberla completado mal antes, y «con ayuda» la que aciertas después de eso; queda «para repasar» la que falta cuando te rindes.',
-          'A word you write rightly without asking for letters and without having completed it wrongly before counts as “first time”, and one you get right after that as “with help”; one that is missing when you give up is left “to review”.',
+          'A word you spell correctly without asking for a letter or having completed it incorrectly before counts as “first time”; one solved after that counts as “with help”. A word left when you give up is “to review”.',
         ),
         aid: L(
           '«Dar una letra» escribe la letra de la casilla en la que estás. «Me rindo» escribe las palabras que faltan, en el crucigrama y en el mapa.',
@@ -396,8 +396,8 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
             'A currency is asked for by its plain name: dollar, franc, peso. Where there are several official languages or two currencies, any of them is right when typed, and none of the others ever comes up among the four options.',
           ),
           L(
-            'Lo que ya dice el nombre del país no se pregunta: el francés de Francia o el boliviano de Bolivia se contestarían solos.',
-            'What the name of the country already says is not asked: the French of France or the boliviano of Bolivia would answer themselves.',
+            'Si el nombre del país ya da la respuesta, no se pregunta: por ejemplo, el francés en Francia o el boliviano en Bolivia.',
+            'A fact is not asked when the country’s name gives it away: French in France, or the boliviano in Bolivia.',
           ),
         ],
         score: `${grades()} ${again()}`,
@@ -412,7 +412,7 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
         steps: [
           L('Aparece una bandera.', 'A flag comes up.'),
           L('Di de qué país es: escribiendo su nombre o eligiendo entre cuatro.', 'Say which country it belongs to: by typing its name or by choosing among four.'),
-          L('Si quieres complicarlo, antes de empezar puedes pedir las banderas sin color o desenfocadas.', 'To make it harder, before starting you can ask for the flags without colour or out of focus.'),
+          L('Para subir la dificultad, antes de empezar puedes pedir las banderas en gris o desenfocadas.', 'To make it harder, you can choose grey or blurred flags before starting.'),
         ],
         score: `${grades()} ${comesBack()} ${L('Las banderas que aprendes se guardan en tu álbum.', 'The flags you learn are kept in your album.')}`,
         aid: `${L('Al escribir, «Una letra» enseña la siguiente letra del nombre.', 'When typing, “A letter” shows the next letter of the name.')} ${moreHints()}`,
@@ -737,14 +737,14 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
     case 'exact':
       return {
         steps: [
-          L('Sale un nombre y lo que se mide de él.', 'A name comes up, and what is measured of it.'),
+          L('El juego nombra una pieza y te pide que estimes uno de sus datos.', 'The game names a piece and asks you to estimate one of its figures.'),
           L(
-            'Escribe la cifra que creas y elige al lado en qué unidad la das. Los decimales, con coma.',
-            'Type the figure you think and choose beside it the unit you give it in. Decimals, with a point.',
+            'Escribe una estimación y elige la unidad en el menú de al lado. Usa coma para los decimales.',
+            'Enter your estimate, then choose its unit from the menu beside it. Use a point for decimals.',
           ),
           L(
-            'Al responder ves la cifra real y en qué tanto por ciento te has quedado corto o largo.',
-            'Once you answer, you see the real figure and by what per cent you fell short or went over.',
+            'Al responder ves la cifra real y el porcentaje en que te has quedado por encima o por debajo.',
+            'The result shows the actual figure and how far your estimate was over or under, as a percentage.',
           ),
         ],
         score: noMap
@@ -760,14 +760,14 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
       return {
         steps: [
           L('Te damos una cifra, sin decir de quién es.', 'You get a figure, without being told whose it is.'),
-          L('Escribe un nombre: el juego te dice si la cifra del tuyo se pasa o se queda corta.', 'Type a name: the game tells you whether the figure of yours is over or under.'),
-          L('Tienes seis intentos para dar con el dueño de la cifra.', 'You have six tries to find whose figure it is.'),
+          L('Escribe un nombre: el juego te dice si su cifra es mayor o menor que la que buscas.', 'Type a name: the game tells you whether its figure is higher or lower than the one you are looking for.'),
+          L('Tienes seis intentos para dar con quién tiene esa cifra.', 'You have six tries to find who has that figure.'),
         ],
         score: L(
-          'Adivinarlo al primer intento cuenta como a la primera; con más intentos, como con ayuda; si se acaban los seis, queda para repasar. Si das con otro que tiene justo esa cifra, también vale.',
-          'Guessing it at the first try counts as first time; with more tries, as with help; if the six run out, it is left to review. Another one that has that very figure is right too.',
+          'Adivinarlo al primer intento cuenta como a la primera; con más intentos, como con ayuda; si se acaban los seis, queda para repasar. También vale otra pieza que tenga exactamente esa cifra.',
+          'Guessing it on the first try counts as “first time”; with more tries, as “with help”; if you use all six tries, it is left to review. Another place with exactly the same figure also counts as correct.',
         ),
-        tip: L('Cada intento parte lo que queda en dos: prueba con uno que caiga por el medio.', 'Each try splits what is left in two: try one that falls about the middle.'),
+        tip: L('Cada intento divide en dos los candidatos que quedan: prueba con uno que esté más o menos en el medio.', 'Each try halves the candidates left: choose one around the middle.'),
       };
     case 'topten':
       return {
@@ -778,7 +778,7 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
           ),
           L(
             'Escribe sus nombres de memoria, en cualquier orden: cada acierto se coloca solo en su puesto.',
-            'Type their names from memory, in any order: each right one goes to its place by itself.',
+            'Type their names from memory, in any order: each correct answer is placed automatically.',
           ),
           L(
             'Un nombre que no está en la lista es un fallo, y el juego te dice en qué puesto queda.',
@@ -786,8 +786,8 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
           ),
         ],
         score: L(
-          'Cuenta cuántos puestos rellenas. Con cinco fallos se acaba la partida. Si varios empatan al final de la lista, vale cualquiera de ellos.',
-          'What counts is how many places you fill. Five misses end the game. Where several tie at the end of the list, any of them will do.',
+          'Cuenta cuántos puestos rellenas. Con cinco fallos se acaba la partida. Si varios empatan en el último puesto, cualquiera vale.',
+          'What counts is how many places you fill. Five misses end the game. If several tie for the last place, any of them counts.',
         ),
         aid: L('«Me rindo» enseña los que faltaban.', '“I give up” shows the ones that were missing.'),
         tip: L(
@@ -844,8 +844,8 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
           L('La partida acaba cuando todas tienen pareja.', 'The game ends when every card has its pair.'),
         ],
         score: L(
-          'Cuenta cuántas parejas juntas sin un intento de más. Es un fallo levantar una carta cuya otra mitad ya había salido y no ir a por ella, o juntarla con una que ya habías visto y no era la suya. Levantar dos cartas nuevas que no casan no es fallo: no hay otra manera de saber qué son. El juego guarda tu partida con menos intentos de cada tamaño.',
-          'What counts is how many pairs you put together without a turn too many. It is a miss to turn a card whose other half had already come up and not go for it, or to put it with one you had already seen that was not its own. Turning two new cards that do not match is not a miss: there is no other way to find out what they are. The game keeps your game with the fewest turns of each size.',
+          'Cuenta las parejas que haces sin un intento de más. Falla quien levanta una carta cuya pareja ya había salido y no va a por ella, o la junta con otra que ya había visto y no era la suya. Levantar dos cartas nuevas que no casan no es fallo. El juego guarda tu mejor partida de cada tamaño, con menos intentos.',
+          'Pairs are counted by how many you make without a turn too many. A miss is turning a card whose other half has already come up without going for it, or putting it with one you had already seen that was not its pair. Turning two new cards that do not match is no miss. The game keeps your best game of each size, with the fewest turns.',
         ),
         tip: L(
           'Si sabes de quién es la bandera, o de qué país es la capital, te basta con recordar dónde está una carta, no dos.',
@@ -856,8 +856,8 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
       return {
         steps: [
           L(
-            'Hay una letra por cada inicial de los países que has elegido, de la A a la Z. De cada letra sale un país y una pista sobre él: su capital, su bandera, sus vecinos, dónde está o en qué es el primero de su letra.',
-            'There is a letter for each initial among the countries you chose, from A to Z. For each letter there is a country and a clue about it: its capital, its flag, its neighbours, where it is or what it is the first of its letter in.',
+            'El juego recorre las iniciales de tus países, de la A a la Z. En cada letra con pista clara sale un país y una pista: su capital, su bandera, sus vecinos, dónde está o si es el más grande o el más poblado de su letra.',
+            'The game goes through the initials of your countries, from A to Z. For each letter with a clear clue, it gives a country and a clue: its capital, flag, neighbours, location, or whether it is the largest or most populous of its letter.',
           ),
           L(
             'Escribe el país. Tienes un intento por letra: si aciertas, pasas a la siguiente; si no, el juego te dice cuál era.',
@@ -881,8 +881,8 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
       return {
         steps: [
           L(
-            'En la mesa hay dieciséis países que van de cuatro en cuatro. Los de cada grupo tienen algo en común que no se dice: una parte del mundo, el mar, un país con el que limitan, una organización o una lengua, el tamaño, la letra de su capital o algo de su nombre (la inicial, la terminación, una palabra).',
-            'There are sixteen countries on the table, and they go four by four. Those of each group have something in common that is not said: a part of the world, the sea, a country they border, an organisation or a language, their size, the letter of their capital or something of their name (how it begins, how it ends, a word in it).',
+            'Hay dieciséis países en la mesa, de cuatro en cuatro. Los de cada grupo comparten algo que no se dice: una parte del mundo, el mar, un país vecino, una organización o una lengua, el tamaño, la letra de su capital o algo de su nombre (la inicial, la terminación o una palabra).',
+            'There are sixteen countries on the table, four by four. Those in each group share something that is not said: a part of the world, the sea, a neighbour, an organisation or a language, their size, the letter of their capital or something in their name (its first letter, its ending or a word in it).',
           ),
           L(
             'Elige cuatro y pulsa «Comprobar». Si son un grupo, sube arriba con lo que tienen en común. Si no, el juego te dice si tres de los cuatro van juntos.',
@@ -895,8 +895,8 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
           L('Al cuarto fallo se acaba la partida, y el juego enseña los grupos que faltaban.', 'The fourth miss ends the game, and the game shows the groups that were left.'),
         ],
         score: L(
-          'Cuenta cada grupo que encuentras sin haber fallado antes y sin pista; el que sale después de un fallo o con su pista cuenta «con ayuda». Cuatro países que tienen en común algo que no es ninguno de los grupos no son un fallo: el juego te dice qué es. Si te quedas sin intentos, los grupos que faltaban cuentan como fallos; si terminas tú antes, no cuentan.',
-          'Each group you find with no miss before it and no hint counts; one found after a miss or with its hint counts as “with help”. Four countries that have in common something that is none of the groups are no miss: the game tells you what it is. If you run out of guesses, the groups that were left count as misses; if you end the game before that, they are not counted.',
+          'Cuenta cada grupo que encuentras sin fallar antes y sin pista; si fallaste antes o usaste la pista, cuenta «con ayuda». Cuatro países con algo en común que no es ninguno de los grupos no son un fallo: el juego te dice qué es. Si te quedas sin intentos, los grupos que faltan cuentan como fallos; si terminas antes, no.',
+          'Each group found with no miss before and no hint counts; one found after a miss or with a hint counts as “with help”. Four countries sharing something that is none of the groups are not a miss: the game tells you what it is. If you run out of tries, the missing groups count as misses; if you finish first, they do not.',
         ),
         aid: L(
           '«Pista» te dice lo que tienen en común los de uno de los grupos que faltan; ese grupo ya no cuenta «a la primera». «Barajar» cambia los países de sitio, que a veces basta para ver un grupo.',

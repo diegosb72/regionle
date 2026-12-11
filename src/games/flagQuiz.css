@@ -34,10 +34,13 @@
 }
 
 /* «Poco a poco»: the pieces over the flag. Each is a hair wider than its cell, so that no line of the flag shows between two. */
+/* The cover is a grid of 4 by 3 pieces: the size of REVEAL in flagGames.ts. */
 .fq-cover {
   position: absolute;
   inset: 0;
   display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
 }
 .fq-cover i {
   background: var(--fq-cover, #23383c);
@@ -62,7 +65,7 @@
 }
 .fq-worth {
   color: var(--ink-2);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   font-variant-numeric: tabular-nums;
 }
 
@@ -74,7 +77,7 @@
 }
 .fq-name small {
   color: var(--ink-3);
-  font: 500 calc(15px * var(--fs)) / 1.3 var(--sans);
+  font: 500 calc(var(--fs-15) * var(--fs)) / 1.3 var(--sans);
 }
 
 .fq-choices {
@@ -95,7 +98,7 @@
 }
 .fq-stray {
   color: var(--ink-2);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 
 /* Four flags to choose from, two by two, each in a box of four by three whatever its shape. */
@@ -163,7 +166,7 @@
   align-items: center;
   gap: 8px;
   min-height: 26px;
-  font-size: calc(14.5px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   font-weight: 600;
   line-height: 1.2;
 }
@@ -181,7 +184,7 @@
   border-radius: 7px;
   background: var(--bg);
   color: var(--ink-3);
-  font: 700 calc(12px * var(--fs)) var(--sans);
+  font: 700 calc(var(--fs-12) * var(--fs)) var(--sans);
 }
 
 /* A picture that did not come: out of sight, and said where the answer would be given, with the way to ask for it again. */
@@ -198,13 +201,13 @@
   border: 1px solid var(--bad);
   border-radius: var(--r-2);
   background: var(--bad-soft);
-  font-size: calc(14.5px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   line-height: 1.35;
 }
 
 .fq-why {
   color: var(--ink-2);
-  font-size: calc(14.5px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   line-height: 1.4;
 }
 .fq-mix {
@@ -229,7 +232,7 @@
 
 /* The result: each flag that was asked, with what it was taken for. */
 .fq-mark {
-  font-size: calc(15px * var(--fs));
+  font-size: calc(var(--fs-15) * var(--fs));
 }
 .fq .results-group .fq-list li {
   display: flex;
@@ -246,7 +249,7 @@
 }
 .fq-row small {
   color: var(--ink-3);
-  font-size: calc(13px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
 }
 .fq-took {
   display: inline-flex;
@@ -270,7 +273,7 @@
   .fq-many .choice {
     min-height: 46px;
     padding: 6px 10px;
-    font-size: calc(15px * var(--fs));
+    font-size: calc(var(--fs-15) * var(--fs));
   }
   .fq-opts {
     gap: 8px;
@@ -297,7 +300,7 @@
 /* «Antes y ahora»: the years the flag flew, under it; and the flag each country flies today, beside its name. */
 .fq-when {
   color: var(--ink-2);
-  font: 600 calc(15px * var(--fs)) / 1.2 var(--sans);
+  font: 600 calc(var(--fs-15) * var(--fs)) / 1.2 var(--sans);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
 }
