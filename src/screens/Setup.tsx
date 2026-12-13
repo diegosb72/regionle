@@ -20,7 +20,8 @@ import type { Section } from '../lib/types';
 
 import { ListBar, ListCard, PhysPicker } from './SetupParts';
 import { SetupOptions } from './SetupOptions';
-import { levelName, useSetupState } from './setupState';
+import { levelName } from './setupConsts';
+import { useSetupState } from './setupState';
 
 export function Setup({ section, world, link }: { section: Section; world: World; link?: MapLink }) {
   const s = useSetupState({ section, world, link });

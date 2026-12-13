@@ -15,7 +15,7 @@ import { nf } from '../lib/text';
 import { areaUnit, distWord } from '../lib/units';
 import type { FactKind } from '../lib/types';
 
-import { COUNTDOWNS } from './setupState';
+import { COUNTDOWNS } from './setupConsts';
 import { figAbout, figLabel } from './setupFigures';
 import type { SetupState } from './setupState';
 
