@@ -46,4 +46,3 @@ export const figAbout = (id: BookFig): string => {
       return L('La altitud del punto más alto del país.', 'The height of the highest point of the country.');
   }
 };
-

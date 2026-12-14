@@ -277,4 +277,3 @@ export function CopyLink({ url, what, more, task }: { url: string; what: string;
     </div>
   );
 }
-
