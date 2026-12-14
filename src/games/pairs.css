@@ -109,6 +109,11 @@
   box-shadow: 0 0 0 1px var(--line);
   object-fit: cover;
 }
+
+/* The Afghan flag is 2:1: it keeps its shape rather than the 4:3 of the others. */
+.pair-img.flag-wide {
+  aspect-ratio: 2 / 1;
+}
 .pair-text {
   /*
    * As large as the card allows, between the size of the table and a little more, and never so large that
