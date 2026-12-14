@@ -39,21 +39,21 @@
 }
 .embed-flags small {
   color: var(--ink-3);
-  font-size: calc(12.5px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
 }
 .embed-box .kicker {
   margin: 0;
 }
 .embed-box h1 {
   margin: 0;
-  font: 620 calc(30px * var(--fs)) / 1.1 var(--serif);
+  font: 620 calc(var(--fs-30) * var(--fs)) / 1.1 var(--serif);
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 .embed-desc {
   margin: 0 0 8px;
   color: var(--ink-2);
-  font-size: calc(15px * var(--fs));
+  font-size: calc(var(--fs-15) * var(--fs));
   line-height: 1.45;
 }
 .embed-foot {
@@ -72,7 +72,7 @@
   max-width: 100%;
   padding: 7px 12px;
   color: var(--ink-2);
-  font-size: calc(12.5px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
   white-space: nowrap;
   text-decoration: none;
 }
@@ -94,7 +94,7 @@
   align-items: center;
   gap: 3px;
   color: var(--ink);
-  font: 620 calc(14px * var(--fs)) / 1 var(--serif);
+  font: 620 calc(var(--fs-14) * var(--fs)) / 1 var(--serif);
 }
 .embed-brand svg {
   color: var(--accent);
@@ -117,6 +117,6 @@
     padding: 20px 18px 22px;
   }
   .embed-box h1 {
-    font-size: calc(25px * var(--fs));
+    font-size: calc(var(--fs-22) * var(--fs));
   }
 }

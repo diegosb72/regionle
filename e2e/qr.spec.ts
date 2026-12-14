@@ -153,7 +153,22 @@ test.describe('the QR code of an address', () => {
     await page.evaluate(() => localStorage.clear());
     await page.goto(said!);
     await page.reload();
-    await expect(page.locator('main#contenido')).toContainText('Examen del jueves');
+    await expect(page.locator('.duel-page h1')).toHaveText('Te han pasado la lista «Examen del jueves»');
+    await expect(page.locator('.duel-what strong')).toHaveText('3 piezas');
+    await page.getByRole('button', { name: 'Guardar y jugar' }).click();
+    await expect(page).toHaveURL(/regiones$/);
+    await expect(page.locator('.listcard h3')).toHaveText('Examen del jueves');
+    await expect(page.locator('.listcard-what')).toContainText('3 piezas');
+    const saved = await page.evaluate(() => (JSON.parse(localStorage.getItem('regionle:v1')!) as { state: { lists: unknown[] } }).state.lists);
+    expect(saved).toHaveLength(1);
+
+    // Opening the same link again offers the saved list instead of adding a duplicate.
+    await page.goto(said!);
+    await expect(page.locator('.duel-rules')).toContainText('Ya la tienes guardada');
+    await page.getByRole('button', { name: 'Jugar con la lista' }).click();
+    await expect(page).toHaveURL(/regiones$/);
+    const stillOne = await page.evaluate(() => (JSON.parse(localStorage.getItem('regionle:v1')!) as { state: { lists: unknown[] } }).state.lists);
+    expect(stillOne).toHaveLength(1);
   });
 
   test('carries the result of the day\'s challenge', async ({ page }) => {

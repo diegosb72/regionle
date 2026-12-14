@@ -49,13 +49,14 @@ export function DailyStatsBlock({ current }: { current?: string }) {
       <h4>{L('Cómo se reparten tus puntos', 'How your points are spread')}</h4>
       <ol className="d-dist">
         {Array.from({ length: BANDS }, (_, i) => BANDS - 1 - i).map((band) => (
-          <li key={band} className={cx(band === mine && 'on')} aria-label={`${bandLabel(band)} ${L('puntos', 'points')}: ${times(s.bands[band])}`}>
-            <span aria-hidden="true">{bandLabel(band)}</span>
+          <li key={band} className={cx(band === mine && 'on')}>
+            <span>{bandLabel(band)}</span>
             <i aria-hidden="true">
               {/* A band with one result among many still shows a sliver; an empty one, nothing. */}
               <i style={{ width: s.bands[band] ? `${Math.max(2, (s.bands[band] / most) * 100)}%` : 0 }} />
             </i>
             <b aria-hidden="true">{nf(s.bands[band])}</b>
+            <small className="sr-only">{`${L('puntos', 'points')}: ${times(s.bands[band])}`}</small>
           </li>
         ))}
       </ol>

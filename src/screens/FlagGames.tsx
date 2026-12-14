@@ -171,8 +171,8 @@ function Chooser({ world, file, same, asked }: { world: World; file: FlagsFile; 
         <h1>{SCREENS[FLAGS_PATH][getLang()].name}</h1>
         <p className="lead">
           {L(
-            'Juega con las de los países, las de sus regiones y sus ciudades, las de países que ya no existen, las de organizaciones y pueblos y las del código de señales: elige con cuáles y a qué.',
-            'Play with those of the countries, of their regions and their cities, of countries that are no more, of organisations and peoples and those of the code of signals: choose which, and what.',
+            'Elige qué banderas usar (países, regiones, ciudades, países que ya no existen, organizaciones, pueblos o el código internacional de señales) y un modo de juego.',
+            'Choose which flags to use (countries, regions, cities, former countries, organisations, peoples or the International Code of Signals) and a game mode.',
           )}{' '}
           <a className="fgm-gallery" href={`#/${FLAGS_PATH}/${flagsRest({ tab: 'countries' })}`}>
             <Images size={15} aria-hidden="true" />

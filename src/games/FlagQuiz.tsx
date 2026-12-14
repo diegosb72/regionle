@@ -20,7 +20,6 @@ import { AnswerInput } from '../components/AnswerInput';
 import type { Near } from '../lib/flagAlike';
 import {
   CLIMB_LIVES,
-  REVEAL,
   REVEAL_PIECES,
   REVEAL_START,
   climbShown,
@@ -444,7 +443,7 @@ function Round({ play, deck, questions, name, world, review, onExit, onSee, onAg
               <div className="fq-flag" style={shape(q.card.ratio)}>
                 <img key={`${q.card.key} ${fetched}`} src={q.card.src} alt="" decoding="async" draggable={false} onError={missing} />
                 {reveal && (
-                  <span className="fq-cover" aria-hidden="true" style={{ gridTemplateColumns: `repeat(${REVEAL.cols}, 1fr)`, gridTemplateRows: `repeat(${REVEAL.rows}, 1fr)` }}>
+                  <span className="fq-cover" aria-hidden="true">
                     {Array.from({ length: REVEAL_PIECES }, (_, i) => (
                       <i key={i} className={off.has(i) ? 'off' : undefined} />
                     ))}

@@ -54,6 +54,7 @@ test.describe('where the games of the flags are chosen', () => {
     await open(page, '/banderas');
     await expect(page).toHaveTitle('Banderas del mundo — Regionle ∞');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Banderas del mundo');
+    await expect(page.locator('.setup-head .lead')).toContainText('Elige qué banderas usar');
     await expect(page.locator('nav.nav a[href="#/banderas"]')).toHaveAttribute('aria-current', 'page');
     await expect(page.getByRole('radiogroup', { name: 'Qué banderas' }).getByRole('radio', { name: 'Países' })).toHaveAttribute('aria-checked', 'true');
     await expect(page.locator('.chip.on')).toHaveText(`Todo el mundo ${STATES.length}`);
@@ -174,6 +175,7 @@ test.describe('where the games of the flags are chosen', () => {
     await expect(panel).toHaveCount(0);
     await page.getByRole('group', { name: 'Idioma' }).getByRole('button', { name: 'EN' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Flags of the world');
+    await expect(page.locator('.setup-head .lead')).toContainText('Choose which flags to use');
     await expect(page.locator('.modes .mode')).toHaveText([/^Whose flag\?/, /^Which flag\?/, /^Pairs/, /^Bit by bit/, /^Odd one out/, /^Climb/, /^Look-alikes/, /^Then and now/, /^Which country\?/]);
     await expect(page.locator('.fgm-set-name')).toHaveText(`Countries of the world · ${STATES.length} flags`);
     await expect(page.locator('.mode-about')).toContainText('Hard. A name comes up with four flags that look alike');

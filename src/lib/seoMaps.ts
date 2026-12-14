@@ -7,7 +7,7 @@
  * Kept apart from `seo.ts`, which travels with the first screen: this is only read where a map is chosen.
  * Plain data and text, read by Node as well: nothing of the browser may be used.
  */
-import { MAP_WORD, SEO_LANGS, mapPageNamed, type MapPage, type SeoLang } from './seo';
+import { MAP_WORD, SEO_LANGS, mapPageNamed, type MapPage, type SeoLang } from './seo.ts';
 
 /** A name as an address carries it: small letters and figures, no accents, and a hyphen for anything else. */
 export function slugOf(name: string): string {

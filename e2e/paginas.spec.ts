@@ -352,6 +352,19 @@ test.describe('what is done with someone else', () => {
     await expect(page.locator('.notfound')).toHaveCount(0);
   });
 
+  test('the help for challenges and custom lists is in English too', async ({ page }) => {
+    await seed(page, { lang: 'en' });
+    await page.goto('./#/duelo');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Challenge anyone you like');
+    await expect(page.locator('.how-steps')).toContainText('Any map of Regions, Countries, Cities or Physical will do');
+    await expect(page.locator('.how-steps')).toContainText('Press “Challenge someone” on the result');
+
+    await page.goto('./#/lista');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Just the pieces you choose');
+    await expect(page.locator('.how-steps')).toContainText('“New list” is at the top, next to “Custom lists”.');
+    await expect(page.locator('.how-steps')).toContainText('Press “Share” to pass it on.');
+  });
+
   test('a link that is broken still says so', async ({ page }) => {
     await seed(page);
     await page.goto('./#/duelo/esto-no-es-un-reto');

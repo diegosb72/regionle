@@ -8,7 +8,7 @@
   display: grid;
   gap: 26px;
   min-width: 0;
-  font-size: calc(15.5px * var(--fs));
+  font-size: calc(var(--fs-15) * var(--fs));
   line-height: 1.55;
 }
 .fp p {
@@ -19,7 +19,7 @@
   padding-bottom: 6px;
   border-bottom: 1px solid var(--ink);
   font-family: var(--serif);
-  font-size: calc(22px * var(--fs));
+  font-size: calc(var(--fs-22) * var(--fs));
   font-weight: 600;
   line-height: 1.2;
 }
@@ -33,14 +33,14 @@
 .fp figcaption {
   margin-top: 6px;
   color: var(--ink-2);
-  font-size: calc(13.5px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
   line-height: 1.4;
 }
 .fp-credit {
   display: block;
   margin-top: 2px;
   color: var(--ink-3);
-  font-size: calc(12px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
 }
 .fp-credit a {
   color: inherit;
@@ -123,19 +123,19 @@
 }
 .fp-official {
   font-family: var(--serif);
-  font-size: calc(22px * var(--fs));
+  font-size: calc(var(--fs-22) * var(--fs));
   font-weight: 600;
   line-height: 1.2;
 }
 .fp-local {
   color: var(--ink-3);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   font-style: italic;
 }
 .fp-about {
   display: grid;
   gap: 10px;
-  font-size: calc(16.5px * var(--fs));
+  font-size: calc(var(--fs-16) * var(--fs));
 }
 
 /*
@@ -147,12 +147,12 @@
   gap: 10px;
 }
 .fp-about.fp-lead {
-  font-size: calc(15.5px * var(--fs));
+  font-size: calc(var(--fs-15) * var(--fs));
 }
 .fp-history {
   display: grid;
   gap: 12px;
-  font-size: calc(15.5px * var(--fs));
+  font-size: calc(var(--fs-15) * var(--fs));
 }
 .fp-flagstatus {
   display: inline-block;
@@ -161,14 +161,14 @@
   border-radius: 5px;
   background: color-mix(in srgb, var(--accent) 13%, var(--card));
   color: var(--accent-ink);
-  font-size: calc(12px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
   font-weight: 700;
   line-height: 1.4;
 }
 .fp-id .fp-flagstatus { margin-top: 5px; }
 .fp-from {
   color: var(--ink-3);
-  font-size: calc(12.5px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
 }
 .fp-from a {
   display: inline-flex;
@@ -199,19 +199,19 @@
 }
 .fp-facts dt {
   color: var(--ink-3);
-  font-size: calc(12.5px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 .fp-facts dd {
   margin: 0;
-  font-size: calc(16px * var(--fs));
+  font-size: calc(var(--fs-16) * var(--fs));
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 .fp-facts dd small {
   color: var(--ink-3);
-  font-size: calc(12.5px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
   font-weight: 400;
 }
 /* Beside the figures: where the country is, and its coat of arms under that. */
@@ -300,7 +300,7 @@
   border-radius: 999px;
   background: var(--card);
   color: var(--ink);
-  font-size: calc(13.5px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
   font-weight: 500;
   text-decoration: none;
 }
@@ -340,7 +340,7 @@
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
 }
 .fp-flag-facts dd {
-  font-size: calc(14.5px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .fp-parts {
   display: grid;
@@ -357,12 +357,12 @@
 .fp-parts dt {
   margin-bottom: 4px;
   font-family: var(--serif);
-  font-size: calc(17px * var(--fs));
+  font-size: calc(var(--fs-16) * var(--fs));
   font-weight: 600;
 }
 .fp-parts dd {
   margin: 0;
-  font-size: calc(14.5px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 
 /* Its flags through time: a line down the side, a flag at each stop. */
@@ -417,7 +417,7 @@
 }
 .fp-time-text > .fp-credit,
 .fp-flown .fp-credit {
-  font-size: calc(11px * var(--fs));
+  font-size: calc(var(--fs-11) * var(--fs));
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -432,7 +432,7 @@
 }
 .fp-when {
   color: var(--accent-ink);
-  font-size: calc(12.5px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -440,12 +440,12 @@
 .fp-times h4 {
   margin: 0;
   font-family: var(--serif);
-  font-size: calc(18px * var(--fs));
+  font-size: calc(var(--fs-18) * var(--fs));
   font-weight: 600;
   line-height: 1.25;
 }
 .fp-time-text > p:last-of-type {
-  font-size: calc(14.5px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .fp-time-pic {
   min-width: 0;
@@ -502,7 +502,7 @@
 .fp-links .btn {
   min-height: 40px;
   padding: 7px 14px;
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 
 /* Where to read about the flag, separately from any summary written for the game. */
@@ -510,7 +510,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: calc(14.5px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 
 /*
@@ -542,7 +542,7 @@
 }
 .fp-flown .fp-when {
   color: var(--ink-2);
-  font-size: calc(13px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
@@ -556,13 +556,13 @@
   border-inline-start: 3px solid var(--accent);
   color: var(--ink-2);
   background: color-mix(in srgb, var(--accent) 8%, var(--card));
-  font-size: calc(13px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
   line-height: 1.45;
 }
 .fp-note {
   margin-top: 12px !important;
   color: var(--ink-3);
-  font-size: calc(13px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
 }
 .fp-note a {
   color: inherit;
@@ -580,7 +580,7 @@
   padding-top: 14px;
   border-top: 1px solid var(--line);
   color: var(--ink-3);
-  font-size: calc(13px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
   line-height: 1.45;
 }
 .fp-foot-links {
@@ -592,7 +592,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 
 @media (max-width: 760px) {

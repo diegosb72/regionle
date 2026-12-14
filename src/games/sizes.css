@@ -43,7 +43,7 @@
 }
 .sizes-bar text {
   fill: var(--ink-2);
-  font-size: calc(9.5px * var(--fs));
+  font-size: calc(var(--fs-11) * var(--fs));
   font-variant-numeric: tabular-nums;
   text-anchor: middle;
 }
@@ -52,7 +52,7 @@
   gap: 4px;
   margin: 0;
   padding: 0;
-  font-size: calc(14.5px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   list-style: none;
 }
 .sizes-list li {
@@ -83,13 +83,13 @@
 .sizes-line {
   margin: 0;
   color: var(--ink);
-  font-size: calc(15px * var(--fs));
+  font-size: calc(var(--fs-15) * var(--fs));
   font-weight: 600;
 }
 .sizes-ask {
   margin: 0;
   color: var(--ink-2);
-  font-size: calc(14.5px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .sizes .btn {
   justify-self: start;

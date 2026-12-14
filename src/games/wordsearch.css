@@ -11,12 +11,12 @@
 }
 .ws-count {
   color: var(--ink-2);
-  font-size: calc(14.5px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   font-variant-numeric: tabular-nums;
 }
 .ws-count b {
   color: var(--ink);
-  font-size: calc(17px * var(--fs));
+  font-size: calc(var(--fs-16) * var(--fs));
 }
 
 /*
@@ -149,7 +149,7 @@
 .ws-spell {
   color: var(--ink);
   font-weight: 650;
-  font-size: calc(17px * var(--fs));
+  font-size: calc(var(--fs-16) * var(--fs));
   letter-spacing: 0.16em;
   overflow-wrap: anywhere;
 }
@@ -170,7 +170,7 @@
   border: 1px solid var(--line-2);
   border-radius: 999px;
   color: var(--ink);
-  font-size: calc(13.5px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
   line-height: 1.3;
 }
 .ws-name svg {

@@ -7,7 +7,7 @@
 }
 .pic-note {
   color: var(--ink-3);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .pic-note:empty {
   display: none;

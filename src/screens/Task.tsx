@@ -88,8 +88,8 @@ function TaskHow() {
         <li>
           <b>{L('Elige el mapa, el juego y sus reglas.', 'Choose the map, the game and its rules.')}</b>{' '}
           {L(
-            `Sirven los juegos de preguntas (${modes}), a su aire, contrarreloj, en supervivencia o como examen; y también con una lista tuya.`,
-            `The question games will do (${modes}), at ease, against the clock, as a survival or as an exam; and with a list of yours too.`,
+            `Puedes elegir un juego de preguntas (${modes}) y uno de los cuatro formatos: normal, contrarreloj, supervivencia o examen; también puedes usar una lista tuya.`,
+            `Choose one of these question games (${modes}) and one of the four formats: normal play, time attack, survival or exam. You can use a custom list too.`,
           )}
         </li>
         <li>

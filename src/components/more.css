@@ -43,13 +43,13 @@
 .more-text {
   max-width: 62ch;
   color: var(--ink-2);
-  font-size: calc(15px * var(--fs));
+  font-size: calc(var(--fs-15) * var(--fs));
   line-height: 1.5;
 }
 .more-score {
   margin-right: 4px;
   color: var(--accent-ink);
-  font: 620 calc(22px * var(--fs)) / 1 var(--serif);
+  font: 620 calc(var(--fs-22) * var(--fs)) / 1 var(--serif);
   font-variant-numeric: tabular-nums;
 }
 .more-go {
@@ -61,7 +61,7 @@
 }
 .more-meta {
   color: var(--ink-3);
-  font-size: calc(13.5px * var(--fs));
+  font-size: calc(var(--fs-13) * var(--fs));
 }
 .more-chips {
   display: flex;
@@ -82,7 +82,7 @@
   /* On a narrow screen a long name goes on to a second line, and the score under it, rather than being cut. */
   border-radius: 19px;
   color: var(--ink);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
   font-weight: 600;
   text-align: left;
   white-space: normal;

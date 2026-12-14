@@ -71,7 +71,7 @@
    * The size of the table, and never so large that the widest piece of the name that cannot be cut (--w,
    * measured in letters of its own size) does not fit in one line with a little to spare.
    */
-  font-size: min(calc(15px * var(--fs)), calc(96cqi / var(--w)));
+  font-size: min(calc(var(--fs-15) * var(--fs)), calc(96cqi / var(--w)));
   font-weight: 600;
   line-height: 1.15;
   overflow-wrap: anywhere;
@@ -115,18 +115,18 @@
   border-style: dashed;
 }
 .conn-group b {
-  font: 700 calc(12.5px * var(--fs)) / 1.25 var(--sans);
+  font: 700 calc(var(--fs-12) * var(--fs)) / 1.25 var(--sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .conn-group span {
-  font-size: calc(15px * var(--fs));
+  font-size: calc(var(--fs-15) * var(--fs));
   line-height: 1.3;
   text-wrap: balance;
 }
 .conn-group small {
   color: var(--ink-2);
-  font-size: calc(12.5px * var(--fs));
+  font-size: calc(var(--fs-12) * var(--fs));
 }
 /* What has been told for the asking: a group still to be found, by what it has in common. */
 .conn-told {
@@ -136,7 +136,7 @@
   padding: 0;
   list-style: none;
   color: var(--ink-2);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(var(--fs-14) * var(--fs));
 }
 .conn-told li {
   display: flex;

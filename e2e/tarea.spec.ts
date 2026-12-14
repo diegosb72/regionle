@@ -206,10 +206,19 @@ test.describe('where a game is set up', () => {
     await expect(page.locator('.duel-page h1')).toHaveText('Pon una tarea de mapas');
     await expect(page.locator('.how-steps > li')).toHaveCount(4);
     await expect(page.locator('.how-steps')).toContainText('Pulsa «Poner de tarea»');
+    await expect(page.locator('.how-steps')).toContainText('uno de los cuatro formatos: normal, contrarreloj, supervivencia o examen');
     await expect(page.locator('.duel-rules')).toContainText('no es a prueba de trampas');
     await expect(page).toHaveTitle(/Tareas con justificante/);
     await page.getByRole('link', { name: 'Elegir a qué jugar' }).click();
     await expect(page).toHaveURL(/#\/regiones$/);
+  });
+
+  test('explains the same four homework formats in English', async ({ page }) => {
+    await seed(page, { lang: 'en' });
+    await open(page, '/tarea');
+    await expect(page.locator('.duel-page h1')).toHaveText('Set map homework');
+    await expect(page.locator('.how-steps')).toContainText('one of the four formats: normal play, time attack, survival or exam');
+    await expect(page.locator('.how-steps')).toContainText('You can use a custom list too.');
   });
 });
 

@@ -129,47 +129,47 @@ export function About() {
           <div>
             <dt>{L('Este juego', 'This game')}</dt>
             <dd>
-              {L('Código libre:', 'Free software:')} <Out href={`${REPO}/blob/main/LICENSE`}>{L('licencia MIT', 'MIT licence')}</Out> ·{' '}
+              {L('Código libre:', 'Free software:')} <Out href={`${REPO}/blob/main/LICENSE`}><span className="about-lic">{L('licencia MIT', 'MIT licence')}</span></Out> ·{' '}
               {L('los datos de los mapas siguen las condiciones de sus fuentes, que son estas', 'the data of the maps keep the terms of their sources, which are these')}
             </dd>
           </div>
           <div>
             <dt>{L('Mapas, ciudades y geografía física', 'Maps, cities and physical geography')}</dt>
             <dd>
-              <Out href="https://www.naturalearthdata.com/">Natural Earth</Out> · {L('dominio público', 'public domain')}
+              <Out href="https://www.naturalearthdata.com/">Natural Earth</Out> · <span className="about-lic">{L('dominio público', 'public domain')}</span>
             </dd>
           </div>
           <div>
             <dt>{L('Ríos, embalses y relieve de España', 'Rivers, reservoirs and relief of Spain')}</dt>
             <dd>
-              {L('Obra derivada de CartoBase ANE:', 'Derived from CartoBase ANE:')} <Out href="https://www.ign.es/web/ane-area-ane">Atlas Nacional de España (ANE)</Out> · CC BY 4.0 ign.es ·{' '}
+              {L('Obra derivada de CartoBase ANE:', 'Derived from CartoBase ANE:')} <Out href="https://www.ign.es/web/ane-area-ane">Atlas Nacional de España (ANE)</Out> · <span className="about-lic">CC BY 4.0</span> ign.es ·{' '}
               {L('a través de', 'through')} <Out href="https://github.com/rOpenSpain/mapSpain/tree/sianedata">rOpenSpain/mapSpain</Out>
             </dd>
           </div>
           <div>
             <dt>{L('Superficie de continentes y océanos, los mares de cada océano y siete cifras de cada país', 'Surface of continents and oceans, the seas of each ocean and seven figures of each country')}</dt>
             <dd>
-              <Out href="https://www.cia.gov/the-world-factbook/">The World Factbook</Out> · {L('dominio público', 'public domain')} · {L('a través de', 'through')}{' '}
+              <Out href="https://www.cia.gov/the-world-factbook/">The World Factbook</Out> · <span className="about-lic">{L('dominio público', 'public domain')}</span> · {L('a través de', 'through')}{' '}
               <Out href="https://github.com/factbook/factbook.json">factbook/factbook.json</Out>
             </dd>
           </div>
           <div>
             <dt>{L('Población', 'Population')}</dt>
             <dd>
-              {L('Banco Mundial, a través de', 'World Bank, through')} <Out href="https://github.com/datasets/population">datasets/population</Out> · ODC-PDDL
+              {L('Banco Mundial, a través de', 'World Bank, through')} <Out href="https://github.com/datasets/population">datasets/population</Out> · <span className="about-lic">ODC-PDDL</span>
             </dd>
           </div>
           <div>
             <dt>{L('Capitales, superficies, dominios de internet y prefijos telefónicos de los países', 'Capitals, areas, internet domains and dialling codes of the countries')}</dt>
             <dd>
-              <Out href="https://www.geonames.org/">GeoNames</Out> · CC BY 4.0
+              <Out href="https://www.geonames.org/">GeoNames</Out> · <span className="about-lic">CC BY 4.0</span>
             </dd>
           </div>
           <div>
             <dt>{L('Monedas e idiomas oficiales de cada país, y sus nombres', 'Currencies and official languages of each country, and their names')}</dt>
             <dd>
               <Out href="https://cldr.unicode.org/">Unicode CLDR</Out> · © Unicode, Inc. ·{' '}
-              <Out href={`${REPO}/blob/main/scripts/data/static/UNICODE-LICENSE.txt`}>Unicode License v3</Out> · {L('a través de', 'through')}{' '}
+              <Out href={`${REPO}/blob/main/scripts/data/static/UNICODE-LICENSE.txt`}><span className="about-lic">Unicode License v3</span></Out> · {L('a través de', 'through')}{' '}
               <Out href="https://github.com/unicode-org/cldr-json">unicode-org/cldr-json</Out>
             </dd>
           </div>
@@ -184,15 +184,15 @@ export function About() {
           <div>
             <dt>{L('Banderas de los países', 'Flags of the countries')}</dt>
             <dd>
-              <Out href="https://github.com/lipis/flag-icons">flag-icons</Out> · MIT;{' '}
+              <Out href="https://github.com/lipis/flag-icons">flag-icons</Out> · <span className="about-lic">MIT</span>;{' '}
               {L('excepto Afganistán: dibujo de Lexicon en', 'except Afghanistan: drawing by Lexicon on')}{' '}
-              <Out href="https://commons.wikimedia.org/wiki/File:Flag_of_the_Taliban.svg">Wikimedia Commons</Out> · {L('dominio público', 'public domain')}
+              <Out href="https://commons.wikimedia.org/wiki/File:Flag_of_the_Taliban.svg">Wikimedia Commons</Out> · <span className="about-lic">{L('dominio público', 'public domain')}</span>
             </dd>
           </div>
           <div>
             <dt>{L('Las demás banderas: regiones, ciudades, históricas, organizaciones, pueblos y señales', 'The other flags: regions, cities, historical, organisations, peoples and signals')}</dt>
             <dd>
-              {L('Cuál es la de cada cosa, de', 'Which one each thing has, from')} <Out href="https://www.wikidata.org/">Wikidata</Out> (CC0){' '}
+              {L('Cuál es la de cada cosa, de', 'Which one each thing has, from')} <Out href="https://www.wikidata.org/">Wikidata</Out> (<span className="about-lic">CC0</span>){' '}
               {L('y, donde no la dice, de la ficha de', 'and, where it does not say, from the box of facts of')} <Out href="https://www.wikipedia.org/">Wikipedia</Out>;{' '}
               {L('los archivos, de', 'the files, from')} <Out href="https://commons.wikimedia.org/">Wikimedia Commons</Out>
               {L(
@@ -206,10 +206,10 @@ export function About() {
             <dt>{L('Fichas de los países', 'Sheets of the countries')}</dt>
             <dd>
               {L('El nombre oficial, el lema, el himno y los datos de la bandera, de', 'The official name, the motto, the anthem and the facts of the flag, from')}{' '}
-              <Out href="https://www.wikidata.org/">Wikidata</Out> (CC0) {L('y de las fichas de', 'and from the boxes of facts of')} <Out href="https://www.wikipedia.org/">Wikipedia</Out> (CC BY-SA 4.0),{' '}
+              <Out href="https://www.wikidata.org/">Wikidata</Out> (<span className="about-lic">CC0</span>) {L('y de las fichas de', 'and from the boxes of facts of')} <Out href="https://www.wikipedia.org/">Wikipedia</Out> (<span className="about-lic">CC BY-SA 4.0</span>),{' '}
               {L('revisados y corregidos a mano; el texto, el comienzo de los artículos de', 'reviewed and corrected by hand; the text, the opening of the articles of')}{' '}
               <Out href="https://www.wikipedia.org/">Wikipedia</Out>
-              {L(', abreviado', ', abridged')} (<Out href={L('https://creativecommons.org/licenses/by-sa/4.0/deed.es', 'https://creativecommons.org/licenses/by-sa/4.0/')}>CC BY-SA 4.0</Out>
+              {L(', abreviado', ', abridged')} (<Out href={L('https://creativecommons.org/licenses/by-sa/4.0/deed.es', 'https://creativecommons.org/licenses/by-sa/4.0/')}><span className="about-lic">CC BY-SA 4.0</span></Out>
               {L('); las fotografías y los escudos, de', '); the photographs and the coats of arms, from')} <Out href="https://commons.wikimedia.org/">Wikimedia Commons</Out>
               {L(', cada uno con su autor y su licencia al pie.', ', each with its author and its licence under it.')}
             </dd>
@@ -217,24 +217,24 @@ export function About() {
           <div>
             <dt>{L('Resúmenes y fotos de la ficha', 'Summaries and pictures of the card')}</dt>
             <dd>
-              <Out href="https://www.wikipedia.org/">Wikipedia</Out> {L('y', 'and')} <Out href="https://www.wikidata.org/">Wikidata</Out> · {L('textos', 'texts')} CC BY-SA 4.0
+              <Out href="https://www.wikipedia.org/">Wikipedia</Out> {L('y', 'and')} <Out href="https://www.wikidata.org/">Wikidata</Out> · {L('textos', 'texts')} <span className="about-lic">CC BY-SA 4.0</span>
             </dd>
           </div>
           <div>
             <dt>{L('Tipografías', 'Typefaces')}</dt>
             <dd>
-              Fraunces {L('y', 'and')} DM Sans · SIL Open Font License 1.1 · <Out href="https://fontsource.org/">Fontsource</Out>
+              Fraunces {L('y', 'and')} DM Sans · <span className="about-lic">SIL Open Font License 1.1</span> · <Out href="https://fontsource.org/">Fontsource</Out>
             </dd>
           </div>
           <div>
             <dt>{L('Iconos', 'Icons')}</dt>
             <dd>
-              <Out href="https://lucide.dev/">Lucide</Out> · ISC
+              <Out href="https://lucide.dev/">Lucide</Out> · <span className="about-lic">ISC</span>
             </dd>
           </div>
           <div>
             <dt>{L('Programa', 'Software')}</dt>
-            <dd>React, Zustand · MIT · D3, TopoJSON · ISC</dd>
+            <dd>React, Zustand · <span className="about-lic">MIT</span> · D3, TopoJSON · <span className="about-lic">ISC</span></dd>
           </div>
         </dl>
         <p className="tip-line">
