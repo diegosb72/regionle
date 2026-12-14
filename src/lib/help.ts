@@ -48,8 +48,8 @@ const formats = (): string =>
 /** The menu of hints of the question-by-question games. */
 const moreHints = (): string =>
   L(
-    '«Otra pista» abre un menú con lo que el juego sabe de la pieza —su tamaño, hacia dónde cae, con qué limita, su capital…— y eliges tú cuál quieres. Con cualquiera, la respuesta cuenta como dada con ayuda.',
-    '“Another hint” opens a menu with what the game knows of the piece — its size, where it lies, what it borders, its capital… — and you choose which you want. With any of them, the answer counts as given with help.',
+    '«Otra pista» abre un menú con lo que el juego sabe de la pieza (su tamaño, hacia dónde cae, con qué limita, su capital…) y eliges tú cuál quieres. Con cualquiera, la respuesta cuenta como dada con ayuda.',
+    '“Another hint” opens a menu with what the game knows of the piece (its size, where it lies, what it borders, its capital…) and you choose which you want. With any of them, the answer counts as given with help.',
   );
 
 /** How what is typed is read. */
@@ -76,12 +76,12 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
           L('Toca cualquier pieza del mapa, o búscala por su nombre en la lista, para abrir su ficha.', 'Tap any piece of the map, or look it up by name in the list, to open its card.'),
           countries
             ? L(
-                'La ficha reúne lo que el juego sabe de él —sus nombres, su capital, su tamaño, su moneda, su idioma oficial, su dominio de internet, su prefijo, con qué limita— y enlaces para aprender más. También puedes dejarle un apunte tuyo.',
-                'The card gathers what the game knows of it — its names, its capital, its size, its currency, its official language, its internet domain, its dialling code, what it borders — and links to learn more. You can leave a note of your own on it too.',
+                'La ficha reúne lo que el juego sabe de él (sus nombres, su capital, su tamaño, su moneda, su idioma oficial, su dominio de internet, su prefijo, con qué limita) y enlaces para aprender más. También puedes dejarle un apunte tuyo.',
+                'The card gathers what the game knows of it (its names, its capital, its size, its currency, its official language, its internet domain, its dialling code, what it borders) and links to learn more. You can leave a note of your own on it too.',
               )
             : L(
-                'La ficha reúne lo que el juego sabe de ella —sus nombres, su capital, su tamaño, con qué limita— y enlaces para aprender más. También puedes dejarle un apunte tuyo.',
-                'The card gathers what the game knows of it — its names, its capital, its size, what it borders — and links to learn more. You can leave a note of your own on it too.',
+                'La ficha reúne lo que el juego sabe de ella (sus nombres, su capital, su tamaño, con qué limita) y enlaces para aprender más. También puedes dejarle un apunte tuyo.',
+                'The card gathers what the game knows of it (its names, its capital, its size, what it borders) and links to learn more. You can leave a note of your own on it too.',
               ),
           // A map of countries or of regions can be painted too: its two tools to measure are told in one step, to leave room.
           ...(section === 'countries' || section === 'regions'
@@ -291,8 +291,8 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
         steps: [
           countries
             ? L(
-                'Aparece un nombre —o una capital, una bandera, un dominio de internet o un prefijo telefónico, si lo eliges así antes de empezar—: busca el país en el mapa y haz clic encima. Con el dominio y el prefijo no salen los países que lo comparten con otro del mapa.',
-                'A name comes up — or a capital, a flag, an internet domain or a dialling code, if you choose so before starting: find the country on the map and click it. With the domain and the dialling code, the countries that share theirs with another on the map do not come up.',
+                'Aparece un nombre (o una capital, una bandera, un dominio de internet o un prefijo telefónico, si lo eliges así antes de empezar): busca el país en el mapa y haz clic encima. Con el dominio y el prefijo no salen los países que lo comparten con otro del mapa.',
+                'A name comes up (or a capital, a flag, an internet domain or a dialling code, if you choose so before starting): find the country on the map and click it. With the domain and the dialling code, the countries that share theirs with another on the map do not come up.',
               )
             : L('Aparece un nombre: búscalo en el mapa y haz clic encima.', 'A name comes up: find it on the map and click it.'),
           L('Tienes tres intentos. Tras el tercer fallo, la respuesta parpadea en el mapa: haz clic en ella para seguir.', 'You have three tries. After the third miss, the answer blinks on the map: click it to go on.'),
@@ -388,8 +388,8 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
         steps: [
           L('Aparece el nombre de un país, que además se ilumina en el mapa.', 'The name of a country comes up, and the country lights up on the map.'),
           L(
-            'Di el dato que se pide de él —su moneda, su idioma oficial, su dominio de internet o su prefijo telefónico, según lo que elijas antes de empezar—: escribiéndolo o eligiendo entre cuatro.',
-            'Give the fact asked of it — its currency, its official language, its internet domain or its dialling code, as you choose before starting — by typing it or by choosing among four.',
+            'Di el dato que se pide de él (su moneda, su idioma oficial, su dominio de internet o su prefijo telefónico, según lo que elijas antes de empezar): escribiéndolo o eligiendo entre cuatro.',
+            'Give the fact asked of it (its currency, its official language, its internet domain or its dialling code, as you choose before starting) by typing it or by choosing among four.',
           ),
           L(
             'La moneda se pide por su nombre a secas: dólar, franco, peso. Donde hay varios idiomas oficiales o dos monedas, escribiendo vale cualquiera, y entre las cuatro opciones nunca sale otro de los suyos.',
@@ -423,8 +423,8 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
         steps: [
           L('Aparece una pieza: una provincia, un departamento, una ciudad.', 'A piece comes up: a province, a department, a city.'),
           L(
-            'Di a qué grupo pertenece —su comunidad, su región, su país—, eligiendo entre cuatro opciones o escribiendo el nombre.',
-            'Say which group it belongs to — its community, its region, its country — by choosing among four options or by typing the name.',
+            'Di a qué grupo pertenece (su comunidad, su región, su país), eligiendo entre cuatro opciones o escribiendo el nombre.',
+            'Say which group it belongs to (its community, its region, its country) by choosing among four options or by typing the name.',
           ),
         ],
         score: `${grades()} ${again()}`,
@@ -472,8 +472,8 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
             'As in “Place it blind”, the map does not show what you are looking for: click where you think it is.',
           ),
           L(
-            'Si no aciertas, el juego te dice cómo vas —de «Helado» a «¡Te quemas!»— y si estás más cerca o más lejos que antes.',
-            'If you miss, the game tells you how you are doing — from “Freezing” to “Burning!” — and whether you are closer or further than before.',
+            'Si no aciertas, el juego te dice cómo vas (de «Helado» a «¡Te quemas!») y si estás más cerca o más lejos que antes.',
+            'If you miss, the game tells you how you are doing (from “Freezing” to “Burning!”) and whether you are closer or further than before.',
           ),
           L('Tienes seis clics para cada cosa.', 'You have six clicks for each thing.'),
         ],

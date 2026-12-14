@@ -331,8 +331,8 @@ function modesOf(section: Section): ModeDef[] {
         puzzle,
         group(
           L(
-            'Te damos un grupo —las provincias de una comunidad, las regiones de un país, lo que limita con una pieza— y marcas en el mapa todas las que son de él, y ninguna más.',
-            'You get a group — the provinces of a community, the regions of a country, what borders a piece — and mark on the map every piece that is in it, and none besides.',
+            'Te damos un grupo (las provincias de una comunidad, las regiones de un país, lo que limita con una pieza) y marcas en el mapa todas las que son de él, y ninguna más.',
+            'You get a group (the provinces of a community, the regions of a country, what borders a piece) and mark on the map every piece that is in it, and none besides.',
           ),
         ),
         mixShapes,
@@ -391,8 +391,8 @@ function modesOf(section: Section): ModeDef[] {
         puzzle,
         group(
           L(
-            'Te damos un grupo —la Unión Europea, los países sin mar, una parte del continente, los vecinos de un país— y marcas en el mapa todos los que son de él, y ninguno más.',
-            'You get a group — the European Union, the landlocked countries, a part of the continent, the neighbours of a country — and mark on the map every country that is in it, and none besides.',
+            'Te damos un grupo (la Unión Europea, los países sin mar, una parte del continente, los vecinos de un país) y marcas en el mapa todos los que son de él, y ninguno más.',
+            'You get a group (the European Union, the landlocked countries, a part of the continent, the neighbours of a country) and mark on the map every country that is in it, and none besides.',
           ),
         ),
         mix(
@@ -524,8 +524,8 @@ function modesOf(section: Section): ModeDef[] {
           id: 'oddone',
           name: L('El intruso', 'Odd one out'),
           desc: L(
-            'Cuatro países y una pregunta: tres tienen algo en común —el continente, el mar, un vecino, el tamaño— y uno no. ¿Cuál?',
-            'Four countries and one question: three share something — a continent, a sea, a neighbour or their size — and one does not. Which one is it?',
+            'Cuatro países y una pregunta: tres tienen algo en común (el continente, el mar, un vecino, el tamaño) y uno no. ¿Cuál?',
+            'Four countries and one question: three share something (a continent, a sea, a neighbour or their size) and one does not. Which one is it?',
           ),
           icon: Grid2x2X,
           level: 2,
@@ -546,8 +546,8 @@ function modesOf(section: Section): ModeDef[] {
           id: 'alphabet',
           name: L('Alfabeto', 'Alphabet'),
           desc: L(
-            'De la A a la Z, un país por letra: te damos una pista —su capital, su bandera, sus vecinos, dónde cae— y escribes el que empieza por esa letra.',
-            'From A to Z, a country for each letter: you get a clue — its capital, its flag, its neighbours, where it lies — and type the one that begins with that letter.',
+            'De la A a la Z, un país por letra: te damos una pista (su capital, su bandera, sus vecinos, dónde cae) y escribes el que empieza por esa letra.',
+            'From A to Z, a country for each letter: you get a clue (its capital, its flag, its neighbours, where it lies) and type the one that begins with that letter.',
           ),
           icon: ArrowDownAZ,
           level: 2,
@@ -557,8 +557,8 @@ function modesOf(section: Section): ModeDef[] {
           id: 'connect',
           name: L('Conexiones', 'Connections'),
           desc: L(
-            'Dieciséis países que van de cuatro en cuatro: descubre qué tienen en común los de cada grupo —una región, el mar, un vecino, una organización, la capital, el nombre— antes de fallar cuatro veces.',
-            'Sixteen countries that go four by four: find what those of each group have in common — a region, the sea, a neighbour, an organisation, the capital, the name — before you miss four times.',
+            'Dieciséis países que van de cuatro en cuatro: descubre qué tienen en común los de cada grupo (una región, el mar, un vecino, una organización, la capital, el nombre) antes de fallar cuatro veces.',
+            'Sixteen countries that go four by four: find what those of each group have in common (a region, the sea, a neighbour, an organisation, the capital, the name) before you miss four times.',
           ),
           icon: LayoutGrid,
           level: 3,
