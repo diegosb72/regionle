@@ -57,7 +57,7 @@ describe('the palettes of the map', () => {
   });
 
   it('has its colours in the stylesheet, light and dark, and a sample for the settings', () => {
-    const css = fs.readFileSync(path.join(process.cwd(), 'src/styles.css'), 'utf8');
+    const css = fs.readdirSync(path.join(process.cwd(), 'src/styles')).sort().map((f) => fs.readFileSync(path.join(process.cwd(), 'src/styles', f), 'utf8')).join('\n');
     for (const p of PALETTES) {
       expect(css).toContain(`.pal-${p} {`);
       expect(css).toContain(`:root[data-theme='dark'] .pal-${p} {`);

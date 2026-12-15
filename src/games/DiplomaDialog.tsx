@@ -56,7 +56,7 @@ export function DiplomaDialog({ game, deck, count, ms, onClose }: { game: GameCo
   // The name the browser offers for the PDF.
   useEffect(() => {
     const before = document.title;
-    document.title = `${text.heading} — ${text.where}`;
+    document.title = `${text.heading} · ${text.where}`;
     return () => {
       document.title = before;
     };

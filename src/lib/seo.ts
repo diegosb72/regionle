@@ -55,9 +55,9 @@ export const SITE_NAME = 'Regionle ∞';
 
 export const SEO: Record<SeoLang, SeoText> = {
   es: {
-    title: 'Regionle ∞ — Aprende las regiones del mundo',
+    title: 'Regionle ∞ · Aprende las regiones del mundo',
     description: 'Regionle ∞: juego de geografía sin límites para aprender los países del mundo y sus regiones, capitales, banderas, ciudades, ríos, mares y montañas.',
-    cardTitle: 'Regionle ∞ — El mapa del mundo, pieza a pieza',
+    cardTitle: 'Regionle ∞ · El mapa del mundo, pieza a pieza',
     imageAlt: 'Regionle ∞: el mapa del mundo, pieza a pieza. Un mapamundi con algunos países coloreados.',
     locale: 'es_ES',
     genre: ['Geografía', 'Educación'],
@@ -65,9 +65,9 @@ export const SEO: Record<SeoLang, SeoText> = {
     needsScripts: 'Es una pantalla de Regionle ∞, que necesita JavaScript para funcionar.',
   },
   en: {
-    title: 'Regionle ∞ — Learn the regions of the world',
+    title: 'Regionle ∞ · Learn the regions of the world',
     description: 'Regionle ∞: a geography game with no limits to learn the countries of the world and their regions, capitals, flags, cities, rivers, seas and mountains.',
-    cardTitle: 'Regionle ∞ — The map of the world, piece by piece',
+    cardTitle: 'Regionle ∞ · The map of the world, piece by piece',
     imageAlt: 'Regionle ∞: the map of the world, piece by piece. A world map with some countries coloured in.',
     locale: 'en_GB',
     genre: ['Geography', 'Education'],
@@ -224,7 +224,7 @@ export const SOCIAL_SIZE: readonly [number, number] = [1200, 630];
 
 /** Title of a screen other than the first: its name, then that of the game. */
 export function pageTitle(name: string): string {
-  return `${name} — ${SITE_NAME}`;
+  return `${name} · ${SITE_NAME}`;
 }
 
 /** The language a page is written in before the game starts: the first page is written in Spanish. */

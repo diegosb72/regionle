@@ -10,7 +10,7 @@ const ROOT = process.cwd();
 const read = (file: string) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 /** Every stylesheet of the game, by its path. */
 const sheets = (dir = 'src'): string[] => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? sheets(`${dir}/${e.name}`) : e.name.endsWith('.css') ? [`${dir}/${e.name}`] : []));
-const css = read('src/styles.css');
+const css = fs.readdirSync(path.join(ROOT, 'src/styles')).sort().map((f) => read(`src/styles/${f}`)).join('\n');
 /** The colours a block of the stylesheet sets, by the name of each. */
 function block(selector: string): Record<string, string> {
   const at = css.indexOf(`\n${selector} {`);

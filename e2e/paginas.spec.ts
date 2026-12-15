@@ -38,10 +38,10 @@ test.describe('the page of each screen', () => {
     for (const [file, lang, name] of PAGES) {
       const html = await (await request.get(`./${file}`)).text();
       expect(html, file).toContain(`<html lang="${lang}">`);
-      expect(html, file).toContain(`<title>${name} — Regionle ∞</title>`);
+      expect(html, file).toContain(`<title>${name} · Regionle ∞</title>`);
       expect(html, file).toMatch(new RegExp(`<link rel="canonical" href="https://[^"]+/${file.replace('.', '\\.')}" />`));
       expect(html.match(/hreflang="/g), file).toHaveLength(3);
-      expect(html, file).toContain(`<meta property="og:title" content="${name} — Regionle ∞" />`);
+      expect(html, file).toContain(`<meta property="og:title" content="${name} · Regionle ∞" />`);
       expect(html, file).toMatch(new RegExp(`<meta property="og:image" content="https://[^"]+/social-${lang}\\.png" />`));
       const description = /<meta name="description" content="([^"]+)" \/>/.exec(html)?.[1] ?? '';
       expect(description.length, file).toBeGreaterThanOrEqual(70);
@@ -69,7 +69,7 @@ test.describe('the page of each screen', () => {
       await page.goto(`./${file}`);
       await shown(page);
       await expect(page.locator('html'), file).toHaveAttribute('lang', lang);
-      await expect(page, file).toHaveTitle(`${name} — Regionle ∞`);
+      await expect(page, file).toHaveTitle(`${name} · Regionle ∞`);
       expect(address(page), file).toBe(file);
       // The description is still the one the page came with.
       const description = await page.locator('meta[name="description"]').getAttribute('content');
@@ -169,11 +169,11 @@ test.describe('the page of the map of a country', () => {
       expect(res.status(), file).toBe(200);
       const html = await res.text();
       expect(html, file).toContain(`<html lang="${lang}">`);
-      expect(html, file).toContain(`<title>${name} — Regionle ∞</title>`);
+      expect(html, file).toContain(`<title>${name} · Regionle ∞</title>`);
       expect(html, file).toMatch(new RegExp(`<link rel="canonical" href="https://[^"]+/${file.replace('.', '\\.')}" />`));
       expect(html.match(/hreflang="/g), file).toHaveLength(3);
       expect(html, file).toMatch(new RegExp(`<link rel="alternate" hreflang="${lang === 'es' ? 'en' : 'es'}" href="https://[^"]+/${other.replace('.', '\\.')}" />`));
-      expect(html, file).toContain(`<meta property="og:title" content="${name} — Regionle ∞" />`);
+      expect(html, file).toContain(`<meta property="og:title" content="${name} · Regionle ∞" />`);
       const said = /<meta name="description" content="([^"]+)" \/>/.exec(html)?.[1] ?? '';
       // How many pieces the map has, at each of its levels.
       expect(said, file).toMatch(lang === 'es' ? /^[^:]+ en el mapa: \d+ [^.]+\. Juega a / : /^[^:]+ on the map: \d+ [^.]+\. Pin, /);
@@ -223,7 +223,7 @@ test.describe('the page of the map of a country', () => {
       await expect(page.locator('nav.nav a[aria-current="page"]'), file).toHaveText(lang === 'es' ? 'Regiones' : 'Regions');
       await expect(page.getByRole('heading', { level: 1 }), file).toHaveText(name);
       await expect(page.locator('.setup-head .lead'), file).toHaveText(written);
-      await expect(page, file).toHaveTitle(`${name} — Regionle ∞`);
+      await expect(page, file).toHaveTitle(`${name} · Regionle ∞`);
       expect(await description(page), file).toBe(written);
       // The page stays in the bar, with the screen the game is on after it.
       expect(address(page), file).toBe(`${file}#/regiones`);
@@ -244,12 +244,12 @@ test.describe('the page of the map of a country', () => {
     await page.locator('nav.nav a[href="#/paises"]').click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Países, capitales y banderas');
     expect(address(page)).toBe('es.html#/paises');
-    await expect(page).toHaveTitle('Países, capitales y banderas — Regionle ∞');
+    await expect(page).toHaveTitle('Países, capitales y banderas · Regionle ∞');
 
     await page.goBack();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('España: provincias en el mapa');
     expect(address(page)).toBe('mapa-es-espana.html#/regiones');
-    await expect(page).toHaveTitle('España: provincias en el mapa — Regionle ∞');
+    await expect(page).toHaveTitle('España: provincias en el mapa · Regionle ∞');
     expect(await description(page)).toBe(said);
     await expect(page.locator('.startbar')).toContainText('España · 52 provincias');
 
@@ -270,7 +270,7 @@ test.describe('the page of the map of a country', () => {
     // Read again where it is, it is the same screen of the same page.
     await page.reload();
     await shown(page);
-    await expect(page).toHaveTitle('España: provincias en el mapa — Regionle ∞');
+    await expect(page).toHaveTitle('España: provincias en el mapa · Regionle ∞');
     expect(address(page)).toBe('mapa-es-espana.html#/regiones');
     await expect(page.locator('.startbar')).toContainText('España · 52 provincias');
     // What follows the hash wins over the page, as on the page of a screen.
@@ -284,7 +284,7 @@ test.describe('the page of the map of a country', () => {
     const real = await (await page.request.get('./mapa-fr-francia.html')).text();
     const title = /<title>([^<]+)<\/title>/.exec(real)![1];
     const written = /<meta name="description" content="([^"]+)" \/>/.exec(real)![1];
-    expect(title).toMatch(/^Francia: .+ en el mapa — Regionle ∞$/);
+    expect(title).toMatch(/^Francia: .+ en el mapa · Regionle ∞$/);
     // The page of the language, under the address of the page of the map: all the game has is the name.
     const plain = await (await page.request.get('./es.html')).text();
     expect(plain).not.toContain('Francia');
@@ -294,7 +294,7 @@ test.describe('the page of the map of a country', () => {
     await expect(page.locator('.startbar')).toContainText('Francia · ');
     await expect(page).toHaveTitle(title);
     expect(await description(page)).toBe(written);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title.replace(' — Regionle ∞', ''));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title.replace(' · Regionle ∞', ''));
     await expect(page.locator('.setup-head .lead')).toHaveText(written);
     expect(address(page)).toBe('mapa-fr-francia.html#/regiones');
   });
@@ -307,7 +307,7 @@ test.describe('the page of the map of a country', () => {
     await expect(page.locator('.startbar')).toContainText('Spain · 52 provinces');
     // A page written in Spanish is not where a game in English lives: the address is the plain one of the game.
     expect(address(page)).toBe('#/regiones');
-    await expect(page).toHaveTitle('Regions, provinces and states — Regionle ∞');
+    await expect(page).toHaveTitle('Regions, provinces and states · Regionle ∞');
 
     // And the same when the language is chosen on the page itself.
     await page.locator('.lang button[lang="es"]').click();
@@ -319,13 +319,13 @@ test.describe('the page of the map of a country', () => {
     await page.locator('.lang button[lang="en"]').click();
     await page.goto('./map-gb-united-kingdom.html');
     await shown(page);
-    await expect(page).toHaveTitle('United Kingdom: counties and districts on the map — Regionle ∞');
+    await expect(page).toHaveTitle('United Kingdom: counties and districts on the map · Regionle ∞');
     expect(address(page)).toBe('map-gb-united-kingdom.html#/regiones');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('United Kingdom: counties and districts on the map');
     await page.locator('.lang button[lang="es"]').click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Regiones, provincias y estados');
     expect(address(page)).toBe('#/regiones');
-    await expect(page).toHaveTitle('Regiones, provincias y estados — Regionle ∞');
+    await expect(page).toHaveTitle('Regiones, provincias y estados · Regionle ∞');
   });
 });
 
@@ -337,7 +337,7 @@ test.describe('what is done with someone else', () => {
     await page.getByRole('link', { name: 'Cómo funcionan los retos' }).click();
     await expect(page).toHaveURL(/#\/duelo$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Reta a quien quieras');
-    await expect(page).toHaveTitle('Retos entre dos — Regionle ∞');
+    await expect(page).toHaveTitle('Retos entre dos · Regionle ∞');
     await expect(page.locator('.how-steps > li')).toHaveCount(3);
     await expect(page.locator('.how-steps')).toContainText('«Retar a alguien»');
     await expect(page.locator('.how-steps')).toContainText('cualquier mapa de Regiones, Países, Ciudades o Física en los modos Señalar, Identificar, Silueta, Puzle, Capitales, Banderas, Datos del país y Popurrí');
@@ -346,7 +346,7 @@ test.describe('what is done with someone else', () => {
 
     await page.goto('./#/lista');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Solo las piezas que tú elijas');
-    await expect(page).toHaveTitle('Listas a medida — Regionle ∞');
+    await expect(page).toHaveTitle('Listas a medida · Regionle ∞');
     await expect(page.locator('.how-steps')).toContainText('Hay listas en Regiones, Países, Ciudades y Física: «Nueva lista»');
     await expect(page.locator('.how-steps')).toContainText('«Compartir»');
     await expect(page.locator('.notfound')).toHaveCount(0);

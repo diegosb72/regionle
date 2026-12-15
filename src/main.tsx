@@ -12,7 +12,15 @@ import { registerOffline } from './lib/offline';
 import { atEmbed, followLang } from './lib/router';
 import { pageLang } from './lib/routes';
 import { useStore } from './lib/store';
-import './styles.css';
+import './styles/01-base.css';
+import './styles/02-shell.css';
+import './styles/03-home-setup-progress.css';
+import './styles/04-play.css';
+import './styles/05-daily-reviews.css';
+import './styles/06-practice.css';
+import './styles/07-levels-maps.css';
+import './styles/08-settings.css';
+import './styles/09-new-screens.css';
 
 /**
  * The language of this visit: the one the player has chosen; failing that, the one of the page

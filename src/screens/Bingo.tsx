@@ -211,7 +211,7 @@ function Sheet({ from, to, bingo, ids, nameOf, title }: CardProps & { from: numb
   // The page takes the name of the sheet: it is what a browser offers to call the PDF.
   useEffect(() => {
     const before = document.title;
-    document.title = L(`Bingo — ${title} — cartones ${from} a ${to}`, `Bingo — ${title} — cards ${from} to ${to}`);
+    document.title = L(`Bingo · ${title} · cartones ${from} a ${to}`, `Bingo · ${title} · cards ${from} to ${to}`);
     return () => {
       document.title = before;
     };

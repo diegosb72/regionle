@@ -1,6 +1,6 @@
 /*
  * Neighbour chain (`Chain.tsx`): the links so far, the newest first, each with its place in the chain.
- * Fetched with the game, after `styles.css`, on which it stands.
+ * Fetched with the game, after `styles/`, on which it stands.
  */
 .chain-links {
   max-height: 132px;

@@ -1,6 +1,6 @@
 /*
  * "Coordenadas" (`Coords.tsx`): the latitude and the longitude that are asked. Fetched with the game, after
- * `styles.css`, on which it stands (the grid and its degrees are the map's: `.m-grid` there).
+ * `styles/`, on which it stands (the grid and its degrees are the map's: `.m-grid` there).
  */
 .coords-ask {
   font-variant-numeric: tabular-nums;

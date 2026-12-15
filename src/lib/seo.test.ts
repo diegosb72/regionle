@@ -85,7 +85,7 @@ describe('what the page says of itself', () => {
         const { file, name } = SCREENS[screen][lang];
         // A plain word, which is what the page before the game starts and the worker that keeps the site tell a page by.
         expect(file, file).toMatch(/^[a-z]+$/);
-        expect(pageText({ screen, lang }).title).toBe(`${name} — Regionle ∞`);
+        expect(pageText({ screen, lang }).title).toBe(`${name} · Regionle ∞`);
         expect(pageText({ screen, lang }).noscript.startsWith(SCREENS[screen][lang].description)).toBe(true);
       }
     }
@@ -153,7 +153,7 @@ describe('what the page says of itself', () => {
       expect(pageFile(page)).toBe(`${page.files[lang]}.html`);
       expect(pageUrl(SITE, page)).toBe(url);
       expect(pageLangOf(page)).toBe(lang);
-      expect(t).toEqual({ title: `${page.name} — Regionle ∞`, description: page.description, cardTitle: `${page.name} — Regionle ∞`, noscript: `${page.description} ${SEO[lang].needsScripts}` });
+      expect(t).toEqual({ title: `${page.name} · Regionle ∞`, description: page.description, cardTitle: `${page.name} · Regionle ∞`, noscript: `${page.description} ${SEO[lang].needsScripts}` });
       const head = seoHead(page, SITE, '9.9.9');
       expect(head).toContain(`<title>${t.title}</title>`);
       expect(head).toContain(`<meta name="description" content="${t.description}" />`);
@@ -226,7 +226,7 @@ describe('the pages of the site', () => {
     // The page of a screen: the language, the head and the message of that screen.
     const cities = localise(source, { screen: 'ciudades', lang: 'en' }, SITE, '1.2.3');
     expect(cities).toContain('<html lang="en">');
-    expect(cities).toContain('<title>Cities and capitals — Regionle ∞</title>');
+    expect(cities).toContain('<title>Cities and capitals · Regionle ∞</title>');
     expect(cities).toContain(`<!--noscript-->${SCREENS.ciudades.en.description} ${SEO.en.needsScripts}<!--/noscript-->`);
     expect(cities).not.toContain(SEO.en.noscript);
     expect(localise(cities, 'es', SITE, '1.2.3')).toBe(localise(source, 'es', SITE, '1.2.3'));
@@ -248,7 +248,7 @@ describe('the pages of the site', () => {
     const page = MAPS[1];
     const html = localise(source, page, SITE, '1.2.3');
     expect(html).toContain('<html lang="en">');
-    expect(html).toContain('<title>Spain: provinces on the map — Regionle ∞</title>');
+    expect(html).toContain('<title>Spain: provinces on the map · Regionle ∞</title>');
     expect(html).toContain(`<link rel="canonical" href="${SITE}map-es-spain.html" />`);
     expect(html).toContain(`<!--noscript-->${page.description} ${SEO.en.needsScripts}<!--/noscript-->`);
     expect(html).not.toContain(SEO.es.noscript);

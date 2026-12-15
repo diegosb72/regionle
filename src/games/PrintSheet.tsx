@@ -428,12 +428,12 @@ export function PrintSheet({ deck, cfg, onExit }: GameProps) {
   const long = heading.length > TITLE_BIG;
   useEffect(() => {
     const before = document.title;
-    document.title = `${heading} — ${L('mapa mudo', 'blank map')}`;
+    document.title = `${heading} · ${L('mapa mudo', 'blank map')}`;
     return () => {
       document.title = before;
     };
   }, [heading]);
-  // Nothing but the sheets goes to the printer (see the print rules in styles.css).
+  // Nothing but the sheets goes to the printer (see the print rules in styles/).
   useEffect(() => {
     document.documentElement.classList.add('sheet-on');
     return () => document.documentElement.classList.remove('sheet-on');
