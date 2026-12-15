@@ -1,6 +1,6 @@
 /*
  * Hot and cold (`Blind.tsx`): how warm each click was, on the map and in the panel. Fetched with the
- * game, after `styles.css`, on which it stands.
+ * game, after `styles/`, on which it stands.
  *
  * Five steps from freezing to burning. The colours are the same in both themes: they are read against
  * each other, not against the page, and each step is also said in words.

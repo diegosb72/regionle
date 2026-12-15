@@ -1,6 +1,6 @@
 /**
  * How the game is read: the size of its letters, the contrast of its colours and the typeface of its texts.
- * Each choice is an attribute on the page, which the stylesheet reads (the end of styles.css):
+ * Each choice is an attribute on the page, which the stylesheet reads (the end of styles/07-levels-maps.css):
  *
  *  · `data-text="l"` or `"xl"`: a larger letter. Every size in the stylesheets is multiplied by `--fs`.
  *  · `data-contrast="more"`: darker inks and lines that can be seen. Also when the device itself asks for

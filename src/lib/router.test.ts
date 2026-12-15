@@ -125,26 +125,26 @@ describe('the page of the map of a country', () => {
 
   it('keeps what it says of itself while the game is on the screen it opened, and no longer', () => {
     document.head.innerHTML = '<meta name="description" content="España en el mapa." />';
-    document.title = 'España: provincias en el mapa — Regionle ∞';
+    document.title = 'España: provincias en el mapa · Regionle ∞';
     const said = () => [document.title, document.querySelector('meta[name="description"]')!.getAttribute('content')];
     open('mapa-es-espana.html');
     applyMeta(routeOf('regiones/ES:f'));
-    expect(said()).toEqual(['España: provincias en el mapa — Regionle ∞', 'España en el mapa.']);
+    expect(said()).toEqual(['España: provincias en el mapa · Regionle ∞', 'España en el mapa.']);
     act(() => settle('regiones'));
     applyMeta(routeOf('regiones'));
-    expect(said()).toEqual(['España: provincias en el mapa — Regionle ∞', 'España en el mapa.']);
+    expect(said()).toEqual(['España: provincias en el mapa · Regionle ∞', 'España en el mapa.']);
     // Another screen says what it is, also while the page of the map is still in the bar.
     applyMeta(routeOf('paises'));
-    expect(said()[0]).toBe('Países, capitales y banderas — Regionle ∞');
+    expect(said()[0]).toBe('Países, capitales y banderas · Regionle ∞');
     expect(said()[1]).toMatch(/^Sitúa, nombra y reconoce/);
     // And the regions say what they are on any page that is not that of a map.
     open('regiones.html');
     applyMeta(routeOf('regiones'));
-    expect(said()[0]).toBe('Regiones, provincias y estados — Regionle ∞');
+    expect(said()[0]).toBe('Regiones, provincias y estados · Regionle ∞');
     open('es.html#/regiones');
     document.title = 'x';
     applyMeta(routeOf('regiones'));
-    expect(said()[0]).toBe('Regiones, provincias y estados — Regionle ∞');
+    expect(said()[0]).toBe('Regiones, provincias y estados · Regionle ∞');
   });
 });
 

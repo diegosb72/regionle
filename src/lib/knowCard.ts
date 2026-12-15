@@ -53,7 +53,7 @@ export interface KnowArt {
   whole: boolean;
 }
 
-// The colours of the map in the light theme (src/styles.css): a piece that is due, and the land that is not asked.
+// The colours of the map in the light theme (src/styles/): a piece that is due, and the land that is not asked.
 const DUE = '#f19a55';
 const AROUND = '#ebe4d5';
 const AROUND_LINE = '#d5cbb7';

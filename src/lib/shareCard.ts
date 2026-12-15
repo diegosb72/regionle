@@ -87,7 +87,7 @@ export interface CardExtras {
   path?: (d: string) => Path2D;
 }
 
-// The colours of the light theme (src/styles.css): the picture is the same whatever theme the player uses.
+// The colours of the light theme (src/styles/): the picture is the same whatever theme the player uses.
 const C = {
   bg: '#f4efe6',
   track: '#e6decd',

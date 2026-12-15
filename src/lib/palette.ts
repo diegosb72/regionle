@@ -1,7 +1,7 @@
 /**
  * The colours the maps are drawn in. Only the map changes: sea, land, borders and the halo of the names;
  * the colours of a right or a wrong answer stay what they are (those are the colour-blind setting).
- * Each palette has its light and its dark side, in styles.css under `:root[data-map='…']`.
+ * Each palette has its light and its dark side, in styles/ under `:root[data-map='…']`.
  */
 import { L } from './i18n';
 

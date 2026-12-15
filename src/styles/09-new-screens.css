@@ -1,0 +1,1446 @@
+/* Hoja de estilos, parte 9 de 9: pantallas nuevas, bienvenida, atajos y cifras. Las partes se cargan en este orden desde src/main.tsx; el orden importa porque la cascada depende de él. */
+/* ---------------------------------------------------------------- new screens */
+
+/* The content takes the focus when a new screen opens, for the keyboard and for screen readers: no ring for that. */
+.main:focus,
+.play-main:focus {
+  outline: none;
+}
+.play-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+.play-main > .spinner {
+  align-self: center;
+}
+
+/* Read by screen readers and search engines, not drawn. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.foot-about {
+  margin-top: 6px;
+}
+
+.notfound,
+.crash {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 0 24px;
+}
+.notfound h1,
+.crash h1 {
+  font-size: calc(clamp(30px, 5vw, 44px) * var(--fs));
+}
+.notfound-text,
+.crash p {
+  color: var(--ink-2);
+  font-size: calc(var(--fs-16) * var(--fs));
+  text-wrap: pretty;
+}
+.notfound code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--bg-2);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+.notfound-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.notfound-links a {
+  display: grid;
+  gap: 2px;
+  height: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+}
+.notfound-links a:hover {
+  border-color: var(--brand);
+}
+.notfound-links span {
+  color: var(--ink-3);
+  font-size: calc(var(--fs-13) * var(--fs));
+}
+
+.crash {
+  padding-inline: 20px;
+  overflow: auto;
+  max-height: 100%;
+}
+.main > .crash {
+  padding-inline: 0;
+}
+/* Where the screen fills the window (a game), its lines keep together at the top: they are not spread down it. */
+.play-main > .crash {
+  align-content: start;
+}
+.crash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.crash-details {
+  width: 100%;
+  color: var(--ink-3);
+  font-size: calc(var(--fs-14) * var(--fs));
+}
+.crash-details summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.crash-details pre {
+  margin: 10px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-1);
+  background: var(--bg-2);
+  color: var(--ink-2);
+  font-size: calc(var(--fs-12) * var(--fs));
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 240px;
+  overflow: auto;
+}
+
+.about {
+  display: grid;
+  gap: 40px;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 44px 0 12px;
+}
+.about-head {
+  display: grid;
+  gap: 12px;
+}
+.about-head h1 {
+  font-size: calc(clamp(38px, 6vw, 56px) * var(--fs));
+}
+.about-lead {
+  font-size: calc(var(--fs-18) * var(--fs));
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.about-version {
+  color: var(--ink-3);
+  font-size: calc(var(--fs-14) * var(--fs));
+}
+.about-version b {
+  color: var(--ink);
+}
+/* The ruler of "Explorar": what it has measured, under its switch. */
+.ruler {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-2);
+  background: var(--card);
+}
+.ruler > svg {
+  flex: none;
+  color: var(--ink-3);
+}
+.ruler p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: calc(var(--fs-14) * var(--fs));
+}
+.ruler-km {
+  color: var(--ink);
+  font-size: calc(var(--fs-18) * var(--fs));
+  font-variant-numeric: tabular-nums;
+}
+.ruler small {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-3);
+  font-size: calc(var(--fs-12) * var(--fs));
+  font-variant-numeric: tabular-nums;
+}
+
+/* A link to a map and a game: the notice that one was followed, and the button that copies one. */
+.linked {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 10px 12px 10px 14px;
+  border: 1px solid var(--brand);
+  border-radius: var(--r-2);
+  background: var(--brand-soft);
+  color: var(--ink);
+  font-size: calc(var(--fs-14) * var(--fs));
+  font-weight: 550;
+}
+.linked > svg {
+  flex: none;
+  color: var(--brand);
+}
+.linked > span {
+  flex: 1;
+  min-width: 0;
+}
+.linked-none {
+  border-color: var(--line-2);
+  background: var(--card);
+  color: var(--ink-2);
+}
+.maplink {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-2);
+}
+.maplink-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.maplink .opt-hint {
+  margin: 0;
+}
+.maplink-url {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-1, 8px);
+  background: var(--card);
+  color: var(--ink);
+  font: calc(var(--fs-13) * var(--fs)) var(--mono, ui-monospace, monospace);
+}
+
+.about-report {
+  max-width: 62ch;
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: calc(var(--fs-14) * var(--fs));
+}
+.about a svg {
+  margin-left: 3px;
+  vertical-align: -1px;
+  opacity: 0.7;
+}
+.about-block {
+  display: grid;
+  gap: 12px;
+}
+.about-block h2 {
+  font-size: calc(var(--fs-28) * var(--fs));
+}
+.about-block > p {
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.about-rel {
+  margin-top: 6px;
+  font: 650 calc(var(--fs-16) * var(--fs))/1.3 var(--sans);
+  letter-spacing: 0;
+}
+.about-rel small {
+  margin-left: 6px;
+  color: var(--ink-3);
+  font-weight: 400;
+}
+.about-list {
+  display: grid;
+  gap: 7px;
+  padding-left: 20px;
+  list-style: disc;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.about-list li::marker {
+  color: var(--line-2);
+}
+.about-list b {
+  color: var(--ink);
+}
+.about-older summary {
+  cursor: pointer;
+  width: fit-content;
+  color: var(--brand);
+  font-weight: 600;
+}
+.about-older[open] summary {
+  margin-bottom: 4px;
+}
+.about-older > div {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.about-keys,
+.about-src {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--card);
+}
+.about-keys > div,
+.about-src > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.34fr) 1fr;
+  gap: 4px 18px;
+  padding: 12px 16px;
+}
+.about-keys > div + div,
+.about-src > div + div {
+  border-top: 1px solid var(--line);
+}
+.about-keys dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 4px;
+}
+.about-src dt {
+  font-weight: 600;
+}
+/* A licence is a small label of its own, so that the terms that bind each source can be found at a glance. */
+.about-lic {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: calc(var(--fs-12) * var(--fs));
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.about-keys dd,
+.about-src dd {
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border: 1px solid var(--line-2);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 calc(var(--fs-13) * var(--fs))/1 var(--sans);
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .about-keys > div,
+  .about-src > div {
+    grid-template-columns: 1fr;
+  }
+  .notfound,
+  .crash {
+    padding-top: 32px;
+  }
+}
+
+/* ------------------------------------------------------------------ welcome */
+
+.welcome {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  margin: 0 0 clamp(28px, 4vw, 48px);
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-3);
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+}
+.welcome h2 {
+  font-size: calc(clamp(24px, 3vw, 32px) * var(--fs));
+  padding-right: 40px;
+}
+.welcome-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-3);
+}
+.welcome-close:hover {
+  background: var(--bg-2);
+  color: var(--ink);
+}
+.welcome-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 28px;
+  counter-reset: step;
+}
+.welcome-steps > li {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  counter-increment: step;
+}
+.welcome-steps h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 650 calc(var(--fs-16) * var(--fs))/1.25 var(--sans);
+  letter-spacing: 0;
+}
+.welcome-steps h3::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: calc(var(--fs-14) * var(--fs));
+  font-weight: 700;
+}
+.welcome-steps p,
+.welcome-modes dd {
+  color: var(--ink-2);
+  font-size: calc(var(--fs-15) * var(--fs));
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.welcome-modes {
+  display: grid;
+  gap: 6px;
+}
+.welcome-modes dt {
+  display: inline;
+  font-weight: 650;
+  font-size: calc(var(--fs-15) * var(--fs));
+}
+.welcome-modes dt svg {
+  margin-right: 6px;
+  color: var(--brand);
+  vertical-align: -2px;
+}
+.welcome-modes dt::after {
+  content: ' · ';
+  color: var(--ink-3);
+  font-weight: 400;
+}
+.welcome-modes dd {
+  display: inline;
+}
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+@media (max-width: 900px) {
+  .welcome-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------------------------------------------- progress: most missed, file */
+/* How the reviews are set: a name and its choices, side by side where there is room. */
+.fc-prefs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 36px;
+  margin-top: 18px;
+}
+.fc-pref {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  min-width: 0;
+}
+.fc-pref b {
+  color: var(--ink-2);
+  font-size: calc(var(--fs-14) * var(--fs));
+  font-weight: 650;
+}
+.fc-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  color: var(--ink-3);
+  font-size: calc(var(--fs-14) * var(--fs));
+  line-height: 1.45;
+}
+.fc-file .btn {
+  flex: none;
+}
+.fc-file span {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.miss-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 28px;
+  align-items: start;
+}
+.miss-list > li {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.miss-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.miss-head b {
+  flex: 1 1 140px;
+  min-width: 0;
+  line-height: 1.25;
+}
+.miss-head small {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+.miss-head .btn {
+  flex: none;
+}
+.miss-items li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.miss-items li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.miss-items li small {
+  flex: none;
+  color: var(--bad-ink);
+  font-size: calc(var(--fs-13) * var(--fs));
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.miss-items li.miss-more {
+  border-bottom: 0;
+  color: var(--ink-3);
+  font-size: calc(var(--fs-14) * var(--fs));
+}
+/* Two names taken for each other. */
+.mix-pair svg {
+  margin: 0 2px;
+  vertical-align: -2px;
+  color: var(--ink-3);
+}
+.mix .miss-items li small {
+  color: var(--ink-3);
+}
+@media (max-width: 720px) {
+  .miss-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------- home: maps played lately, selections */
+.recent {
+  display: grid;
+  gap: 14px;
+  margin-top: 36px;
+}
+.recent > h2 {
+  font-size: calc(var(--fs-22) * var(--fs));
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ink);
+}
+.recent-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.recent-list li {
+  display: grid;
+  min-width: 0;
+}
+.recent-list button {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: var(--shadow-1);
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s,
+    border-color 0.18s;
+}
+.recent-list button:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand);
+  box-shadow: var(--shadow-2);
+}
+.recent-what {
+  color: var(--ink-3);
+  font-size: calc(var(--fs-12) * var(--fs));
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.recent-map {
+  font: 560 calc(var(--fs-18) * var(--fs))/1.2 var(--serif);
+  overflow-wrap: anywhere;
+}
+.recent-flags {
+  display: inline-flex;
+  gap: 4px;
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+.recent-how {
+  color: var(--ink-2);
+  font-size: calc(var(--fs-13) * var(--fs));
+  font-variant-numeric: tabular-nums;
+}
+.recent-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  color: var(--brand);
+  font-size: calc(var(--fs-14) * var(--fs));
+  font-weight: 650;
+}
+.recent-list button:hover .recent-go svg {
+  transform: translateX(3px);
+}
+.recent-go svg {
+  transition: transform 0.18s;
+}
+.recent-favs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.recent-favs h3 {
+  color: var(--ink-2);
+  font: 600 calc(var(--fs-14) * var(--fs))/1.3 var(--sans);
+}
+.recent-favs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.recent-favs .chip small {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+@media (max-width: 1000px) {
+  .recent-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .recent-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* One under another they push the sections far down: three are enough on a phone. */
+  .recent-list li:nth-child(n + 4) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recent-list button,
+  .recent-go svg {
+    transition: none;
+  }
+  .recent-list button:hover {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------- keyboard shortcuts */
+.foot-keys,
+.foot-full {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+}
+.foot-keys:hover,
+.foot-full:hover {
+  color: var(--ink);
+}
+/* No keyboard, no shortcuts to read about. */
+@media (hover: none) and (pointer: coarse) {
+  .foot-keys,
+  .foot-keys + span {
+    display: none;
+  }
+}
+.keys-dialog {
+  width: min(700px, calc(100vw - 24px));
+  max-height: min(88vh, 920px);
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-3);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+  overflow: hidden;
+}
+.keys-dialog[open] {
+  display: flex;
+}
+.keys-dialog::backdrop {
+  background: rgba(8, 18, 22, 0.55);
+}
+.keys-box {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  padding: 0 22px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.keys-box header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 -22px;
+  padding: 16px 22px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.keys-box h2 {
+  font-size: calc(var(--fs-22) * var(--fs));
+}
+.keys-box h3 {
+  margin-top: 6px;
+  font: 650 calc(var(--fs-16) * var(--fs))/1.3 var(--sans);
+  letter-spacing: 0;
+}
+.keys-switch {
+  padding: 2px 2px 0;
+}
+.keys-off kbd {
+  opacity: 0.45;
+}
+.keys-off dd {
+  color: var(--ink-3);
+}
+
+/* ------------------------------------------- setup: size and results of a mode */
+.mode-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 8px;
+}
+.mode-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-2);
+  color: var(--ink);
+  font-size: calc(var(--fs-13) * var(--fs));
+  font-weight: 550;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.mode-facts svg {
+  flex: none;
+  color: var(--ink-3);
+}
+.mode-facts small {
+  color: var(--ink-3);
+  font-size: inherit;
+  font-weight: 400;
+}
+
+/* ------------------------------------------------- figures of anything, facts */
+
+/* What a thing is, under its name, where no flag says it: "ciudad · Francia", "pico". */
+.pcard-sub {
+  margin-top: -6px;
+  color: var(--ink-3);
+  font-size: calc(var(--fs-14) * var(--fs));
+}
+.pcard-sub::first-letter {
+  text-transform: uppercase;
+}
+.pcard-kind.kdot {
+  width: 30px;
+  height: 30px;
+}
+.rank-name small {
+  display: block;
+  font-size: calc(var(--fs-13) * var(--fs));
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.rank-card .kdot,
+.hl-log .kdot,
+.which-log .kdot {
+  flex: none;
+}
+.amount-unit {
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+/* True or false */
+.tf {
+  justify-items: center;
+}
+.tf-flags {
+  display: flex;
+  gap: 10px;
+  min-height: 30px;
+}
+.tf-text {
+  max-width: 26ch;
+  text-wrap: balance;
+}
+.tf-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: min(100%, 520px);
+}
+.tf-btn {
+  min-height: 62px;
+  justify-content: center;
+  gap: 8px;
+  font-size: calc(var(--fs-18) * var(--fs));
+  border-radius: var(--r-2);
+}
+.tf-btn kbd {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 4px;
+  border: 1px solid var(--line-2);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--ink-3);
+  font: 700 calc(var(--fs-12) * var(--fs)) var(--sans);
+}
+.tf-true svg {
+  color: var(--ok);
+}
+.tf-false svg {
+  color: var(--bad);
+}
+.tf-btn:disabled {
+  opacity: 1;
+  color: var(--ink-3);
+  cursor: default;
+}
+.tf-btn.right {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok-ink);
+}
+.tf-btn.wrong {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+  color: var(--bad-ink);
+  text-decoration: line-through;
+}
+.tf > .verdict,
+.tf > .q-actions {
+  width: min(100%, 520px);
+}
+.tf-why {
+  color: var(--ink-2);
+  font-size: calc(var(--fs-15) * var(--fs));
+  line-height: 1.45;
+}
+.tf-review {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+.tf-review h3 {
+  font: 650 calc(var(--fs-12) * var(--fs))/1.2 var(--sans);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.tf-review ul {
+  display: grid;
+  gap: 8px;
+}
+.tf-review li {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--card);
+}
+.tf-said {
+  font-weight: 600;
+}
+.tf-tag {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: calc(var(--fs-12) * var(--fs));
+  font-weight: 700;
+}
+.tf-tag.true {
+  background: var(--ok-soft);
+  color: var(--ok-ink);
+}
+.tf-tag.false {
+  background: var(--bad-soft);
+  color: var(--bad-ink);
+}
+@media (max-width: 420px) {
+  .tf-btn {
+    font-size: calc(var(--fs-16) * var(--fs));
+  }
+  .tf-btn kbd {
+    display: none;
+  }
+}
+
+/* The top ten */
+.top-list {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 560px);
+  justify-self: center;
+  counter-reset: none;
+}
+.top-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 6px 12px 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--card);
+  font-size: calc(var(--fs-15) * var(--fs));
+}
+.top-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-2);
+  color: var(--ink-2);
+  font: 600 calc(var(--fs-15) * var(--fs))/1 var(--serif);
+}
+.top-blank {
+  flex: 1;
+  height: 10px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 16px);
+  opacity: 0.8;
+}
+.top-value {
+  margin-left: auto;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.top-list li.got {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.top-list li.got .top-n {
+  background: var(--ok);
+  color: var(--on-mark, #fff);
+}
+.top-list li.missed {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+.top-list li.missed .top-n {
+  background: var(--bad);
+  color: var(--on-mark, #fff);
+}
+.results > .top-list {
+  margin-top: 16px;
+}
+.top-wrong {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  width: min(100%, 560px);
+  justify-self: center;
+  font-size: calc(var(--fs-14) * var(--fs));
+}
+.top-wrong li {
+  padding: 3px 10px;
+  border: 1px solid var(--bad);
+  border-radius: 999px;
+  color: var(--bad-ink);
+  background: var(--bad-soft);
+}
+.top-wrong small {
+  opacity: 0.8;
+}
+.hud-strikes {
+  gap: 2px;
+}
+.hud-strikes svg {
+  flex: none;
+  color: var(--line-2);
+}
+.hud-strikes svg.on {
+  color: var(--bad);
+}
+
+/* sheet to print (games/PrintSheet.tsx) */
+
+.mode-paper {
+  font: 650 calc(var(--fs-11) * var(--fs))/1 var(--sans);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.sheet-tools .options {
+  margin-top: 4px;
+}
+/* The button of the top bar is for the phone, where the one of the panel is a scroll away. */
+.sheet-print {
+  display: none;
+}
+@media (max-width: 860px) {
+  .sheet-print {
+    display: inline-flex;
+  }
+  .play-top .sheet-print span {
+    display: inline;
+  }
+}
+.sheets {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  align-content: start;
+  padding: 12px;
+  background: var(--bg-2);
+}
+/* Paper: white with black ink whatever the theme, drawn at its real size and shrunk to the room there is. */
+.sheet {
+  box-sizing: content-box;
+  padding: 12mm;
+  background: #fff;
+  color: #111;
+  color-scheme: light;
+  box-shadow: var(--shadow-2);
+  zoom: var(--fit, 1);
+  font: 400 10pt/1.3 var(--sans);
+}
+/* A height of its own, whatever the title: the map below is worked out for it (HEADER in lib/sheet.ts). */
+.sheet-head {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 13mm;
+  margin-bottom: 4mm;
+}
+.sheet-head h2 {
+  margin: 0;
+  overflow: hidden;
+  font: 600 16pt/1.15 var(--serif);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #111;
+}
+.sheet-head h2.long {
+  font-size: 11.5pt;
+}
+.sheet-sub {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8mm;
+  margin-top: 1mm;
+}
+.sheet-head p {
+  margin: 0;
+  font-size: 9pt;
+  color: #444;
+}
+.sheet-head .sheet-fields {
+  display: flex;
+  flex: none;
+  gap: 5mm;
+  margin: 0;
+  color: #111;
+  white-space: nowrap;
+}
+.sheet-fields span {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2mm;
+}
+.sheet-fields i {
+  display: inline-block;
+  width: 48mm;
+  border-bottom: 0.25mm solid #555;
+}
+.sheet-fields i.short {
+  width: 22mm;
+}
+.sheet-map {
+  display: block;
+  margin: 0 auto;
+  background: #fff;
+}
+/* The sizes here are the ones lib/sheet.ts works the map out with: the gap over the list, the width and
+   the gap of its columns, the height of its lines (`--row`). */
+.sheet-list {
+  margin: 6mm 0 0;
+  padding: 0;
+  list-style: none;
+  column-gap: 6mm;
+}
+.sheet-body.side {
+  display: flex;
+  align-items: flex-start;
+  gap: 6mm;
+}
+.sheet-body.side .sheet-map {
+  flex: none;
+  margin: 0;
+}
+.sheet-body.side .sheet-list {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.sheet-list li {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5mm;
+  height: var(--row, 7mm);
+  break-inside: avoid;
+}
+.sheet-list b {
+  flex: none;
+  min-width: 5mm;
+  text-align: right;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.sheet-list i {
+  flex: 1;
+  border-bottom: 0.2mm solid #777;
+}
+/* The answers: a long name takes a second line before it is cut. */
+.sheet-key .sheet-list {
+  font-size: 9pt;
+  line-height: 1.15;
+}
+.sheet-key .sheet-list li {
+  height: auto;
+  min-height: var(--row, 7mm);
+  align-items: baseline;
+  padding-top: 1mm;
+}
+.sheet-key .sheet-list b {
+  line-height: inherit;
+}
+.sheet-key .sheet-list span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sheet-foot {
+  margin: 3mm 0 0;
+  font-size: 7pt;
+  color: #777;
+  text-align: right;
+}
+
+/* The map of the sheet: `--mm` is how many of its units make a millimetre of paper. */
+.sm-sphere {
+  fill: none;
+  stroke: #999;
+  stroke-width: calc(var(--mm) * 0.2px);
+}
+.sm-ctx path {
+  fill: #ececec;
+  stroke: #b0b0b0;
+  stroke-width: calc(var(--mm) * 0.15px);
+  stroke-linejoin: round;
+}
+.sm-base path {
+  fill: #fff;
+  stroke: #555;
+  stroke-width: calc(var(--mm) * 0.2px);
+  stroke-linejoin: round;
+}
+/* On a physical map the borders of the countries are there to find one's way, and no more. */
+.of-physical .sm-base path {
+  stroke: #a6a6a6;
+  stroke-width: calc(var(--mm) * 0.14px);
+}
+.sm-under path {
+  fill: none;
+  stroke: #777;
+  stroke-width: calc(var(--mm) * 0.2px);
+  stroke-dasharray: calc(var(--mm) * 0.3px) calc(var(--mm) * 0.9px);
+  stroke-linecap: round;
+}
+.sm-area path {
+  fill: #fff;
+  stroke: #1a1a1a;
+  stroke-width: calc(var(--mm) * 0.22px);
+  stroke-linejoin: round;
+}
+.sm-area path.k-lake {
+  fill: #d4d4d4;
+  stroke: #333;
+}
+.sm-area path.k-range,
+.sm-area path.k-plain,
+.sm-area path.k-desert {
+  fill: none;
+  stroke: #444;
+  stroke-width: calc(var(--mm) * 0.25px);
+  stroke-dasharray: calc(var(--mm) * 1.4px) calc(var(--mm) * 0.8px);
+}
+.sm-area path.k-desert {
+  stroke-dasharray: calc(var(--mm) * 0.3px) calc(var(--mm) * 0.8px);
+  stroke-linecap: round;
+}
+.sm-area path.k-plain {
+  stroke: #777;
+  stroke-dasharray: calc(var(--mm) * 2.4px) calc(var(--mm) * 0.7px) calc(var(--mm) * 0.4px) calc(var(--mm) * 0.7px);
+}
+/* A peninsula is outlined like a plain, with a shorter stroke. */
+.sm-area path.k-peninsula {
+  fill: none;
+  stroke: #555;
+  stroke-width: calc(var(--mm) * 0.22px);
+  stroke-dasharray: calc(var(--mm) * 0.9px) calc(var(--mm) * 0.6px);
+}
+/* A continent is the land that is drawn already: no line of its own. A grey, darker in one and lighter in the
+   next, tells Europe from Asia and Asia from Africa where no sea does. */
+.sm-area path.k-continent {
+  fill: rgba(0, 0, 0, 0.05);
+  stroke: none;
+}
+.sm-area path[data-id='c:europe'],
+.sm-area path[data-id='c:africa'],
+.sm-area path[data-id='c:oceania'] {
+  fill: rgba(0, 0, 0, 0.15);
+}
+.sm-extra path {
+  fill: #f3f3f3;
+  stroke: #777;
+  stroke-width: calc(var(--mm) * 0.18px);
+  stroke-dasharray: calc(var(--mm) * 0.8px) calc(var(--mm) * 0.6px);
+}
+.sm-outline path {
+  fill: none;
+  stroke: #000;
+  stroke-width: calc(var(--mm) * 0.4px);
+  stroke-linejoin: round;
+}
+.sm-line path {
+  fill: none;
+  stroke: #1a1a1a;
+  stroke-width: calc(var(--mm) * 0.35px);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sm-dot circle,
+.sm-dot path {
+  fill: #111;
+  stroke: #fff;
+  stroke-width: calc(var(--mm) * 0.15px);
+}
+.sm-num text {
+  font-family: var(--sans);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  fill: #000;
+  stroke: #fff;
+  stroke-width: calc(var(--mm) * 0.7px);
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.sm-ring {
+  fill: none;
+  stroke: #000;
+  stroke-width: calc(var(--mm) * 0.2px);
+}
+.sm-lead line {
+  stroke: #000;
+  stroke-width: calc(var(--mm) * 0.15px);
+}
+.sm-lead circle {
+  fill: #000;
+}
+.sm-edge {
+  fill: none;
+  stroke: #000;
+  stroke-width: calc(var(--mm) * 0.3px);
+}
+
+/* On paper nothing is left but the sheets, one to a page. */
+@media print {
+  html.sheet-on,
+  html.sheet-on body {
+    height: auto;
+    overflow: visible;
+    background: #fff;
+  }
+  html.sheet-on .app-play {
+    position: static;
+    display: block;
+    min-height: 0;
+    overflow: visible;
+  }
+  html.sheet-on .play-main,
+  html.sheet-on .play,
+  html.sheet-on .play-body {
+    display: block;
+    height: auto;
+    background: none;
+  }
+  html.sheet-on .play-top,
+  html.sheet-on .panel,
+  html.sheet-on .toast,
+  html.sheet-on .keys-dialog {
+    display: none !important;
+  }
+  html.sheet-on .stage {
+    position: static;
+    min-height: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    background: none;
+  }
+  html.sheet-on .sheets {
+    position: static;
+    display: block;
+    overflow: visible;
+    padding: 0;
+    background: none;
+  }
+  html.sheet-on .sheet {
+    zoom: 1;
+    margin: 0 auto;
+    padding: 0;
+    box-shadow: none;
+    break-after: page;
+  }
+  html.sheet-on .sheet:last-of-type {
+    break-after: auto;
+  }
+  /* A list too long to share the page of its map starts the next one. */
+  html.sheet-on .sheet-list.split {
+    break-before: page;
+  }
+}
+
+/* A box with the far pieces of the map: paper of its own over whatever the main map has there. */
+.sm-paper {
+  fill: #fff;
+}
+
+/*
+ * Whoever asks the system for less motion gets no motion: an animation or a transition ends at once, and the
+ * ones that repeat run once. What the page says does not depend on it (a state is also written or drawn), so
+ * nothing is lost; the rules of each piece above are for the cases that need a finer answer.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* On a phone a field whose text is under 16 px makes iOS Safari zoom in when it is tapped. */
+@media (max-width: 560px) {
+  .search input,
+  .select select,
+  .chip-form input,
+  .ti-add input,
+  .goal-form input,
+  .goal-date input,
+  .duel-send input,
+  .duel-link,
+  .maplink-url {
+    font-size: calc(var(--fs-16) * var(--fs));
+  }
+}

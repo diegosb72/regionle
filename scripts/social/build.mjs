@@ -25,7 +25,7 @@ const TEXT = {
   en: { size: 74, top: 'The map of the world,', bottom: 'piece by piece.', line: ['Regions, countries, capitals, flags,', 'cities, rivers, seas and mountains.'], tag: 'Geography game · free, no sign-up' },
 };
 
-// The colours of the game (src/styles.css): a map half way through a game.
+// The colours of the game (src/styles/): a map half way through a game.
 const SEA = '#d8e6e3';
 const LAND = '#fdf6e3';
 const LINE = '#5c8b8f';

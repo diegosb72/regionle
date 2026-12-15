@@ -526,7 +526,7 @@ test.describe('the sheet of cards to print', () => {
     await expect(page.locator('.bingo-slip')).toHaveCount(30, { timeout: 30_000 });
     await expect(page.locator('.bingo-paper')).toHaveCount(5);
     await expect(page.locator('.bingo-paper').first().locator('.bingo-slip')).toHaveCount(6);
-    await expect(page).toHaveTitle('Bingo — España · provincias — cartones 1 a 30');
+    await expect(page).toHaveTitle('Bingo · España · provincias · cartones 1 a 30');
     // The seventh is the card 7 of the phones and of the screen that calls.
     const seventh = page.locator('.bingo-slip').nth(6);
     await expect(seventh).toContainText('Cartón 7');

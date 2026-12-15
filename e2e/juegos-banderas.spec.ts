@@ -52,7 +52,7 @@ test.describe('where the games of the flags are chosen', () => {
   test('opens with the countries of the world and the first game, and says what is going to be played', async ({ page }) => {
     await seed(page);
     await open(page, '/banderas');
-    await expect(page).toHaveTitle('Banderas del mundo — Regionle ∞');
+    await expect(page).toHaveTitle('Banderas del mundo · Regionle ∞');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Banderas del mundo');
     await expect(page.locator('.setup-head .lead')).toContainText('Elige qué banderas usar');
     await expect(page.locator('nav.nav a[href="#/banderas"]')).toHaveAttribute('aria-current', 'page');
@@ -181,7 +181,7 @@ test.describe('where the games of the flags are chosen', () => {
     await expect(page.locator('.mode-about')).toContainText('Hard. A name comes up with four flags that look alike');
     await page.getByRole('button', { name: 'Start' }).click();
     await expect(page.locator('.kicker')).toHaveText('Which is the flag of…?');
-    await expect(page).toHaveTitle('Flags of the world — Regionle ∞');
+    await expect(page).toHaveTitle('Flags of the world · Regionle ∞');
   });
 
   test('is where the card of the first page leads, without loading the game again', async ({ page }) => {

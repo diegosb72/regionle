@@ -1,7 +1,7 @@
 /*
  * What is done each day, on the Progress page: the tiles and the daily target, the calendar of activity,
  * the two charts and the table of months. Fetched with that page (it is `Activity.tsx` that asks for it),
- * so that the first page does not carry it. It comes after `styles.css`, on which it stands: the tiles,
+ * so that the first page does not carry it. It comes after `styles/`, on which it stands: the tiles,
  * the bars and the tables are drawn there.
  */
 /* The heading above already draws the rule. */

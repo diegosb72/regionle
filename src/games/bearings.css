@@ -1,6 +1,6 @@
 /*
  * Distances and bearings (`Bearings.tsx`): the eight points of the compass laid out as on a compass,
- * with the place one looks from in the middle. Fetched with the game, after `styles.css`, on which it stands.
+ * with the place one looks from in the middle. Fetched with the game, after `styles/`, on which it stands.
  */
 .rose {
   display: grid;

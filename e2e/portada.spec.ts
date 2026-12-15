@@ -9,7 +9,7 @@ test.describe('the first page and the addresses of the game', () => {
     await seed(page);
     await open(page);
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-    await expect(page).toHaveTitle('Regionle ∞ — Aprende las regiones del mundo');
+    await expect(page).toHaveTitle('Regionle ∞ · Aprende las regiones del mundo');
     await expect(page.locator('h1')).toHaveCount(1);
     for (const path of ['regiones', 'paises', 'ciudades', 'fisica', 'poblaciones', 'banderas']) await expect(page.locator(`nav.nav a[href="#/${path}"]`)).toBeVisible();
     await expect(page.locator('.sections a.scard')).toHaveCount(6);
@@ -69,9 +69,9 @@ test.describe('the first page and the addresses of the game', () => {
   test('gives each screen its own title, and the keyboard its start', async ({ page }) => {
     await seed(page);
     await open(page, '/regiones');
-    await expect(page).toHaveTitle(/^Regiones.* — Regionle ∞$/);
+    await expect(page).toHaveTitle(/^Regiones.* · Regionle ∞$/);
     await open(page, '/acerca');
-    await expect(page).toHaveTitle('Acerca de — Regionle ∞');
+    await expect(page).toHaveTitle('Acerca de · Regionle ∞');
     await expect(page.locator('main')).toContainText(`Versión ${pkg.version}`);
     // A new screen takes the focus, so that the keyboard and a screen reader start from it.
     await expect(page.locator('main#contenido')).toBeFocused();
@@ -88,7 +88,7 @@ test.describe('the first page and the addresses of the game', () => {
     await seed(page);
     await open(page, '/nada/de/nada');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Esa dirección no existe');
-    await expect(page).toHaveTitle('Dirección desconocida — Regionle ∞');
+    await expect(page).toHaveTitle('Dirección desconocida · Regionle ∞');
     await page.getByRole('link', { name: 'Ir al inicio' }).click();
     await expect(page.locator('.hero-title')).toBeVisible();
   });
@@ -156,7 +156,7 @@ test.describe('the page of each language', () => {
     await seed(page);
     await page.goto('./en.html');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page).toHaveTitle('Regionle ∞ — Learn the regions of the world');
+    await expect(page).toHaveTitle('Regionle ∞ · Learn the regions of the world');
     await expect(page.locator('nav.nav a[href="#/regiones"]')).toHaveText(/Regions/);
     await expect(page.locator('.why h3')).toHaveText(['No limit', 'Custom maps', 'Spaced repetition', 'Study resources', 'Challenge anyone you like', 'Lists, homework and bingo']);
   });

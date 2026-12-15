@@ -23,7 +23,7 @@ test.describe('the gallery of flags', () => {
   test('shows the flags of the countries by continent, and finds one by its name', async ({ page }) => {
     await seed(page);
     await open(page, '/banderas/paises');
-    await expect(page).toHaveTitle('Banderas del mundo — Regionle ∞');
+    await expect(page).toHaveTitle('Banderas del mundo · Regionle ∞');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Galería de banderas');
     await expect(page.locator('nav.nav a[href="#/banderas"]')).toHaveAttribute('aria-current', 'page');
     await expect(page.getByRole('radio', { name: /^Países/ })).toHaveAttribute('aria-checked', 'true');
@@ -365,11 +365,11 @@ test.describe('the gallery of flags', () => {
     // The page of the section is where its games are chosen: the gallery is a link away.
     await page.goto('./flags.html');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page).toHaveTitle('Flags of the world — Regionle ∞');
+    await expect(page).toHaveTitle('Flags of the world · Regionle ∞');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Flags of the world');
     await page.getByRole('link', { name: 'See the gallery of flags' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gallery of flags');
-    await expect(page).toHaveTitle('Flags of the world — Regionle ∞');
+    await expect(page).toHaveTitle('Flags of the world · Regionle ∞');
     await expect(page.getByRole('link', { name: 'Play with these' })).toBeVisible();
     await page.getByRole('radio', { name: /^Regions/ }).click();
     await expect(page.locator('.fg-pick select')).toHaveValue('US');

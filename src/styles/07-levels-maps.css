@@ -1,0 +1,682 @@
+/* Hoja de estilos, parte 7 de 9: niveles y medallas, paletas del mapa y lectura. Las partes se cargan en este orden desde src/main.tsx; el orden importa porque la cascada depende de él. */
+/* --------------------------------------------------- levels and badges */
+
+.level {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+  background: var(--card);
+}
+.level-n {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--on-brand);
+  font: 600 calc(var(--fs-28) * var(--fs))/1 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.level-main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+.level-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.level-name small {
+  font-size: calc(var(--fs-12) * var(--fs));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.level-name b {
+  font: 600 calc(var(--fs-22) * var(--fs))/1.1 var(--serif);
+}
+.level-main > small {
+  color: var(--ink-3);
+}
+.level .bar i {
+  background: var(--brand);
+}
+.badge-group {
+  display: grid;
+  gap: 10px;
+}
+.badge-group h3 {
+  font: 700 calc(var(--fs-12) * var(--fs))/1.3 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+}
+.badge {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--card);
+}
+.badge > div {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.badge b {
+  line-height: 1.2;
+}
+.badge p {
+  color: var(--ink-3);
+  font-size: calc(var(--fs-13) * var(--fs));
+  line-height: 1.35;
+}
+.badge-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 1.5px dashed var(--line-2);
+  border-radius: 50%;
+  color: var(--ink-3);
+}
+.badge.on {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+.badge.on .badge-icon {
+  border: 0;
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.badge.on p {
+  color: var(--ink-2);
+}
+.badge-when {
+  color: var(--brand);
+  font-weight: 600;
+}
+:root[data-theme='dark'] .badge-when {
+  color: var(--brand-2);
+}
+.badge-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+}
+.badge-bar::before {
+  content: '';
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-2);
+}
+.badge-bar i {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 6px;
+  max-width: calc(100% - 70px);
+  border-radius: 999px;
+  background: var(--ink-3);
+  transform: translateY(-50%);
+}
+.badge-bar small {
+  width: 62px;
+  flex: none;
+  text-align: right;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.level-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 36px;
+  padding: 8px 18px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+}
+.level-chip:hover {
+  border-color: var(--brand);
+}
+.level-chip .level-n {
+  width: 40px;
+  height: 40px;
+  font-size: calc(var(--fs-18) * var(--fs));
+}
+.level-chip > span:last-child {
+  display: grid;
+  line-height: 1.25;
+}
+.level-chip small {
+  color: var(--ink-3);
+}
+.level-chip + .home-last {
+  margin-top: 14px;
+}
+/* Its room, while it is on its way. */
+.level-wait {
+  visibility: hidden;
+  min-height: 58px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 10px 18px 10px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: var(--shadow-2);
+  text-decoration: none;
+  transform: translateX(-50%);
+  animation: toast-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.toast > span:last-child {
+  display: grid;
+  min-width: 0;
+  font-size: calc(var(--fs-14) * var(--fs));
+  line-height: 1.25;
+}
+.toast > span:last-child > span {
+  opacity: 0.82;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toast-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+/* Where a start bar sits at the bottom of the screen, the toast goes above it, not over the button. */
+body:has(.startbar) .toast {
+  bottom: 112px;
+}
+@media (max-width: 1019px) {
+  body:has(.startbar) .toast {
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 88px);
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .hud-clock.low {
+    animation: none;
+  }
+}
+
+.foot-prefs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 32px;
+  margin-bottom: 8px;
+}
+.foot-prefs > .toggle {
+  flex: 0 1 300px;
+}
+.foot-prefs .toggle-text {
+  color: var(--ink-2);
+}
+/* A choice among a few, next to the switches: its name, the options and what the chosen one is like. */
+.foot-pick {
+  flex: 0 1 300px;
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 5px;
+  padding: 4px 0;
+  color: var(--ink-2);
+}
+.foot-pick b {
+  font-weight: 650;
+  color: var(--ink-2);
+}
+.foot-pick small {
+  font-size: calc(var(--fs-13) * var(--fs));
+  line-height: 1.35;
+}
+.foot-pick .seg-btn {
+  gap: 6px;
+}
+/* A sample of a palette: its sea on the left, its land on the right. */
+.pal {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--pal-sea) 50%, var(--pal-land) 50%);
+}
+.pal-paper {
+  --pal-sea: #d8e6e3;
+  --pal-land: #fdf6e3;
+}
+.pal-ocean {
+  --pal-sea: #b9d8ee;
+  --pal-land: #fbfaf4;
+}
+.pal-slate {
+  --pal-sea: #dde1e4;
+  --pal-land: #ffffff;
+}
+:root[data-theme='dark'] .pal-paper {
+  --pal-sea: #0a151b;
+  --pal-land: #2a4651;
+}
+:root[data-theme='dark'] .pal-ocean {
+  --pal-sea: #0b2136;
+  --pal-land: #34526d;
+}
+:root[data-theme='dark'] .pal-slate {
+  --pal-sea: #0f1113;
+  --pal-land: #3d444a;
+}
+
+/* ------------------------------------------------------- palettes of the map */
+
+/*
+ * Only what the map is drawn with: sea, land, borders, and the halo that keeps a name readable on the
+ * land. The colours of an answer stay, so that green, yellow and red mean the same in every palette.
+ */
+:root[data-map='ocean'] {
+  --sea: #b9d8ee;
+  --grat: rgba(24, 84, 134, 0.13);
+  --land-ctx: #e3e6e0;
+  --land-ctx-line: #c6ccc4;
+  --land: #fbfaf4;
+  --land-hover: #ffe7a3;
+  --border: #6a8fa9;
+  --outline: #1c4c6a;
+  --lbl-halo: rgba(251, 250, 244, 0.92);
+}
+:root[data-map='ocean'][data-theme='dark'] {
+  --sea: #0b2136;
+  --grat: rgba(140, 190, 240, 0.09);
+  --land-ctx: #152a3d;
+  --land-ctx-line: #223f59;
+  --land: #34526d;
+  --land-hover: #4a7494;
+  --border: #84abc8;
+  --outline: #bfe0f6;
+  --lbl-halo: rgba(11, 33, 54, 0.88);
+}
+:root[data-map='slate'] {
+  --sea: #dde1e4;
+  --grat: rgba(40, 52, 62, 0.09);
+  --land-ctx: #eceded;
+  --land-ctx-line: #cfd3d6;
+  --land: #ffffff;
+  --land-hover: #f6e7ae;
+  --border: #7f8990;
+  --outline: #2a333a;
+  --lbl-halo: rgba(255, 255, 255, 0.92);
+}
+:root[data-map='slate'][data-theme='dark'] {
+  --sea: #0f1113;
+  --grat: rgba(215, 221, 225, 0.07);
+  --land-ctx: #1b1f22;
+  --land-ctx-line: #2b3136;
+  --land: #3d444a;
+  --land-hover: #59646d;
+  --border: #929ca3;
+  --outline: #dbe1e5;
+  --lbl-halo: rgba(15, 17, 19, 0.88);
+}
+
+/* ---------------------------------------------- colour-blind friendly map */
+
+/*
+ * Right, nearly right and wrong stop being green, yellow and red-orange, which red-green colour
+ * blindness blurs into one another: they become blue, yellow and vermilion (the Okabe–Ito palette),
+ * and on the map the nearly right get dots and the wrong get stripes, so that the three can be told
+ * apart with no colour at all.
+ */
+:root[data-cb] {
+  --ok: #0072b2;
+  --ok-ink: #00527f;
+  --ok-soft: #d6e9f6;
+  --warn: #c9a800;
+  --warn-ink: #5c4c00;
+  --warn-soft: #f8f2c4;
+  --bad: #d55e00;
+  --bad-ink: #9a4300;
+  --bad-soft: #fbe1cd;
+  --m-ok: #74b9ea;
+  --m-warn: #f0e442;
+  --m-bad: #e8894a;
+  --m-target: #cc79a7;
+  --m-due: #cc79a7;
+  --m-from: #0072b2;
+  --m-to: #d55e00;
+}
+:root[data-cb][data-theme='dark'] {
+  --ok: #56b4e9;
+  --ok-ink: #8fd0f5;
+  --ok-soft: #12303f;
+  --warn: #f0e442;
+  --warn-ink: #f5ec7a;
+  --warn-soft: #38350f;
+  --bad: #ff8b3d;
+  --bad-ink: #ffab73;
+  --bad-soft: #432511;
+  --m-ok: #2f86bd;
+  --m-warn: #b8ad22;
+  --m-bad: #c9601c;
+  --m-target: #e39cc4;
+  --m-due: #b86f9a;
+  --m-from: #56b4e9;
+  --m-to: #ff8b3d;
+}
+.m-cb-bg-bad {
+  fill: var(--m-bad);
+}
+.m-cb-bg-warn {
+  fill: var(--m-warn);
+}
+.m-cb-ink {
+  stroke: var(--ink);
+  fill: var(--ink);
+  opacity: 0.55;
+}
+:root[data-cb] .m-items path.st-bad:not(.ln),
+:root[data-cb] .m-ring.st-bad {
+  fill: url(#m-cb-bad);
+}
+:root[data-cb] .m-items path.st-warn:not(.ln),
+:root[data-cb] .m-ring.st-warn {
+  fill: url(#m-cb-warn);
+}
+/* Lines and dots have no room for a texture: a missed river is dashed, a missed dot gets a dark rim. */
+:root[data-cb] .m-items path.ln.st-bad {
+  stroke-dasharray: 7 5;
+}
+:root[data-cb] .m-items path.ln.st-warn {
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+}
+:root[data-cb] .m-dot.st-bad {
+  stroke: var(--ink);
+  stroke-width: 3px;
+}
+:root[data-cb] .m-dot.st-warn {
+  stroke: var(--ink);
+  stroke-dasharray: 2 2;
+}
+
+/* ------------------------------------------------------- how the game is read */
+
+/*
+ * A larger letter, more contrast and a typeface for readers with dyslexia: three choices of the player
+ * (src/lib/reading.ts), each an attribute on the page. They come after the palettes of the map and the
+ * colours for the colour-blind because they change some of the same colours, and theirs are the ones that count.
+ */
+:root[data-text='l'] {
+  --fs: 1.15;
+}
+:root[data-text='xl'] {
+  --fs: 1.3;
+}
+
+/*
+ * More contrast: every ink at seven to one or more against what it is written on, lines that can be seen
+ * (three to one the faint ones, six the edges of what can be pressed), and borders of the map as dark as
+ * its names. Both blocks set the same colours: the dark one must leave nothing of the light one.
+ */
+:root[data-contrast='more'] {
+  --bg: #f9f6ef;
+  --bg-2: #eee8db;
+  --card: #ffffff;
+  --line: #9c917b;
+  --line-2: #645b49;
+  --ink: #0b1517;
+  --ink-2: #263538;
+  --ink-3: #3f4d4f;
+  --brand: #0a474d;
+  --brand-2: #06363b;
+  --brand-soft: #cfe6e1;
+  --on-brand: #ffffff;
+  --accent: #a5350d;
+  --accent-2: #8a2b08;
+  --accent-ink: #7f2706;
+  --accent-soft: #fadccd;
+  --on-accent: #ffffff;
+  --ok: #1c6b3f;
+  --ok-ink: #0e4b29;
+  --ok-soft: #d2ebd9;
+  --warn: #946200;
+  --warn-ink: #5b3e00;
+  --warn-soft: #f6e6b6;
+  --bad: #b02f10;
+  --bad-ink: #7e2209;
+  --bad-soft: #f8d8cd;
+  --on-mark: #ffffff;
+  --land-ctx-line: #a39a86;
+  --border: #2f4a50;
+  --outline: #0b2a30;
+  --lbl: #071113;
+}
+:root[data-contrast='more'][data-theme='dark'] {
+  --bg: #070e12;
+  --bg-2: #111e25;
+  --card: #0c161c;
+  --line: #4d6875;
+  --line-2: #86a2ae;
+  --ink: #ffffff;
+  --ink-2: #dbe5e3;
+  --ink-3: #b9c8c8;
+  --brand: #7fe0d9;
+  --brand-2: #a3ede7;
+  --brand-soft: #123a40;
+  --on-brand: #021a1c;
+  --accent: #ffa27c;
+  --accent-2: #ffb898;
+  --accent-ink: #ffb898;
+  --accent-soft: #46271b;
+  --on-accent: #220b02;
+  --ok: #74e0a3;
+  --ok-ink: #9cedbf;
+  --ok-soft: #123423;
+  --warn: #f5cd62;
+  --warn-ink: #f9dd8f;
+  --warn-soft: #3b3012;
+  --bad: #ff9a80;
+  --bad-ink: #ffb9a6;
+  --bad-soft: #472219;
+  --on-mark: #06140c;
+  --land-ctx-line: #46606b;
+  --border: #a9c6cf;
+  --outline: #e3f3f5;
+  --lbl: #ffffff;
+}
+/* With the colours for the colour-blind: the same blue, yellow and vermilion, each with more contrast. */
+:root[data-cb][data-contrast='more'] {
+  --ok: #005a8e;
+  --ok-ink: #003e61;
+  --ok-soft: #d3e7f5;
+  --warn: #8a7300;
+  --warn-ink: #463a00;
+  --warn-soft: #f6efbb;
+  --bad: #a94a00;
+  --bad-ink: #783300;
+  --bad-soft: #fadcc6;
+}
+:root[data-cb][data-contrast='more'][data-theme='dark'] {
+  --ok: #7cc6f0;
+  --ok-ink: #b0defa;
+  --ok-soft: #12303f;
+  --warn: #f5ec6a;
+  --warn-ink: #f9f29b;
+  --warn-soft: #38350f;
+  --bad: #ffa366;
+  --bad-ink: #ffc299;
+  --bad-soft: #432511;
+}
+:root[data-contrast='more'] :focus-visible {
+  outline-width: 3.5px;
+}
+:root[data-contrast='more'] a {
+  text-decoration-thickness: 2px;
+}
+:root[data-contrast='more'] ::placeholder {
+  opacity: 1;
+}
+/* The card of the day's challenge is written the other way round, light on dark: its accents, paler still. */
+:root[data-contrast='more'] :is(.d-card .kicker, .d-card h2 em, .d-steps b, .d-card .d-streak.on, .d-card .d-streak.on svg) {
+  color: color-mix(in srgb, var(--accent) 30%, var(--bg));
+}
+:root[data-contrast='more'] .d-card-score span {
+  color: color-mix(in srgb, var(--bg) 80%, var(--ink));
+}
+/* Nothing is written fainter than its ink. */
+:root[data-contrast='more'] :is(.chain-links li small, .toast > span:last-child > span, .top-blank, .top-wrong small, .rose-btn kbd, .about a svg) {
+  opacity: 1;
+}
+
+/*
+ * The typeface for dyslexia: Lexend for every text, with more room between letters and between words,
+ * and nothing in italics (what was in italics is told apart by its weight). The sheets that are printed
+ * keep the usual letter: they are laid out for it.
+ */
+:root[data-font='dyslexia'] {
+  --serif: 'Lexend Variable', var(--sans-usual);
+  --sans: 'Lexend Variable', var(--sans-usual);
+}
+:root[data-font='dyslexia'] :is(.sheet, .dip) {
+  --serif: var(--serif-usual);
+  --sans: var(--sans-usual);
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+:root[data-font='dyslexia'] :not(.sheet, .sheet *, .dip, .dip *) {
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.1em !important;
+  font-style: normal !important;
+}
+:root[data-font='dyslexia'] :is(em, cite):not(.sheet *, .dip *) {
+  font-weight: 650;
+}
+/* A figure inside a ring or a circle is not prose: it keeps to its hole. */
+:root[data-font='dyslexia'] :is(.donut-text strong, .rank-n, .top-n, .step-n, .d-steps i) {
+  letter-spacing: 0 !important;
+  word-spacing: 0 !important;
+}
+
+/*
+ * What a larger letter, or a wider one, needs from the header: its six links no longer fit beside the name
+ * of the game until the window is quite wide, so they go under it sooner than usual, on as many rows as
+ * they need instead of hiding off the edge; and the header, now several rows tall, scrolls away with the
+ * page instead of staying on top of it.
+ */
+@media (max-width: 1180px) {
+  :root:is([data-text], [data-font]) {
+    --top-h: 0px;
+  }
+  :root:is([data-text], [data-font]) .top {
+    position: static;
+    flex-wrap: wrap;
+    padding-bottom: 0;
+  }
+  :root:is([data-text], [data-font]) .brand {
+    margin-right: auto;
+  }
+  :root:is([data-text], [data-font]) .nav {
+    order: 3;
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+@media (min-width: 621px) and (max-width: 1180px) {
+  :root:is([data-text], [data-font]) .nav {
+    width: 100%;
+    margin: 0;
+    padding: 0 0 6px;
+  }
+}
+:root:is([data-text], [data-font]) body {
+  overflow-wrap: break-word;
+}
+/* What is kept on one line takes two when its letter no longer fits in one. */
+:root:is([data-text], [data-font]) :is(.chip, .seg-btn, .pill-link, .tab, .ti-key, .hud-chip) {
+  white-space: normal;
+}
+/* The cards of the games, with less air around the name: «Coordenadas» has to fit in half a column. */
+:root[data-text='xl'] .mode,
+:root[data-text][data-font] .mode {
+  gap: 7px;
+  padding-right: 5px;
+}
+@media (max-width: 460px) {
+  /* On a phone, one to a row: the name is wider than half the screen. */
+  :root[data-text='xl'] .modes,
+  :root[data-text][data-font] .modes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/*
+ * The header of a game: when its title no longer fits beside the counters, they go on a row of their own.
+ * (The name of the map under the title is cut short as always, and does not count for the width.)
+ */
+:root:is([data-text], [data-font]) .play-top {
+  flex-wrap: wrap;
+}
+:root:is([data-text], [data-font]) .play-title {
+  flex: 1 1 auto;
+}
+:root:is([data-text], [data-font]) .play-title span {
+  width: 0;
+  min-width: 100%;
+}
+:root:is([data-text], [data-font]) .hud {
+  margin-left: auto;
+}
+@media (max-width: 860px) {
+  /* The question takes more of the screen, and the map the rest. */
+  :root:is([data-text], [data-font]) .panel {
+    max-height: 62%;
+  }
+  :root:is([data-text], [data-font]) .solo .panel {
+    max-height: none;
+  }
+}

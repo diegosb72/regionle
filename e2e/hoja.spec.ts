@@ -68,11 +68,11 @@ test.describe('the blank map to print', () => {
   test('takes the title it is given and sends it to the printer', async ({ page }) => {
     await start(page, PROVINCES);
     await expect(page.locator('.sheet')).toBeVisible({ timeout: 30_000 });
-    await expect(page).toHaveTitle('España · provincias — mapa mudo');
+    await expect(page).toHaveTitle('España · provincias · mapa mudo');
     await page.getByLabel('Título de la hoja').fill('Examen del jueves · 3.º B');
     await expect(page.locator('.sheet-head h2')).toHaveText('Examen del jueves · 3.º B');
     // The name the browser offers for the PDF.
-    await expect(page).toHaveTitle('Examen del jueves · 3.º B — mapa mudo');
+    await expect(page).toHaveTitle('Examen del jueves · 3.º B · mapa mudo');
 
     await page.evaluate(() => {
       const w = window as unknown as { printed: number; print: () => void };

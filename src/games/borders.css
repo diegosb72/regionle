@@ -1,6 +1,6 @@
 /*
  * "Fronteras" (`Borders.tsx`): the two sides of the border that is asked, as they are typed. Fetched with
- * the game, after `styles.css`, on which it stands (the line of the border is the map's: `.m-trace` there).
+ * the game, after `styles/`, on which it stands (the line of the border is the map's: `.m-trace` there).
  */
 .border-sides {
   display: flex;

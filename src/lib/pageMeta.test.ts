@@ -42,12 +42,12 @@ describe('the title and the description of each screen', () => {
   });
 
   it('name the day of a past challenge, which is described as the challenge is', () => {
-    expect(routeTitle({ kind: 'daily', date: NOW }, NOW)).toBe('Reto del día — Regionle ∞');
-    expect(routeTitle({ kind: 'daily', date: '2026-11-10' }, NOW)).toBe('Reto del 10 de noviembre de 2026 — Regionle ∞');
+    expect(routeTitle({ kind: 'daily', date: NOW }, NOW)).toBe('Reto del día · Regionle ∞');
+    expect(routeTitle({ kind: 'daily', date: '2026-11-10' }, NOW)).toBe('Reto del 10 de noviembre de 2026 · Regionle ∞');
     expect(routeDescription({ kind: 'daily', date: '2026-11-10' }, NOW)).toBe(SCREENS.reto.es.description);
     setLang('en');
-    expect(routeTitle({ kind: 'daily', date: NOW }, NOW)).toBe('Daily challenge — Regionle ∞');
-    expect(routeTitle({ kind: 'daily', date: '2026-11-10' }, NOW)).toMatch(/^Challenge of .*10.* — Regionle ∞$/);
+    expect(routeTitle({ kind: 'daily', date: NOW }, NOW)).toBe('Daily challenge · Regionle ∞');
+    expect(routeTitle({ kind: 'daily', date: '2026-11-10' }, NOW)).toMatch(/^Challenge of .*10.* · Regionle ∞$/);
   });
 
   it('name the other screens, with the description of the game', () => {
