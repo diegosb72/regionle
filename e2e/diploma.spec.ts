@@ -107,7 +107,7 @@ test.describe('the diploma of a game', () => {
     await dialog.getByLabel('Nombre en el diploma').fill('Ana García');
     expect(await dialog.locator('style').textContent()).toContain('size: landscape');
     // The file the browser offers to save it as says what it is.
-    await expect(page).toHaveTitle('Diploma — Luxemburgo · distritos');
+    await expect(page).toHaveTitle('Diploma · Luxemburgo · distritos');
     // On the screen, the whole sheet is seen at once.
     const sheet = dialog.locator('.dip');
     await expect(sheet).toBeInViewport({ ratio: 1 });
