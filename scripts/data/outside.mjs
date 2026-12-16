@@ -2476,7 +2476,67 @@ const SOURCES = [
     needs: '113',
     run: countryTexts,
   },
+  {
+    id: 'geoboundaries-adm1',
+    file: 'geoboundaries/adm1.json',
+    from: 'geoBoundaries (https://www.geoboundaries.org), gbOpen',
+    licence: 'La de cada país, que su entrada dice; solo se guarda si es dominio público, CC0 o CC BY',
+    what: 'The first-level divisions of Kenya, South Sudan, Ghana and Morocco as geoBoundaries (gbOpen) has them, each country as its own GeoJSON file (geoboundaries/<ISO>-ADM1.geojson, named by its blob SHA-1 in this file), with the year it represents, its licence and its source, as this file says. A licence that is not public domain, CC0 or CC BY stops the whole source: nothing that is not accepted is kept',
+    es: 'Divisiones de primer nivel de Kenia, Sudán del Sur, Ghana y Marruecos',
+    needs: '38',
+    run: geoBoundaries,
+  },
 ];
+
+/* ------------------------------------------------------------------ geoBoundaries */
+
+/**
+ * The first-level divisions of the four countries whose maps of the game are out of date: Kenya (47 counties
+ * since 2013, where the game still has eight old provinces), Ghana (16 regions since 2019, where the game has
+ * ten), Morocco (12 regions) and South Sudan (10 states). geoBoundaries keeps each of them with its licence.
+ */
+const GB_COUNTRIES = ['KEN', 'SSD', 'GHA', 'MAR'];
+
+/** Whether a licence is one the project accepts: public domain, CC0 or CC BY, and not CC BY-SA, -NC or -ND. */
+function licenceAccepted(licence) {
+  const s = licence.trim();
+  return /^(cc0|public domain)/i.test(s) || /^cc[- ]by(?![- ]?(sa|nc|nd))/i.test(s);
+}
+
+async function geoBoundaries(source, keep) {
+  const countries = [];
+  const refused = [];
+  for (const iso of GB_COUNTRIES) {
+    const { body } = await request(`https://www.geoboundaries.org/api/current/gbOpen/${iso}/ADM1/`, { timeout: 60_000 });
+    const meta = JSON.parse(body.toString('utf8'));
+    const licence = String(meta.boundaryLicense ?? '').trim();
+    if (!licenceAccepted(licence)) {
+      refused.push(`${iso} (${licence || 'sin licencia'})`);
+      continue;
+    }
+    if (!meta.gjDownloadURL) throw new Error(`${iso}: geoBoundaries no dice dónde está su mapa`);
+    const { body: geo } = await request(meta.gjDownloadURL, { timeout: 180_000 });
+    const map = JSON.parse(geo.toString('utf8'));
+    if (map.type !== 'FeatureCollection' || !Array.isArray(map.features) || !map.features.length) {
+      throw new Error(`${iso}: el mapa no es una colección de divisiones`);
+    }
+    const file = `geoboundaries/${iso}-ADM1.geojson`;
+    keep(file, geo);
+    countries.push({
+      iso,
+      file,
+      blob: blobSha(geo),
+      licence,
+      year: meta.boundaryYearRepresented ?? null,
+      name: meta.boundaryName ?? null,
+      source: meta.boundarySource ?? null,
+      divisions: map.features.length,
+    });
+  }
+  if (refused.length) throw new Error(`licencia que no se admite: ${refused.join(', ')}`);
+  const text = `${JSON.stringify({ v: 1, source: 'geoBoundaries (https://www.geoboundaries.org), gbOpen', countries }, null, 1)}\n`;
+  return { text, note: countries.map((c) => `${c.iso} ${c.divisions}`).join(', ') };
+}
 
 /**
  * The places that the pending points of the roadmap would read from, each asked for something small: the
