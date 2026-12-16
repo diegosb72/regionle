@@ -7,9 +7,9 @@ Qué se trae y de dónde lo dice `scripts/data/outside.mjs`, en la rama del jueg
 
 ## Última descarga: 2026-12-16
 
-Hecha con `arena/baec5cdd-regionle@617d8b9`. Lo que no se pidió esta vez sigue en la rama `datos` como estaba.
+Hecha con `arena/baec5cdd-regionle@609b446`. Lo que no se pidió esta vez sigue en la rama `datos` como estaba.
 
 | Archivo | Qué es | De dónde | Licencia | Resultado |
 | --- | --- | --- | --- | --- |
-| `geoboundaries/adm1.json` | Divisiones de primer nivel de Kenia, Sudán del Sur, Ghana y Marruecos | geoBoundaries (https://www.geoboundaries.org), gbOpen | La de cada país, que su entrada dice: dominio público, CC0, CC BY, CC BY-SA u ODbL (nunca NC ni ND) | 1,4 kB · KEN 47, SSD 10, GHA 16, MAR 12 |
-| `wikidata/iso-3166-2.json` | Códigos ISO 3166-2 de las divisiones de Kenia, Ghana, Marruecos y Sudán del Sur | Wikidata (https://www.wikidata.org) | CC0 1.0 | 16 kB · 186 códigos (KE 55, GH 17, MA 104, SS 10) |
+| `wikidata/region-population.json` | Población de las divisiones de los mapas | Wikidata (https://www.wikidata.org) | CC0 1.0 | 291 kB · 3937 de 4518 divisiones tienen cifra (3800 por su identificador, 3 por uno que cambió, 3 por la entidad que la sustituyó, 64 por su código ISO, 67 por su nombre) |
+| `flags/regions.json` | Banderas de las divisiones de los mapas | Wikidata (https://www.wikidata.org) y Wikimedia Commons (https://commons.wikimedia.org) | La de cada archivo, que su entrada dice: dominio público o una licencia libre | 1266 kB · 2373 de 4688 tienen bandera; 2364 archivos: 85 descargados (27.731 kB, con 1 imágenes), 2279 que ya estaban |
