@@ -1,21 +1,35 @@
 {
-  "when": "2026-12-16T10:01:13.189Z",
-  "from": "arena/baec5cdd-regionle@a3e612c",
+  "when": "2026-12-16T12:01:33.789Z",
+  "from": "arena/baec5cdd-regionle@617d8b9",
   "workflow": "same",
   "sources": [
     {
       "id": "geoboundaries-adm1",
       "file": "geoboundaries/adm1.json",
       "from": "geoBoundaries (https://www.geoboundaries.org), gbOpen",
-      "licence": "La de cada país, que su entrada dice; solo se guarda si es dominio público, CC0 o CC BY",
-      "what": "The first-level divisions of Kenya, South Sudan, Ghana and Morocco as geoBoundaries (gbOpen) has them, each country as its own GeoJSON file (geoboundaries/<ISO>-ADM1.geojson, named by its blob SHA-1 in this file), with the year it represents, its licence and its source, as this file says. A country whose licence is not public domain, CC0 or CC BY is not kept, and the file says which ones were left out and why",
+      "licence": "La de cada país, que su entrada dice: dominio público, CC0, CC BY, CC BY-SA u ODbL (nunca NC ni ND)",
+      "what": "The first-level divisions of Kenya, South Sudan, Ghana and Morocco as geoBoundaries (gbOpen) has them, each country as its own GeoJSON file (geoboundaries/<ISO>-ADM1.geojson, named by its blob SHA-1 in this file), with the year it represents, its licence and its source, as this file says. A country whose licence is not public domain, CC0, CC BY, CC BY-SA or ODbL is not kept, and the file says which ones were left out and why",
       "es": "Divisiones de primer nivel de Kenia, Sudán del Sur, Ghana y Marruecos",
       "needs": "38",
       "ok": true,
-      "bytes": 978,
-      "blob": "e06f47af5c8cdb0717441b7c06c7dff1ab1dcdd3",
-      "note": "KEN 47, SSD 10; sin licencia admitida: GHA, MAR",
-      "ms": 1196
+      "bytes": 1370,
+      "blob": "cb2225e6ec6da0b1761dd6b8dd07cb56b3d5829b",
+      "note": "KEN 47, SSD 10, GHA 16, MAR 12",
+      "ms": 1903
+    },
+    {
+      "id": "wikidata-iso-3166-2",
+      "file": "wikidata/iso-3166-2.json",
+      "from": "Wikidata (https://www.wikidata.org)",
+      "licence": "CC0 1.0",
+      "what": "The ISO 3166-2 code (P300) of each first-level division of Kenya, Ghana, Morocco and South Sudan that Wikidata has, with its Wikidata entity (wd) and what it is (kind: P31), so that the divisions of geoBoundaries can be given their Wikidata entity by their code",
+      "es": "Códigos ISO 3166-2 de las divisiones de Kenia, Ghana, Marruecos y Sudán del Sur",
+      "needs": "38",
+      "ok": true,
+      "bytes": 15625,
+      "blob": "00aa4eaea7cbdb9298f286cbb3e5e8ae2019ddcb",
+      "note": "186 códigos (KE 55, GH 17, MA 104, SS 10)",
+      "ms": 655
     }
   ],
   "reach": []

@@ -21,16 +21,27 @@
    "name": "South Sudan",
    "source": "South Sudan Information Management Working Group (IMWG), National Bureau of Statistics (NBS), and OCHA, OCHA South Sudan",
    "divisions": 10
-  }
- ],
- "refused": [
+  },
   {
    "iso": "GHA",
-   "licence": "Creative Commons Attribution-ShareAlike 2.0"
+   "file": "geoboundaries/GHA-ADM1.geojson",
+   "blob": "9472a15e79350f3b65c8761679c8c341b3675e1a",
+   "licence": "Creative Commons Attribution-ShareAlike 2.0",
+   "year": "2021",
+   "name": "Ghana",
+   "source": "Open Street Map",
+   "divisions": 16
   },
   {
    "iso": "MAR",
-   "licence": "Open Data Commons Open Database License 1.0"
+   "file": "geoboundaries/MAR-ADM1.geojson",
+   "blob": "988e4fc8889068dabca62d049ec9ab88856bcc2b",
+   "licence": "Open Data Commons Open Database License 1.0",
+   "year": "2017",
+   "name": "Morocco",
+   "source": "OpenStreetMap, Wambacher",
+   "divisions": 12
   }
- ]
+ ],
+ "refused": []
 }
