@@ -697,7 +697,7 @@
 "GH": [
 ["GH-AH",0,"Ashanti","","259a948921.svg",1.5],
 ["GH-AA",0,"Gran Acra","Greater Accra","bb44c79c4e.svg",1.5],
-["GH-WP",0,"Occidental","Western","2255d803e4.webp",1.59],
+["GH-WP",0,"Occidental","Western Region","2255d803e4.webp",1.59],
 ["GH-TV",0,"Volta","","90dcd669fd.webp",1.5]
 ],
 "GL": [
@@ -929,7 +929,7 @@
 ["IT-LU",0,"Lucca","","e2c41865a4.svg",1.49,"f4d688fd09.webp"],
 ["IT-MN",0,"Mantua","","3c46a50a68.webp",1.5],
 ["IT-MS",0,"Massa y Carrara","Massa-Carrara","26058bc0b3.svg",1.5,"b64efa7962.webp"],
-["IT-MT",0,"Matera","","3bcd7cc50f.svg",1.5,"2a06073e91.webp"],
+["IT-MT",0,"Matera","","574a545596.svg",1.5,"87a3b13c23.webp"],
 ["IT-MI",0,"Milán","Milan","b650095f25.svg",1.49],
 ["IT-MO",0,"Módena","Modena","cf210c6ca4.svg",1.5,"6c77a641cf.webp"],
 ["IT-MB",0,"Monza y Brianza","Monza and Brianza","0c9d16510c.svg",1.5,"c7111a9630.webp"],
@@ -946,7 +946,8 @@
 ["IT-PE",0,"Pescara","","d942d2d4db.svg",1.5,"1ad655d60f.webp"],
 ["IT-PC",0,"Piacenza","","93ee3235c6.svg",1.5,"18ec88056e.webp"],
 ["IT-PI",0,"Pisa","","93ecfaf0c5.svg",1.5],
-["IT-PN",0,"Pordenone","","4d8ff1e9e4.svg",1.5,"559fb3551b.webp"],
+["IT-PT",0,"Pistoia","","bfbe871398.svg",1.5,"c72aa337c7.webp"],
+["IT-PN",0,"Pordenone","","43550d8abc.svg",1.5,"b2793753fe.webp"],
 ["IT-PZ",0,"Potenza","","8f788417ce.svg",1.47,"9830344ae6.webp"],
 ["IT-PO",0,"Prato","","b7b1506c4d.webp",1.5],
 ["IT-RG",0,"Ragusa","","ce663d170c.svg",1.5,"120def0c45.webp"],
@@ -963,13 +964,14 @@
 ["IT-SR",0,"Siracusa","Syracuse","e49f1f0de8.svg",1.5,"cff2204ea7.webp"],
 ["IT-SO",0,"Sondrio","","1cdd3cf83d.svg",1.5,"d33f7fecd6.webp"],
 ["IT-TA",0,"Tarento","Taranto","4483ec98ce.svg",1.48],
-["IT-TR",0,"Terni","","af138682f3.svg",1.47],
+["IT-TR",0,"Terni","","ee90a612e8.svg",1.5,"c32ec4b50e.webp"],
 ["IT-TP",0,"Trapani","","8bd1dbcd4c.webp",1.5],
 ["IT-TN",0,"Trentino","","547ae247d6.svg",1.5],
 ["IT-TV",0,"Treviso","","0a7a5f0c47.svg",1.5],
-["IT-UD",0,"Udine","","5652298529.svg",1.5],
+["IT-TS",0,"Trieste","","387d3cdcdf.svg",1.5,"045feef984.webp"],
+["IT-UD",0,"Udine","","1f8bcdbacc.svg",1.5,"ecdd76a53e.webp"],
 ["IT-VA",0,"Varese","","2e62d011a5.svg",1.49],
-["IT-VE",0,"Venecia","Venice","b6dd2a3f90.svg",2,"f7e38e08bc.webp"],
+["IT-VE",0,"Venecia","Venice","47e0763bc2.svg",2,"b75da4dc25.webp"],
 ["IT-VB",0,"Verbano-Cusio-Ossola","","55ead964d7.svg",1.5,"4dc635c415.webp"],
 ["IT-VR",0,"Verona","","4b9cdadffd.svg",1.5],
 ["IT-VV",0,"Vibo Valentia","","17a1b74b05.svg",1.5,"453dde37cc.webp"],
@@ -1025,7 +1027,26 @@
 ["JP-19",0,"Yamanashi","","f134c3aad4.svg",1.43]
 ],
 "KE": [
-["KE-110",0,"Nairobi","","16a2fc2940.svg",1.5]
+["KE-01",0,"Baringo","","7016537010.webp",1.5],
+["KE-02",0,"Bomet","","3e99439680.webp",1.5],
+["KE-04",0,"Busia","","aef35517f5.webp",1.67],
+["KE-05",0,"Elgeyo-Marakwet","","3c41af898f.webp",1.5],
+["KE-08",0,"Homa Bay","","f86a0d8305.webp",1.5],
+["KE-10",0,"Kajiado","","9ce5e7b261.webp",1.5],
+["KE-13",0,"Kiambu","","469aaf45e8.svg",1.42],
+["KE-14",0,"Kilifi","","a9c4aefdae.webp",1.66],
+["KE-20",0,"Laikipia","","58f98de7b9.webp",1.53],
+["KE-22",0,"Machakos","","80da2871ed.webp",1.67],
+["KE-24",0,"Mandera","","e464a6b84a.svg",1.67],
+["KE-25",0,"Marsabit","","381585bac6.webp",1.67],
+["KE-26",0,"Meru","","16cfb9cc9b.webp",1.6],
+["KE-28",0,"Mombasa","","552b79336b.webp",1.5],
+["KE-30",0,"Nairobi","","16a2fc2940.svg",1.5],
+["KE-32",0,"Nandi","","fc77045e8a.svg",1.67,"6c8507bc7c.webp"],
+["KE-35",0,"Nyandarua","","b4a6565517.webp",1.44],
+["KE-37",0,"Samburu","","4a1f8ccb6d.webp",1.95],
+["KE-39",0,"Taita Taveta","","c6db4e2eb9.webp",1.99],
+["KE-47",0,"West Pokot","","9521d752a7.webp",1.67]
 ],
 "KG": [
 ["KG-B",0,"Batken","","86c3f8d939.svg",2],
@@ -1040,7 +1061,7 @@
 "KM": [
 ["KM-A",0,"Anjouan","","4ba228e145.svg",1.5],
 ["KM-G",0,"Gran Comora","Grande Comore","adf8ee530c.svg",1.5],
-["KM-M",0,"Mohéli","","b4f98ed878.svg",1.5]
+["KM-M",0,"Mohéli","","7ced486f4c.svg",1.5]
 ],
 "KR": [
 ["KR-26",0,"Busan","","17e663e34c.svg",1.5],
@@ -1094,7 +1115,9 @@
 ["LK-9",1,"Sabaragamuwa","","fffd9125b0.webp",1.6],
 ["LK-3",1,"Sur","Southern","d9293c2886.webp",1.66],
 ["LK-8",1,"Uva","","2b3d63bc53.svg",1.43],
-["LK-44",0,"Vavuniya","","c10b9a1d3e.webp",1.78]
+["LK-43",0,"Mannar","","2c2e001937.webp",1.5],
+["LK-45",0,"Mullaitivu","","62b72e0b58.webp",1.5],
+["LK-44",0,"Vavuniya","","4d800e16aa.webp",1.5]
 ],
 "LR": [
 ["LR-BM",0,"Bomi","","ce128e7f0f.svg",1.67],
@@ -1225,8 +1248,8 @@
 ["LV-109",0,"Vilanu","Viļāni","d81a2bc550.webp",2]
 ],
 "MA": [
-["MA-05",0,"Fez-Bulmán","Fès-méknas-boulmane","0812d74210.webp",1.53],
-["MA-07",0,"Rabat-Salé-Zemur-Zaer","Rabat-Salé-Zemmour-Zaër","d077cff5ec.svg",1.5]
+["MA-05",0,"Béni Mellal-Jenifra","Béni Mellal-Khénifra","0812d74210.webp",1.53],
+["MA-07",0,"Marrakech-Safi","","8c08a34808.svg",1.5]
 ],
 "MD": [
 ["MD-AN",0,"Anenii Noi","","cfd535cf9f.svg",1.5],
@@ -1361,6 +1384,7 @@
 ["MK-10",0,"Valandovo","","21067612a2.svg",2],
 ["MK-11",0,"Vasilevo","","2e33a8ceac.svg",1.75],
 ["MK-13",0,"Veles","","dcd72a08dc.svg",2],
+["MK-12",0,"Vevčani","","188709e073.svg",2],
 ["MK-14",0,"Vinica","","7d45b47aae.svg",1.68],
 ["MK-15",0,"Vraneštica","","b85791b71b.webp",0.56],
 ["MK-16",0,"Vrapčište","","58cc37d8fd.svg",1.79],
@@ -1983,12 +2007,18 @@
 ],
 "SI": [
 ["SI-002",0,"Beltinci","","37b2157397.svg",2],
+["SI-148",0,"Benedikt","","2ade60d4eb.webp",0.5],
+["SI-149",0,"Bistrica ob Sotli","","09818b2671.webp",0.5],
+["SI-003",0,"Bled","","1d5c00b099.svg",2],
 ["SI-150",0,"Bloke","","3be53da367.svg",2.5],
 ["SI-004",0,"Bohinj","","9aa78c2ce9.svg",3],
+["SI-006",0,"Bovec","","0295c4309a.webp",0.5],
 ["SI-151",0,"Braslovče","","be4319e5f6.svg",2],
 ["SI-007",0,"Brda","","78a37b01bc.webp",2],
 ["SI-011",0,"Celje","","98263784a0.svg",2],
 ["SI-012",0,"Cerklje na Gorenjskem","","a3df13178d.svg",1.67],
+["SI-013",0,"Cerknica","","132a626fc6.svg",2.5],
+["SI-153",0,"Cerkvenjak","","d534576c8c.webp",0.67],
 ["SI-017",0,"Črnomelj","","7c1fa34a29.svg",2],
 ["SI-158",0,"Grad","","a37c3f094a.webp",2],
 ["SI-040",0,"Izola","","af8b4409a0.webp",2],
@@ -1999,6 +2029,7 @@
 ["SI-061",0,"Liubliana","Ljubljana","7ec39a5c8d.svg",2],
 ["SI-167",0,"Lovrenc na Pohorju","","407dbe4bf1.svg",2.5],
 ["SI-070",0,"Maribor","","ca6d8df9b2.svg",2,"b307ec4ca3.webp"],
+["SI-072",0,"Mengeš","","9b5adb6406.webp",0.33],
 ["SI-080",0,"Murska Sobota","","88e3e0166c.svg",3],
 ["SI-084",0,"Nova Gorica","","6cb1dfb914.svg",2],
 ["SI-090",0,"Piran","","8fe4dcfa8a.webp",2],
@@ -2066,7 +2097,7 @@
 ["SV-SV",0,"San Vicente","","02426594a9.svg",1.67],
 ["SV-SA",0,"Santa Ana","","034c8862f0.svg",1.67,"29b09af5b0.webp"],
 ["SV-SO",0,"Sonsonate","","a8a2b79890.webp",1.87],
-["SV-US",0,"Usulután","","d2d5ff69d8.svg",1.5]
+["SV-US",0,"Usulután","","d60372b59b.svg",1.5]
 ],
 "TH": [
 ["TH-37",0,"Amnat Charoen","","8dd7dfe914.webp",1.5],
@@ -2088,6 +2119,7 @@
 ["TH-52",0,"Lampang","","e5cbfcf6f6.webp",1.5],
 ["TH-51",0,"Lamphun","","d3c3da401c.webp",1.5],
 ["TH-42",0,"Loei","","910462c16d.svg",1.5],
+["TH-16",0,"Lopburi","","a21939c0e4.webp",1.5],
 ["TH-58",0,"Mae Hong Son","","24607dd206.webp",1.5],
 ["TH-44",0,"Maha Sarakham","","8918ddf7ad.svg",1.5,"2656917c73.webp"],
 ["TH-49",0,"Mukdahan","","45b7db8a0b.svg",1.5,"e9c157a9d9.webp"],
@@ -2129,6 +2161,7 @@
 ["TH-33",0,"Sisaket","Si Sa Ket","0e3955417f.svg",1.5,"b959533c14.webp"],
 ["TH-90",0,"Songkhla","","4ea720afd4.svg",1.5],
 ["TH-64",0,"Sukhothai","","267206c0d9.svg",1.5,"b67004cae8.webp"],
+["TH-72",0,"Suphanburi","Suphan Buri","76bdd2daa9.webp",1.5],
 ["TH-84",0,"Surat Thani","","17e1707386.svg",1.5,"add39a2bb2.webp"],
 ["TH-32",0,"Surin","","99bcb250e8.svg",1.5,"416f8b028c.webp"],
 ["TH-63",0,"Tak","","53efcc3001.svg",1.5,"4672e4de48.webp"],
@@ -2255,7 +2288,7 @@
 ["US-VT",0,"Vermont","","6050e13277.svg",1.67,"01d99f1b91.webp"],
 ["US-VA",0,"Virginia","","0092f548c0.svg",1.5,"b19c1d9957.webp"],
 ["US-WV",0,"Virginia Occidental","West Virginia","5371c14972.svg",1.9,"eb8f306cb3.webp"],
-["US-WA",0,"Washington","","f969251924.svg",1.6,"75dbc3a875.webp"],
+["US-WA",0,"Washington","","90da76d5bf.svg",1.68,"dd35e9564b.webp"],
 ["US-DC",0,"Washington D. C.","District of Columbia","ab521a10e5.svg",2],
 ["US-WI",0,"Wisconsin","","1e660439a8.svg",1.5,"1fbd3e712b.webp"],
 ["US-WY",0,"Wyoming","","2be7567401.svg",1.43]

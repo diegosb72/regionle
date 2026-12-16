@@ -687,6 +687,8 @@ export const TRUST_ES = new Set(
 
 /** Per-unit name overrides, keyed by final unit id. */
 export const UNIT_NAME = {
+  // Ghana: geoBoundaries calls its Northern Region «Northern Region»; the game has always said «Northern», and «Norte» in Spanish.
+  'GH-NP': { es: 'Norte', en: 'Northern', lo: 'Northern', al: ['Northern Region'] },
   // México
   'MX-CMX': { es: 'Ciudad de México', en: 'Mexico City', lo: 'Ciudad de México', al: ['CDMX', 'Distrito Federal', 'México D. F.', 'DF'] },
   'MX-MEX': { es: 'Estado de México', en: 'State of Mexico', lo: 'Estado de México', al: ['México', 'Edomex', 'Mexico'] },

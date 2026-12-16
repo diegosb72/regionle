@@ -154,7 +154,7 @@ describe('what is published of the flags of the divisions (public/data/alike/lan
     expect(LANDS.v).toBe(1);
     expect(LANDS.n).toBe(wanted.length);
     expect(LANDS.of).toBe(markOf(wanted));
-    expect(wanted.length).toBe(2061);
+    expect(wanted.length).toBe(2094);
     expect(new Set(wanted.map(([country]) => country)).size).toBe(116);
   });
 
@@ -202,8 +202,8 @@ describe('the flags of the regions of a set of countries (lib/flagLand.ts)', () 
   it('are those of each country that has any, under their own names, each picture once', () => {
     expect(cards.size).toBe(116);
     // Three fewer than the files there are: pictures that are the same as another of their country, under another file.
-    expect([...cards.values()].flat()).toHaveLength(2058);
-    expect(LANDS.n).toBe(2061);
+    expect([...cards.values()].flat()).toHaveLength(2091);
+    expect(LANDS.n).toBe(2094);
     for (const [key, list] of cards) {
       const owner = world.find((c) => c.key === key)!;
       expect(owner, key).toBeTruthy();
@@ -291,7 +291,7 @@ describe('the flags of the regions of a set of countries (lib/flagLand.ts)', () 
         asked++;
       }
     }
-    expect(asked).toBe(2058);
+    expect(asked).toBe(2091);
     // The right one is not always in the same place.
     expect([...places].sort()).toEqual([0, 1, 2, 3]);
     // …and with the countries of one continent alone it is the same.

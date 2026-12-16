@@ -1185,7 +1185,6 @@ export const REGION_CAPITAL_FIXES = {
   LK: { g1: { 'LK-1': ['Colombo'], 'LK-6': ['Kurunegala'] } },
   LR: { f: { 'LR-BM': ['Tubmanburg'] } },
   LS: { f: { 'LS-B': ['Butha-Buthe'], 'LS-C': ['Hlotse', 'Leribe'] } },
-  MA: { f: { 'MA-03': ['Alhucemas', 'Al Hoceima', 'Al-Hoceima'] } },
   MR: { f: { 'MR-11': ['Zuérate', 'Zouérat', 'Zouerate', 'Zouérate'] } },
   MY: { f: { 'MY-10': ['Shah Alam'] } },
   MZ: { f: { 'MZ-I': ['Inhambane'] } },
@@ -1231,7 +1230,6 @@ export const REGION_CAPITAL_EN = {
   PA: { 'Ciudad de Panamá': 'Panama City' },
   // Cities that Natural Earth does not have.
   FR: { Carcasona: 'Carcassonne', Angulema: 'Angoulême', Aviñón: 'Avignon' },
-  MA: { Alhucemas: 'Al Hoceima' },
   RU: { Magás: 'Magas' },
   // Labels that are not the name English uses: an accent or an apostrophe of difference, the kind of place
   // added to the name, the name of the governorate.
