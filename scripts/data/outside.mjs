@@ -2481,7 +2481,7 @@ const SOURCES = [
     file: 'geoboundaries/adm1.json',
     from: 'geoBoundaries (https://www.geoboundaries.org), gbOpen',
     licence: 'La de cada país, que su entrada dice; solo se guarda si es dominio público, CC0 o CC BY',
-    what: 'The first-level divisions of Kenya, South Sudan, Ghana and Morocco as geoBoundaries (gbOpen) has them, each country as its own GeoJSON file (geoboundaries/<ISO>-ADM1.geojson, named by its blob SHA-1 in this file), with the year it represents, its licence and its source, as this file says. A licence that is not public domain, CC0 or CC BY stops the whole source: nothing that is not accepted is kept',
+    what: 'The first-level divisions of Kenya, South Sudan, Ghana and Morocco as geoBoundaries (gbOpen) has them, each country as its own GeoJSON file (geoboundaries/<ISO>-ADM1.geojson, named by its blob SHA-1 in this file), with the year it represents, its licence and its source, as this file says. A country whose licence is not public domain, CC0 or CC BY is not kept, and the file says which ones were left out and why',
     es: 'Divisiones de primer nivel de Kenia, Sudán del Sur, Ghana y Marruecos',
     needs: '38',
     run: geoBoundaries,
@@ -2497,10 +2497,14 @@ const SOURCES = [
  */
 const GB_COUNTRIES = ['KEN', 'SSD', 'GHA', 'MAR'];
 
-/** Whether a licence is one the project accepts: public domain, CC0 or CC BY, and not CC BY-SA, -NC or -ND. */
+/**
+ * Whether a licence is one the project accepts: public domain, CC0 or CC BY (3.0 IGO included), and not any
+ * with ShareAlike, NonCommercial or NoDerivatives, nor the Open Database Licence.
+ */
 function licenceAccepted(licence) {
   const s = licence.trim();
-  return /^(cc0|public domain)/i.test(s) || /^cc[- ]by(?![- ]?(sa|nc|nd))/i.test(s);
+  if (/share|noncommercial|non-commercial|noderiv|no-deriv|\bsa\b|\bnc\b|\bnd\b|\bodbl\b|open data commons/i.test(s)) return false;
+  return /^(cc0|public domain)/i.test(s) || /\bcreative commons attribution\b|\bcc[- ]by\b/i.test(s);
 }
 
 async function geoBoundaries(source, keep) {
@@ -2511,7 +2515,7 @@ async function geoBoundaries(source, keep) {
     const meta = JSON.parse(body.toString('utf8'));
     const licence = String(meta.boundaryLicense ?? '').trim();
     if (!licenceAccepted(licence)) {
-      refused.push(`${iso} (${licence || 'sin licencia'})`);
+      refused.push({ iso, licence: licence || 'sin licencia' });
       continue;
     }
     if (!meta.gjDownloadURL) throw new Error(`${iso}: geoBoundaries no dice dónde está su mapa`);
@@ -2533,9 +2537,11 @@ async function geoBoundaries(source, keep) {
       divisions: map.features.length,
     });
   }
-  if (refused.length) throw new Error(`licencia que no se admite: ${refused.join(', ')}`);
-  const text = `${JSON.stringify({ v: 1, source: 'geoBoundaries (https://www.geoboundaries.org), gbOpen', countries }, null, 1)}\n`;
-  return { text, note: countries.map((c) => `${c.iso} ${c.divisions}`).join(', ') };
+  // A country under a licence that is not accepted is not kept (and its file is not written): the rest are.
+  if (!countries.length) throw new Error(`ningún país con una licencia admitida: ${refused.map((r) => `${r.iso} (${r.licence})`).join(', ')}`);
+  const text = `${JSON.stringify({ v: 1, source: 'geoBoundaries (https://www.geoboundaries.org), gbOpen', countries, refused }, null, 1)}\n`;
+  const note = `${countries.map((c) => `${c.iso} ${c.divisions}`).join(', ')}${refused.length ? `; sin licencia admitida: ${refused.map((r) => r.iso).join(', ')}` : ''}`;
+  return { text, note };
 }
 
 /**
