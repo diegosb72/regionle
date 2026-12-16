@@ -5,10 +5,10 @@ La escribe el flujo «Traer datos» (pestaña *Actions*), cuando alguien pulsa s
 juego cambia la lista de lo que pide (`scripts/data/pedido.txt`); nadie más escribe aquí.
 Qué se trae y de dónde lo dice `scripts/data/outside.mjs`, en la rama del juego.
 
-## Última descarga: 2026-11-27
+## Última descarga: 2026-12-16
 
-Hecha con `main@6c164bb`. Lo que no se pidió esta vez sigue en la rama `datos` como estaba.
+Hecha con `arena/baec5cdd-regionle@7568f08`. Lo que no se pidió esta vez sigue en la rama `datos` como estaba.
 
 | Archivo | Qué es | De dónde | Licencia | Resultado |
 | --- | --- | --- | --- | --- |
-| `photos/photos.json` | Fotografías de las fichas de los países | Wikimedia Commons (https://commons.wikimedia.org) | La de cada archivo, que su entrada dice: dominio público o una licencia libre | 162 kB · 300 fotografías de 249 fichas: 300 traídas (199.547 kB) |
+| `geoboundaries/adm1.json` | Divisiones de primer nivel de Kenia, Sudán del Sur, Ghana y Marruecos | geoBoundaries (https://www.geoboundaries.org), gbOpen | La de cada país, que su entrada dice; solo se guarda si es dominio público, CC0 o CC BY | **sin leer**: licencia que no se admite: SSD (Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)), GHA (Creative Commons Attribution-ShareAlike 2.0), MAR (Open Data Commons Open Databa |

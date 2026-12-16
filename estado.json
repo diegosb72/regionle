@@ -1,47 +1,19 @@
 {
-  "when": "2026-11-27T14:17:27.868Z",
-  "from": "main@6c164bb",
+  "when": "2026-12-16T09:58:58.079Z",
+  "from": "arena/baec5cdd-regionle@7568f08",
   "workflow": "same",
   "sources": [
     {
-      "id": "photos",
-      "file": "photos/photos.json",
-      "from": "Wikimedia Commons (https://commons.wikimedia.org)",
-      "licence": "La de cada archivo, que su entrada dice: dominio público o una licencia libre",
-      "what": "The photographs that the sheets of the countries show, each a file of Commons that a sheet names (scripts/data/profiles/<country>.json), the one chosen for the head of a country nobody has written of (scripts/data/profiles-heads.json), or a further photograph in its gallery (scripts/data/profiles-gallery.json). items: the titles of those of each sheet, by the id of its country (photos). files: what Commons says of each file, by its title: SHA-1, bytes, MIME type, width and height of the original, licence and its address, author, credit, whether it must be attributed, restrictions other than copyright, and its page; and where the picture of it that Wikimedia draws, 1920 px wide, is kept in this branch (picture): the original is not brought. The pictures are under photos/files, each named after the SHA-1 of its original.",
-      "es": "Fotografías de las fichas de los países",
-      "needs": "113",
-      "ok": true,
-      "bytes": 162119,
-      "blob": "e42ea4404b8dac7eacbc8d99fc72ff731d60a035",
-      "note": "300 fotografías de 249 fichas: 300 traídas (199.547 kB)",
-      "detail": {
-        "asked": 300,
-        "found": 300,
-        "files": {
-          "all": 300,
-          "missing": 0,
-          "brought": 300,
-          "left": 0,
-          "bytes": 199547405
-        },
-        "licences": {
-          "CC BY-SA 4.0": 137,
-          "CC BY-SA 3.0": 59,
-          "CC BY 2.0": 25,
-          "CC BY-SA 2.0": 20,
-          "Public domain": 18,
-          "CC BY 3.0": 14,
-          "CC0": 12,
-          "CC BY 4.0": 7,
-          "CC BY-SA 2.5": 4,
-          "CC BY 2.5": 2,
-          "CC BY-SA 2.0 fr": 1,
-          "CC BY-SA 3.0 nl": 1
-        },
-        "undone": []
-      },
-      "ms": 190379
+      "id": "geoboundaries-adm1",
+      "file": "geoboundaries/adm1.json",
+      "from": "geoBoundaries (https://www.geoboundaries.org), gbOpen",
+      "licence": "La de cada país, que su entrada dice; solo se guarda si es dominio público, CC0 o CC BY",
+      "what": "The first-level divisions of Kenya, South Sudan, Ghana and Morocco as geoBoundaries (gbOpen) has them, each country as its own GeoJSON file (geoboundaries/<ISO>-ADM1.geojson, named by its blob SHA-1 in this file), with the year it represents, its licence and its source, as this file says. A licence that is not public domain, CC0 or CC BY stops the whole source: nothing that is not accepted is kept",
+      "es": "Divisiones de primer nivel de Kenia, Sudán del Sur, Ghana y Marruecos",
+      "needs": "38",
+      "ok": false,
+      "error": "licencia que no se admite: SSD (Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)), GHA (Creative Commons Attribution-ShareAlike 2.0), MAR (Open Data Commons Open Databa",
+      "ms": 1469
     }
   ],
   "reach": []
