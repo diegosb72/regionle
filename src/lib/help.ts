@@ -41,8 +41,8 @@ const comesBack = (): string =>
 /** The other ways the question-by-question games can be played. */
 const formats = (): string =>
   L(
-    'Para más reto, elige antes de empezar otro formato: «Examen» (sin correcciones hasta el final, y con nota), «Contrarreloj» (un minuto) o «Supervivencia» (tres vidas). Por defecto hay un intento por pregunta y no hay pistas. También puedes jugar «Contra tu fantasma» al terminar una partida, o «Dos jugadores» para jugar por turnos en el mismo dispositivo. Estos valores se cambian en «Reglas».',
-    'For more of a challenge, choose another format before starting: “Exam” (no marks until the end, and a grade), “Time attack” (one minute) or “Survival” (three lives). By default there is one try per question and no hints. You can also play “Against your ghost” when a game ends, or “Two players” to take turns on one device. These settings are changed in “Rules”.',
+    'Para más reto, elige antes otro formato: «Examen» (sin correcciones hasta el final, con nota), «Contrarreloj» (un minuto) o «Supervivencia» (tres vidas). Por defecto, un intento por pregunta y sin pistas. Al terminar, puedes jugar «Contra tu fantasma»; «Dos jugadores» va por turnos en un mismo dispositivo. Se cambia en «Reglas».',
+    'For more of a challenge, choose another format first: “Exam” (no marks until the end, with a grade), “Time attack” (one minute) or “Survival” (three lives). By default, one try per question and no hints. When a game ends, you can play “Against your ghost”; “Two players” takes turns on one device. These are changed in “Rules”.',
   );
 
 /** The menu of hints of the question-by-question games. */
@@ -126,8 +126,8 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
         ),
         aid: L('Al escribir un nombre, «Una letra» te enseña la siguiente. «No lo sé» da la respuesta, y la pregunta vuelve más tarde.', 'When typing a name, “A letter” shows you the next one. “I don\'t know” gives the answer, and the question comes back later.'),
         tip: L(
-          'Unas pocas lecciones al día rinden más que una tarde entera. Si ya te sabes parte del mapa, «Haz la prueba de nivel», en la primera lección, pregunta cada pieza una vez, sin pistas, y las lecciones se saltan las que aciertes. El orden en que llegan las piezas (por zonas, por tamaño o alfabético) se elige en los ajustes.',
-          'A few lessons a day do more than a whole afternoon. If you already know part of the map, “Take the placement test”, in the first lesson, asks each piece once, with no hints, and the lessons skip the ones you get right. The order the pieces come in (by area, by size or by name) is chosen in the settings.',
+          'Unas pocas lecciones al día rinden más que una tarde entera. Si ya sabes parte del mapa, «Haz la prueba de nivel», en la primera lección, pregunta cada pieza una vez, sin pistas, y se saltan las que aciertes. El orden de las piezas (por zonas, por tamaño o alfabético) se elige en los ajustes.',
+          'A few lessons a day do more than a whole afternoon. If you already know part of the map, “Take the placement test”, in the first lesson, asks each piece once, with no hints, and skips the ones you get right. The order of the pieces (by area, size or name) is set in the settings.',
         ),
       };
     case 'cards':
@@ -844,8 +844,8 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
           L('La partida acaba cuando todas tienen pareja.', 'The game ends when every card has its pair.'),
         ],
         score: L(
-          'Cuenta las parejas que haces sin un intento de más. Falla quien levanta una carta cuya pareja ya había salido y no va a por ella, o la junta con otra que ya había visto y no era la suya. Levantar dos cartas nuevas que no casan no es fallo. El juego guarda tu mejor partida de cada tamaño, con menos intentos.',
-          'Pairs are counted by how many you make without a turn too many. A miss is turning a card whose other half has already come up without going for it, or putting it with one you had already seen that was not its pair. Turning two new cards that do not match is no miss. The game keeps your best game of each size, with the fewest turns.',
+          'Cuenta las parejas que haces sin un intento de más. Falla quien levanta una carta cuya pareja ya había salido sin ir a por ella, o la junta con otra que ya había visto y no era su pareja. Dos cartas nuevas que no casan no son fallo. Se guarda la mejor partida de cada tamaño, con menos intentos.',
+          'Pairs are counted by how many you make without a turn too many. A miss is turning a card whose pair has already come up without going for it, or matching it with a card you had seen that was not its pair. Turning two new cards that do not match is no miss. The best game of each size is kept, with the fewest turns.',
         ),
         tip: L(
           'Si sabes de quién es la bandera, o de qué país es la capital, te basta con recordar dónde está una carta, no dos.',
@@ -895,8 +895,8 @@ export function helpOf(mode: Mode, section: Section): ModeHelp | null {
           L('Al cuarto fallo se acaba la partida, y el juego enseña los grupos que faltaban.', 'The fourth miss ends the game, and the game shows the groups that were left.'),
         ],
         score: L(
-          'Cuenta cada grupo que encuentras sin fallar antes y sin pista; si fallaste antes o usaste la pista, cuenta «con ayuda». Cuatro países con algo en común que no es ninguno de los grupos no son un fallo: el juego te dice qué es. Si te quedas sin intentos, los grupos que faltan cuentan como fallos; si terminas antes, no.',
-          'Each group found with no miss before and no hint counts; one found after a miss or with a hint counts as “with help”. Four countries sharing something that is none of the groups are not a miss: the game tells you what it is. If you run out of tries, the missing groups count as misses; if you finish first, they do not.',
+          'Cada grupo que encuentras cuenta sin fallar antes y sin pista; si fallaste antes o usaste la pista, cuenta «con ayuda». Cuatro países con algo en común que no es un grupo no son fallo: el juego dice qué es. Si se acaban los intentos, los grupos que faltan cuentan como fallos; si terminas antes, no.',
+          'Each group found with no miss before and no hint counts; one found after a miss or with a hint counts as “with help”. Four countries sharing something that is not a group are no miss: the game says what it is. If you run out of tries, the missing groups count as misses; if you finish first, they do not.',
         ),
         aid: L(
           '«Pista» te dice lo que tienen en común los de uno de los grupos que faltan; ese grupo ya no cuenta «a la primera». «Barajar» cambia los países de sitio, que a veces basta para ver un grupo.',
