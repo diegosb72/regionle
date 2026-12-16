@@ -1,0 +1,36 @@
+{
+ "v": 1,
+ "source": "geoBoundaries (https://www.geoboundaries.org), gbOpen",
+ "countries": [
+  {
+   "iso": "KEN",
+   "file": "geoboundaries/KEN-ADM1.geojson",
+   "blob": "1d6ce504f2166f82434074aa5f7507a45a17848f",
+   "licence": "Public Domain",
+   "year": "2020",
+   "name": "Kenya",
+   "source": "RCMRD GeoPortal, Africa GeoPortal",
+   "divisions": 47
+  },
+  {
+   "iso": "SSD",
+   "file": "geoboundaries/SSD-ADM1.geojson",
+   "blob": "e0fc9fadcdbdf01993f5589096f3ccceb679b4a5",
+   "licence": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+   "year": "2020",
+   "name": "South Sudan",
+   "source": "South Sudan Information Management Working Group (IMWG), National Bureau of Statistics (NBS), and OCHA, OCHA South Sudan",
+   "divisions": 10
+  }
+ ],
+ "refused": [
+  {
+   "iso": "GHA",
+   "licence": "Creative Commons Attribution-ShareAlike 2.0"
+  },
+  {
+   "iso": "MAR",
+   "licence": "Open Data Commons Open Database License 1.0"
+  }
+ ]
+}

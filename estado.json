@@ -1,6 +1,6 @@
 {
-  "when": "2026-12-16T09:58:58.079Z",
-  "from": "arena/baec5cdd-regionle@7568f08",
+  "when": "2026-12-16T10:01:13.189Z",
+  "from": "arena/baec5cdd-regionle@a3e612c",
   "workflow": "same",
   "sources": [
     {
@@ -8,12 +8,14 @@
       "file": "geoboundaries/adm1.json",
       "from": "geoBoundaries (https://www.geoboundaries.org), gbOpen",
       "licence": "La de cada país, que su entrada dice; solo se guarda si es dominio público, CC0 o CC BY",
-      "what": "The first-level divisions of Kenya, South Sudan, Ghana and Morocco as geoBoundaries (gbOpen) has them, each country as its own GeoJSON file (geoboundaries/<ISO>-ADM1.geojson, named by its blob SHA-1 in this file), with the year it represents, its licence and its source, as this file says. A licence that is not public domain, CC0 or CC BY stops the whole source: nothing that is not accepted is kept",
+      "what": "The first-level divisions of Kenya, South Sudan, Ghana and Morocco as geoBoundaries (gbOpen) has them, each country as its own GeoJSON file (geoboundaries/<ISO>-ADM1.geojson, named by its blob SHA-1 in this file), with the year it represents, its licence and its source, as this file says. A country whose licence is not public domain, CC0 or CC BY is not kept, and the file says which ones were left out and why",
       "es": "Divisiones de primer nivel de Kenia, Sudán del Sur, Ghana y Marruecos",
       "needs": "38",
-      "ok": false,
-      "error": "licencia que no se admite: SSD (Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)), GHA (Creative Commons Attribution-ShareAlike 2.0), MAR (Open Data Commons Open Databa",
-      "ms": 1469
+      "ok": true,
+      "bytes": 978,
+      "blob": "e06f47af5c8cdb0717441b7c06c7dff1ab1dcdd3",
+      "note": "KEN 47, SSD 10; sin licencia admitida: GHA, MAR",
+      "ms": 1196
     }
   ],
   "reach": []
