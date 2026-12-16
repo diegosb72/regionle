@@ -1130,6 +1130,6 @@ export function changelogMarkdown(releases: Release[] = RELEASES): string {
     'Lo que ha traído cada versión, de la más reciente a la primera. Es la misma lista que enseña el juego en',
     '«Acerca de»: sale de `src/lib/changelog.ts`, y este archivo se escribe a partir de ella con `npm test -- -u`.',
   ];
-  const body = releases.flatMap((r) => ['', `## ${r.version} — ${longDate(r.date)}`, '', ...r.es.map((line) => `- ${line}`)]);
+  const body = releases.flatMap((r) => ['', `## ${r.version} · ${longDate(r.date)}`, '', ...r.es.map((line) => `- ${line}`)]);
   return `${[...head, ...body].join('\n')}\n`;
 }

@@ -55,7 +55,7 @@ describe('what each version brought', () => {
       { version: '2.0.0', date: '2027-03-01', es: ['Una cosa.', 'Otra.'], en: ['One thing.', 'Another.'] },
       { version: '1.0.0', date: '2026-11-16', es: ['La primera.'], en: ['The first.'] },
     ]);
-    expect(text).toContain('\n## 2.0.0 — 1 de marzo de 2027\n\n- Una cosa.\n- Otra.\n\n## 1.0.0 — 16 de noviembre de 2026\n\n- La primera.\n');
+    expect(text).toContain('\n## 2.0.0 · 1 de marzo de 2027\n\n- Una cosa.\n- Otra.\n\n## 1.0.0 · 16 de noviembre de 2026\n\n- La primera.\n');
     expect(text).not.toContain('One thing');
     expect(text.endsWith('- La primera.\n')).toBe(true);
   });
