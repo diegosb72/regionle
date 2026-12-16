@@ -1354,6 +1354,13 @@ export const CITY_DROP = new Set([
 ]);
 
 /**
+ * Cities that belong to the country Natural Earth names even where its simplified outline does not reach them:
+ * Melilla lies off the coast of Morocco, and once Morocco's outline no longer covers it, the nearest outline is
+ * Morocco's, not Spain's.
+ */
+export const CITY_HOME = new Set(['Melilla|ESP']);
+
+/**
  * Towns on a border that Natural Earth files under the neighbour, as "NAME|ADM0_A3" → the country they
  * are in. Found by looking each city up in GeoNames; left alone, Saint-Louis was a city of Mauritania and
  * the capital of one of its regions.

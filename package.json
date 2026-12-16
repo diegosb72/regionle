@@ -66,6 +66,7 @@
     "d3-geo-projection": "^4.0.0",
     "jsdom": "^31.0.1",
     "jsqr": "^1.4.0",
+    "polygon-clipping": "^0.15.7",
     "polylabel": "^2.1.0",
     "sharp": "^0.35.5",
     "svgo": "^4.1.0",
