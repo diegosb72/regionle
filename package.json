@@ -24,6 +24,7 @@
     "data:check": "node scripts/data/check.mjs",
     "data:outside": "node scripts/data/outside.mjs",
     "data:flags": "node scripts/data/flags.mjs",
+    "data:historical": "node scripts/data/historical.mjs",
     "data:flag-lists": "node scripts/data/flags-lists.mjs",
     "data:flag-alike": "node scripts/data/flags-alike.mjs",
     "data:profiles": "node scripts/data/profiles.mjs",
