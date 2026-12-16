@@ -2477,16 +2477,54 @@ const SOURCES = [
     run: countryTexts,
   },
   {
+    id: 'wikidata-iso-3166-2',
+    file: 'wikidata/iso-3166-2.json',
+    from: 'Wikidata (https://www.wikidata.org)',
+    licence: 'CC0 1.0',
+    what: 'The ISO 3166-2 code (P300) of each first-level division of Kenya, Ghana, Morocco and South Sudan that Wikidata has, with its Wikidata entity (wd) and what it is (kind: P31), so that the divisions of geoBoundaries can be given their Wikidata entity by their code',
+    es: 'Códigos ISO 3166-2 de las divisiones de Kenia, Ghana, Marruecos y Sudán del Sur',
+    needs: '38',
+    run: wikidataIsoCodes,
+  },
+  {
     id: 'geoboundaries-adm1',
     file: 'geoboundaries/adm1.json',
     from: 'geoBoundaries (https://www.geoboundaries.org), gbOpen',
-    licence: 'La de cada país, que su entrada dice; solo se guarda si es dominio público, CC0 o CC BY',
-    what: 'The first-level divisions of Kenya, South Sudan, Ghana and Morocco as geoBoundaries (gbOpen) has them, each country as its own GeoJSON file (geoboundaries/<ISO>-ADM1.geojson, named by its blob SHA-1 in this file), with the year it represents, its licence and its source, as this file says. A country whose licence is not public domain, CC0 or CC BY is not kept, and the file says which ones were left out and why',
+    licence: 'La de cada país, que su entrada dice: dominio público, CC0, CC BY, CC BY-SA u ODbL (nunca NC ni ND)',
+    what: 'The first-level divisions of Kenya, South Sudan, Ghana and Morocco as geoBoundaries (gbOpen) has them, each country as its own GeoJSON file (geoboundaries/<ISO>-ADM1.geojson, named by its blob SHA-1 in this file), with the year it represents, its licence and its source, as this file says. A country whose licence is not public domain, CC0, CC BY, CC BY-SA or ODbL is not kept, and the file says which ones were left out and why',
     es: 'Divisiones de primer nivel de Kenia, Sudán del Sur, Ghana y Marruecos',
     needs: '38',
     run: geoBoundaries,
   },
 ];
+
+/* ------------------------------------------------------------------ Wikidata codes */
+
+/** The countries whose first-level divisions the maps take from geoBoundaries, by their Wikidata entity. */
+const GB_WIKIDATA = { KE: 'Q114', GH: 'Q117', MA: 'Q1028', SS: 'Q958' };
+
+async function wikidataIsoCodes() {
+  const rows = await sparql(`SELECT ?item ?code ?kind WHERE {
+  VALUES ?country { ${Object.values(GB_WIKIDATA).map((q) => `wd:${q}`).join(' ')} }
+  ?item wdt:P17 ?country ; wdt:P300 ?code .
+  OPTIONAL { ?item wdt:P31 ?kind }
+}`);
+  const items = new Map();
+  for (const r of rows) {
+    const code = r.code?.value;
+    const wd = r.item?.value?.split('/').pop();
+    if (!code || !wd) continue;
+    const key = `${code}|${wd}`;
+    if (!items.has(key)) items.set(key, { code, wd, kind: [] });
+    const kind = r.kind?.value?.split('/').pop();
+    const got = items.get(key);
+    if (kind && !got.kind.includes(kind)) got.kind.push(kind);
+  }
+  const list = [...items.values()].sort((a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : 0));
+  const text = `${JSON.stringify({ v: 1, source: 'Wikidata (https://www.wikidata.org), CC0 1.0', items: list }, null, 1)}\n`;
+  const per = Object.keys(GB_WIKIDATA).map((c) => `${c} ${list.filter((x) => x.code.startsWith(`${c}-`)).length}`);
+  return { text, note: `${list.length} códigos (${per.join(', ')})` };
+}
 
 /* ------------------------------------------------------------------ geoBoundaries */
 
@@ -2498,13 +2536,14 @@ const SOURCES = [
 const GB_COUNTRIES = ['KEN', 'SSD', 'GHA', 'MAR'];
 
 /**
- * Whether a licence is one the project accepts: public domain, CC0 or CC BY (3.0 IGO included), and not any
- * with ShareAlike, NonCommercial or NoDerivatives, nor the Open Database Licence.
+ * Whether a licence is one the project accepts: public domain, CC0, CC BY (any version, IGO included), CC BY-SA
+ * and the Open Database Licence (ODbL), which the owner accepted for the boundaries of Ghana and Morocco. Never
+ * NonCommercial or NoDerivatives.
  */
 function licenceAccepted(licence) {
   const s = licence.trim();
-  if (/share|noncommercial|non-commercial|noderiv|no-deriv|\bsa\b|\bnc\b|\bnd\b|\bodbl\b|open data commons/i.test(s)) return false;
-  return /^(cc0|public domain)/i.test(s) || /\bcreative commons attribution\b|\bcc[- ]by\b/i.test(s);
+  if (/noncommercial|non-commercial|\bnc\b|noderiv|no-deriv|\bnd\b/i.test(s)) return false;
+  return /^(cc0|public domain)/i.test(s) || /\bcreative commons attribution\b|\bcc[- ]by\b/i.test(s) || /open data commons open database|\bodbl\b/i.test(s);
 }
 
 async function geoBoundaries(source, keep) {
