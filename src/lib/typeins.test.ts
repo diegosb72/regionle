@@ -460,7 +460,7 @@ describe('the lists of the settings', () => {
   it('holds every id that can be typed in the game', async () => {
     const counts: Record<string, number> = {};
     for (const tab of TYPEIN_TABS) counts[tab] = (await typeinScopes(tab)).length;
-    expect(counts).toEqual({ countries: 0, regions: 211, cities: 227, capitals: 119, physical: 0 });
+    expect(counts).toEqual({ countries: 0, regions: 211, cities: 227, capitals: 122, physical: 0 });
     // Every division that is asked, at every level, is in the list of its country…
     const listed = new Set<string>();
     for (const c of await typeinScopes('regions')) for (const g of await typeinGroups('regions', c.id)) for (const r of g.rows) listed.add(r.id);

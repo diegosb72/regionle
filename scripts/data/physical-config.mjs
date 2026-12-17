@@ -1098,6 +1098,39 @@ export const PEAKS = [
  * Torino, Bari…), so there would be nothing to ask.
  */
 export const REGION_CAPITALS = {
+  // Counties of Kenya (47): the seat of each, by the county's code in geoBoundaries (KE-01 to KE-47).
+  KE: {
+    f: {
+      'KE-01': ['Kabarnet'], 'KE-02': ['Bomet'], 'KE-03': ['Bungoma'], 'KE-04': ['Busia'], 'KE-05': ['Iten'],
+      'KE-06': ['Embu'], 'KE-07': ['Garissa'], 'KE-08': ['Homa Bay'], 'KE-09': ['Isiolo'], 'KE-10': ['Kajiado'],
+      'KE-11': ['Kakamega'], 'KE-12': ['Kericho'], 'KE-13': ['Kiambu'], 'KE-14': ['Kilifi'], 'KE-15': ['Kerugoya'],
+      'KE-16': ['Kisii'], 'KE-17': ['Kisumu'], 'KE-18': ['Kitui'], 'KE-19': ['Kwale'], 'KE-20': ['Nanyuki'],
+      'KE-21': ['Lamu'], 'KE-22': ['Machakos'], 'KE-23': ['Wote'], 'KE-24': ['Mandera'], 'KE-25': ['Marsabit'],
+      'KE-26': ['Meru'], 'KE-27': ['Migori'], 'KE-28': ['Mombasa'], 'KE-29': ["Murang'a"], 'KE-30': ['Nairobi'],
+      'KE-31': ['Nakuru'], 'KE-32': ['Kapsabet'], 'KE-33': ['Narok'], 'KE-34': ['Nyamira'], 'KE-35': ['Ol Kalou'],
+      'KE-36': ['Nyeri'], 'KE-37': ['Maralal'], 'KE-38': ['Siaya'], 'KE-39': ['Voi'], 'KE-40': ['Hola'],
+      'KE-41': ['Chuka'], 'KE-42': ['Kitale'], 'KE-43': ['Lodwar'], 'KE-44': ['Eldoret'], 'KE-45': ['Mbale'],
+      'KE-46': ['Wajir'], 'KE-47': ['Kapenguria'],
+    },
+  },
+  // Regions of Ghana (16): the regional capital of each, by its code in geoBoundaries.
+  GH: {
+    f: {
+      'GH-AA': ['Accra'], 'GH-AF': ['Goaso'], 'GH-AH': ['Kumasi'], 'GH-BE': ['Techiman'], 'GH-BO': ['Sunyani'],
+      'GH-CP': ['Cape Coast'], 'GH-EP': ['Koforidua'], 'GH-NE': ['Nalerigu'], 'GH-NP': ['Tamale'], 'GH-OT': ['Dambai'],
+      'GH-SV': ['Damongo'], 'GH-TV': ['Ho'], 'GH-UE': ['Bolgatanga'], 'GH-UW': ['Wa'], 'GH-WN': ['Sefwi Wiawso'],
+      'GH-WP': ['Sekondi-Takoradi', 'Sekondi'],
+    },
+  },
+  // Regions of Morocco as the game has them (10): the capital of each. The two southern regions (Laâyoune-Sakia
+  // El Hamra and Dakhla-Oued Ed-Dahab) are not here: the game keeps the Western Sahara apart (EH-WS).
+  MA: {
+    f: {
+      'MA-01': ['Tánger', 'Tangier'], 'MA-02': ['Oujda'], 'MA-03': ['Fez', 'Fès'], 'MA-04': ['Rabat'],
+      'MA-05': ['Beni Mellal', 'Béni Mellal'], 'MA-06': ['Casablanca'], 'MA-07': ['Marrakech'], 'MA-08': ['Errachidia'],
+      'MA-09': ['Agadir'], 'MA-10': ['Guelmim'],
+    },
+  },
   ES: {
     f: {
       'ES-A': ['Alicante', 'Alacant'], 'ES-AB': ['Albacete'], 'ES-AL': ['Almería'], 'ES-AV': ['Ávila'], 'ES-B': ['Barcelona'], 'ES-BA': ['Badajoz'],
