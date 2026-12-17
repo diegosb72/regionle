@@ -317,7 +317,7 @@ test.describe('achievements', () => {
     // Ninety-nine cards gone through: one more is the hundredth.
     await seed(page, { tot: { g: 5, q: 99, ok: 80, warn: 0, ms: 600_000, cards: 99 }, badges: { first: at('2026-11-10') }, days: { '2026-11-17': [5, 99, 80, 600_000, 1] } });
     await open(page, '/progreso');
-    await expect(count(page)).toContainText('Llevas 1 de 40 logros.');
+    await expect(count(page)).toContainText('Llevas 1 de 51 logros.');
     await expect(badge(page, 'Baraja gastada')).not.toHaveClass(/\bon\b/);
     await expect(badge(page, 'Baraja gastada').getByRole('img', { name: '99 de 100' })).toBeVisible();
 
@@ -331,7 +331,7 @@ test.describe('achievements', () => {
     await toast.click();
     await expect(badge(page, 'Baraja gastada')).toHaveClass(/\bon\b/);
     await expect(badge(page, 'Baraja gastada').locator('.badge-when')).toHaveText('Conseguido el 18 nov 2026');
-    await expect(count(page)).toContainText('Llevas 2 de 40 logros.');
+    await expect(count(page)).toContainText('Llevas 2 de 51 logros.');
     await expect(toast).toHaveCount(0);
     // The new ones are there to be worked for, each saying how far along it is.
     await expect(badge(page, 'Una semana sin faltar').getByRole('img', { name: '1 de 7' })).toBeVisible();
@@ -356,7 +356,7 @@ test.describe('achievements', () => {
     await expect(badge(page, 'Una semana sin faltar').locator('.badge-when')).toHaveText('Conseguido el 7 mar 2026');
     await expect(badge(page, 'A tu medida')).toHaveClass(/\bon\b/);
     await expect(badge(page, 'A tu medida').locator('.badge-when')).toHaveText('Conseguido el 8 mar 2026');
-    await expect(count(page)).toContainText('Llevas 3 de 40 logros.');
+    await expect(count(page)).toContainText('Llevas 3 de 51 logros.');
     // The month without a miss was never earned: it says how far the longest run got.
     await expect(badge(page, 'Un mes sin faltar')).not.toHaveClass(/\bon\b/);
     await expect(badge(page, 'Un mes sin faltar').getByRole('img', { name: '1 de 30' })).toBeVisible();
