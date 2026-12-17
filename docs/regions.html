@@ -46,13 +46,14 @@
         window.__regionleIndex.catch(function () {});
       } catch (e) {}
     </script>
-    <script type="module" crossorigin src="./assets/index-DjAEqdUP.js"></script>
+    <script type="module" crossorigin src="./assets/index-MxBnPt2I.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-WkwZ5CU-.js">
     <link rel="modulepreload" crossorigin href="./assets/react-azO-dF6c.js">
     <link rel="modulepreload" crossorigin href="./assets/icons-t6q8wNz-.js">
-    <link rel="modulepreload" crossorigin href="./assets/text-Drhg6WFE.js">
+    <link rel="modulepreload" crossorigin href="./assets/i18n-DsibpipD.js">
+    <link rel="modulepreload" crossorigin href="./assets/text-D8lyUl6f.js">
     <link rel="modulepreload" crossorigin href="./assets/rules-CzfKjo2i.js">
-    <link rel="modulepreload" crossorigin href="./assets/store-Dh56IrWq.js">
+    <link rel="modulepreload" crossorigin href="./assets/store-Cdo7pms8.js">
     <link rel="stylesheet" crossorigin href="./assets/index-DRMZvzMi.css">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fraunces-latin-opsz-normal-DihXLNYH.woff2">
@@ -72,7 +73,7 @@
         if (saved.contrast === true || matchMedia('(prefers-contrast: more)').matches) document.documentElement.dataset.contrast = 'more';
         if (saved.dyslexia === true) document.documentElement.dataset.font = 'dyslexia';
         var name = (/\/([a-z0-9-]+)(?:\.html)?$/.exec(location.pathname) || [])[1] || '';
-        var page = /^(en|regions|countries|cities|physical|figures|flags|daily|about)$|^map-[a-z][a-z0-9]-[a-z0-9]/.test(name) ? 'en' : /^(es|regiones|paises|ciudades|fisica|cifras|banderas|reto|acerca)$|^mapa-[a-z][a-z0-9]-[a-z0-9]/.test(name) ? 'es' : '';
+        var page = /^(en|regions|countries|cities|physical|figures|flags|daily|about|history)$|^map-[a-z][a-z0-9]-[a-z0-9]/.test(name) ? 'en' : /^(es|regiones|paises|ciudades|fisica|cifras|banderas|reto|acerca|historia)$|^mapa-[a-z][a-z0-9]-[a-z0-9]/.test(name) ? 'es' : '';
         var lang = saved.lang === 'es' || saved.lang === 'en' ? saved.lang : page;
         if (!lang) {
           lang = 'es';

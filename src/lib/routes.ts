@@ -44,6 +44,7 @@ export function flagsScreen(rest: string): 'games' | 'play' | 'gallery' {
 export const PROGRESS_PATH = 'progreso';
 export const SETTINGS_PATH = 'configuracion';
 export const ABOUT_PATH = 'acerca' satisfies ScreenId;
+export const HISTORY_PATH = 'historia' satisfies ScreenId;
 
 export type Route =
   | { kind: 'home' }
@@ -77,6 +78,8 @@ export type Route =
   /** `#/configuracion`, or `#/configuracion/regiones/US` to open the settings on a list. */
   | { kind: 'settings'; path: string }
   | { kind: 'about' }
+  /** `#/historia`: the maps of other times, with a slider for the year (`Historical.tsx`). */
+  | { kind: 'history' }
   /** An address that is nothing: said so, instead of showing the first page as if it had been asked for. */
   | { kind: 'unknown'; path: string };
 
@@ -134,9 +137,10 @@ const ALIASES: Record<string, string> = {
   licenses: ABOUT_PATH,
   privacidad: ABOUT_PATH,
   privacy: ABOUT_PATH,
+  history: HISTORY_PATH,
 };
 
-const KNOWN = new Set<string>(['', ...Object.values(PATHS), PLAY_PATH, DAILY_PATH, DUEL_PATH, LIST_PATH, TASK_PATH, RECEIPT_PATH, BINGO_PATH, EMBED_PATH, FLAGS_PATH, PROGRESS_PATH, SETTINGS_PATH, ABOUT_PATH]);
+const KNOWN = new Set<string>(['', ...Object.values(PATHS), PLAY_PATH, DAILY_PATH, DUEL_PATH, LIST_PATH, TASK_PATH, RECEIPT_PATH, BINGO_PATH, EMBED_PATH, FLAGS_PATH, PROGRESS_PATH, SETTINGS_PATH, ABOUT_PATH, HISTORY_PATH]);
 
 function decoded(text: string): string {
   try {
@@ -210,6 +214,8 @@ export function routeOf(path: string, now: string = today()): Route {
       return { kind: 'settings', path: rest };
     case ABOUT_PATH:
       return { kind: 'about' };
+    case HISTORY_PATH:
+      return { kind: 'history' };
     default:
       return { kind: 'unknown', path };
   }

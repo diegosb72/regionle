@@ -1,0 +1,88 @@
+/* The maps of other times: the year, the slider, the map and the list of what it shows. */
+
+.history-year {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.history-slider {
+  width: 100%;
+  margin: 0.25rem 0 0;
+  accent-color: var(--accent, #2f6f8f);
+}
+
+.history-ticks {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  margin: 0.25rem 0 1rem;
+  font-size: 0.72rem;
+  color: var(--muted, #5b6470);
+  font-variant-numeric: tabular-nums;
+}
+
+.history-figure {
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--sea, #cfe8f5);
+  min-height: 180px;
+}
+
+.history-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.history-sea {
+  fill: var(--sea, #cfe8f5);
+}
+
+.history-land {
+  stroke: rgba(40, 40, 40, 0.55);
+  stroke-width: 0.25;
+  vector-effect: non-scaling-stroke;
+}
+
+.history-land:hover {
+  stroke: #222;
+  stroke-width: 0.6;
+}
+
+.history-state {
+  margin: 0;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--muted, #5b6470);
+}
+
+.history-list-head {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.history-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  columns: 2 14rem;
+  column-gap: 1.5rem;
+  font-size: 0.92rem;
+}
+
+.history-list li {
+  break-inside: avoid;
+  margin-bottom: 0.25rem;
+}
+
+.history-dates {
+  color: var(--muted, #5b6470);
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .history-land {
+    transition: none;
+  }
+}

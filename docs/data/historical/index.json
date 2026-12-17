@@ -1,0 +1,52 @@
+{
+ "v": 1,
+ "name": "Cliopatria",
+ "licence": "CC BY 4.0",
+ "url": "https://creativecommons.org/licenses/by/4.0/",
+ "source": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+ "version": "v0.2.2",
+ "citation": "Bennett, J. S. et al. (2025). Cliopatria, Scientific Data 12, 247. https://doi.org/10.1038/s41597-025-04516-9",
+ "changes": "Simplified to 0.05 degrees and rounded to 0.001 degrees; one feature per polity and year; names and years as in the source.",
+ "years": [
+  {
+   "year": 1000,
+   "count": 126,
+   "bytes": 135994
+  },
+  {
+   "year": 1200,
+   "count": 132,
+   "bytes": 149381
+  },
+  {
+   "year": 1400,
+   "count": 148,
+   "bytes": 190502
+  },
+  {
+   "year": 1500,
+   "count": 129,
+   "bytes": 201069
+  },
+  {
+   "year": 1600,
+   "count": 96,
+   "bytes": 203193
+  },
+  {
+   "year": 1700,
+   "count": 104,
+   "bytes": 246667
+  },
+  {
+   "year": 1800,
+   "count": 121,
+   "bytes": 279070
+  },
+  {
+   "year": 1900,
+   "count": 86,
+   "bytes": 350975
+  }
+ ]
+}

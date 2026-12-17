@@ -13,7 +13,7 @@ import { applyMeta } from './lib/pageMeta';
 import { PALETTES, applyPalette, paletteHint, paletteName } from './lib/palette';
 import { CONTRAST_QUERY, TEXT_SIZES, applyReading, textSizeName } from './lib/reading';
 import { followLang, go, inGame, useRoute } from './lib/router';
-import { ABOUT_PATH, DAILY_PATH, FLAGS_PATH, PATHS, PROGRESS_PATH, SETTINGS_PATH, flagsScreen, routeOf, screenPage } from './lib/routes';
+import { ABOUT_PATH, DAILY_PATH, FLAGS_PATH, HISTORY_PATH, PATHS, PROGRESS_PATH, SETTINGS_PATH, flagsScreen, routeOf, screenPage } from './lib/routes';
 import { shortcutOf } from './lib/shortcuts';
 import { useStore, type Theme } from './lib/store';
 import { cx, today } from './lib/text';
@@ -38,8 +38,9 @@ const FlagPlay = lazyScreen(() => import('./screens/FlagPlay').then((m) => m.Fla
 const Progress = lazyScreen(() => import('./screens/Progress').then((m) => m.Progress));
 const Settings = lazyScreen(() => import('./screens/Settings').then((m) => m.Settings));
 const About = lazyScreen(() => import('./screens/About').then((m) => m.About));
+const Historical = lazyScreen(() => import('./screens/Historical').then((m) => m.Historical));
 /** In the order they are most likely to be asked for. */
-const SCREENS = [Setup, Play, Daily, Progress, Settings, Duel, ListLink, About, FlagGames, Flags];
+const SCREENS = [Setup, Play, Daily, Progress, Settings, Duel, ListLink, About, Historical, FlagGames, Flags];
 /** The panel of keyboard shortcuts: asked for with "?" by few, so it comes when it is asked for. */
 const KeysDialog = lazyScreen(() => import('./components/KeyHelp').then((m) => m.KeysDialog));
 /** The achievements are worked out once the page is drawn: none is earned before something is played. */
@@ -276,6 +277,7 @@ export function App() {
   const flags = route.kind === 'flags';
   const progress = route.kind === 'progress';
   const about = route.kind === 'about';
+  const history = route.kind === 'history';
   const ThemeIcon = THEME_ICON[theme];
   // The whole window is the game: no header, no footer.
   // In a box of another page that is so from the first moment, while the atlas is on its way too.
@@ -284,6 +286,7 @@ export function App() {
   let page;
   if (route.kind === 'unknown') page = <NotFound path={route.path} />;
   else if (about) page = <About />;
+  else if (history) page = <Historical />;
   else if (error) {
     page = (
       <div className="empty-state" role="alert">
@@ -511,6 +514,10 @@ export function App() {
         <p className="foot-about">
           <a href={screenPage(ABOUT_PATH, lang)} onClick={inGame(ABOUT_PATH)} aria-current={about ? 'page' : undefined}>
             {L('Acerca de, privacidad y licencias', 'About, privacy and licences')}
+          </a>
+          <span aria-hidden="true"> · </span>
+          <a href={screenPage(HISTORY_PATH, lang)} onClick={inGame(HISTORY_PATH)} aria-current={history ? 'page' : undefined}>
+            {L('Mapas de otros tiempos', 'Maps of other times')}
           </a>
           <span aria-hidden="true"> · </span>
           {full.can && (
