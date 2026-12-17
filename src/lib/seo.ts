@@ -8,7 +8,7 @@
  */
 export type SeoLang = 'es' | 'en';
 /** The screens that have a page of their own, each by the address it has in the game (what follows `#/`). */
-export type ScreenId = 'regiones' | 'paises' | 'ciudades' | 'fisica' | 'poblaciones' | 'banderas' | 'reto' | 'acerca';
+export type ScreenId = 'regiones' | 'paises' | 'ciudades' | 'fisica' | 'poblaciones' | 'banderas' | 'reto' | 'acerca' | 'historia';
 /** The page of one screen in one language: `regiones.html`, `regions.html`. */
 export interface ScreenPage {
   screen: ScreenId;
@@ -190,6 +190,18 @@ export const SCREENS: Record<ScreenId, Record<SeoLang, ScreenText>> = {
       file: 'about',
       name: 'About',
       description: 'About Regionle ∞: what each version brought, keyboard shortcuts, what data is kept and where, and sources and licences.',
+    },
+  },
+  historia: {
+    es: {
+      file: 'historia',
+      name: 'Mapas de otros tiempos',
+      description: 'Mapas de otros tiempos en Regionle ∞: quién tenía el territorio en algunos años del pasado, de 1000 a 1900, con su fuente y su licencia.',
+    },
+    en: {
+      file: 'history',
+      name: 'Maps of other times',
+      description: 'Maps of other times in Regionle ∞: who held the land in some years of the past, from 1000 to 1900, with their source and licence.',
     },
   },
 };

@@ -636,6 +636,9 @@ export const MERGE_INTO = [
   [(p) => p.iso_3166_2 === 'RU-X01~', 'RU-YAN'],
   [(p) => p.iso_3166_2 === 'GL-PIT', '~nearest'],
   [(p) => p.iso_3166_2 === 'SY-UN', 'SY-QU'], // UNDOF zone lies within Quneitra governorate
+  // Western Sahara west of the berm is administered by Morocco (geoBoundaries gives it as MA-11 and MA-12); the
+  // UN lists the whole territory as non-self-governing, which is how Spanish maps draw it: it is one unit.
+  [(p) => p.adm0_a3 === 'MAR' && (p.iso_3166_2 === 'MA-11' || p.iso_3166_2 === 'MA-12'), 'EH-WS'],
 ];
 
 /** Display name for units created by merging same-ISO parts. */
@@ -661,14 +664,6 @@ export const NON_QUIZ = [(p) => ['CYN', 'ESB', 'WSB', 'KAS', 'SPI'].includes(p.a
  */
 export const CLAIMS = [
   {
-    // Western Sahara west of the berm is administered by Morocco; the UN lists
-    // the whole territory as non-self-governing, which is how Spanish maps draw it.
-    name: 'Sahara Occidental',
-    match: (p) => p.BRK_NAME === 'W. Sahara' && p.ADM0_A3 === 'MAR',
-    from: ['MA-14', 'MA-15', 'MA-16'],
-    to: 'EH-WS',
-  },
-  {
     // The Golan Heights are Syrian territory occupied by Israel (UNSC 497).
     name: 'Altos del Golán',
     match: (p) => p.BRK_NAME === 'Golan Heights',
@@ -692,6 +687,8 @@ export const TRUST_ES = new Set(
 
 /** Per-unit name overrides, keyed by final unit id. */
 export const UNIT_NAME = {
+  // Ghana: geoBoundaries calls its Northern Region «Northern Region»; the game has always said «Northern», and «Norte» in Spanish.
+  'GH-NP': { es: 'Norte', en: 'Northern', lo: 'Northern', al: ['Northern Region'] },
   // México
   'MX-CMX': { es: 'Ciudad de México', en: 'Mexico City', lo: 'Ciudad de México', al: ['CDMX', 'Distrito Federal', 'México D. F.', 'DF'] },
   'MX-MEX': { es: 'Estado de México', en: 'State of Mexico', lo: 'Estado de México', al: ['México', 'Edomex', 'Mexico'] },
@@ -774,7 +771,6 @@ export const UNIT_NAME = {
   'CY-NC': { es: 'Chipre del Norte', en: 'Northern Cyprus', lo: 'Kuzey Kıbrıs' },
   'CY-DH': { es: 'Dekelia (base británica)', en: 'Dhekelia', lo: 'Dhekelia' },
   'CY-AK': { es: 'Akrotiri (base británica)', en: 'Akrotiri', lo: 'Akrotiri' },
-  'MA-14': { es: 'Guelmim-Esmara', en: 'Guelmim-Es Semara', lo: 'Guelmim-Es Semara', al: ['Guelmim', 'Guelmim Es Semara'] },
   'SY-QU': { es: 'Quneitra', en: 'Quneitra', lo: 'Al-Qunayṭirah', al: ['Kuneitra', 'Al Qunaytirah'] },
   'CA-QC': { es: 'Quebec', en: 'Quebec', lo: 'Québec' },
   'AU-ACT': { es: 'Territorio de la Capital Australiana', al: ['ACT', 'Canberra'] },
@@ -1334,7 +1330,7 @@ export const FINE_LABEL = {
   TN: lv('gobernaciones', 'governorates', 'gobernación'),
   NG: lv('estados', 'states', 'estado'),
   ZA: lv('provincias', 'provinces', 'provincia'),
-  KE: lv('provincias', 'provinces', 'provincia'),
+  KE: lv('condados', 'counties', 'condado'),
   ET: lv('regiones', 'regions', 'región'),
   AE: lv('emiratos', 'emirates', 'emirato'),
   KZ: lv('regiones', 'regions', 'región'),

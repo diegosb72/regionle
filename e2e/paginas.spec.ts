@@ -19,6 +19,8 @@ const PAGES = [
   ['daily.html', 'en', 'Daily challenge'],
   ['acerca.html', 'es', 'Acerca de'],
   ['about.html', 'en', 'About'],
+  ['historia.html', 'es', 'Mapas de otros tiempos'],
+  ['history.html', 'en', 'Maps of other times'],
 ] as const;
 
 /** The last part of the address and what follows it: "regiones.html", "es.html#/paises". */

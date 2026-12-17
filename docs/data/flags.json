@@ -697,7 +697,7 @@
 "GH": [
 ["GH-AH",0,"Ashanti","","259a948921.svg",1.5],
 ["GH-AA",0,"Gran Acra","Greater Accra","bb44c79c4e.svg",1.5],
-["GH-WP",0,"Occidental","Western","2255d803e4.webp",1.59],
+["GH-WP",0,"Occidental","Western Region","2255d803e4.webp",1.59],
 ["GH-TV",0,"Volta","","90dcd669fd.webp",1.5]
 ],
 "GL": [
@@ -1025,7 +1025,26 @@
 ["JP-19",0,"Yamanashi","","f134c3aad4.svg",1.43]
 ],
 "KE": [
-["KE-110",0,"Nairobi","","16a2fc2940.svg",1.5]
+["KE-01",0,"Baringo","","7016537010.webp",1.5],
+["KE-02",0,"Bomet","","3e99439680.webp",1.5],
+["KE-04",0,"Busia","","aef35517f5.webp",1.67],
+["KE-05",0,"Elgeyo-Marakwet","","3c41af898f.webp",1.5],
+["KE-08",0,"Homa Bay","","f86a0d8305.webp",1.5],
+["KE-10",0,"Kajiado","","9ce5e7b261.webp",1.5],
+["KE-13",0,"Kiambu","","469aaf45e8.svg",1.42],
+["KE-14",0,"Kilifi","","a9c4aefdae.webp",1.66],
+["KE-20",0,"Laikipia","","58f98de7b9.webp",1.53],
+["KE-22",0,"Machakos","","80da2871ed.webp",1.67],
+["KE-24",0,"Mandera","","e464a6b84a.svg",1.67],
+["KE-25",0,"Marsabit","","381585bac6.webp",1.67],
+["KE-26",0,"Meru","","16cfb9cc9b.webp",1.6],
+["KE-28",0,"Mombasa","","552b79336b.webp",1.5],
+["KE-30",0,"Nairobi","","16a2fc2940.svg",1.5],
+["KE-32",0,"Nandi","","fc77045e8a.svg",1.67,"6c8507bc7c.webp"],
+["KE-35",0,"Nyandarua","","b4a6565517.webp",1.44],
+["KE-37",0,"Samburu","","4a1f8ccb6d.webp",1.95],
+["KE-39",0,"Taita Taveta","","c6db4e2eb9.webp",1.99],
+["KE-47",0,"West Pokot","","9521d752a7.webp",1.67]
 ],
 "KG": [
 ["KG-B",0,"Batken","","86c3f8d939.svg",2],
@@ -1225,8 +1244,8 @@
 ["LV-109",0,"Vilanu","Viļāni","d81a2bc550.webp",2]
 ],
 "MA": [
-["MA-05",0,"Fez-Bulmán","Fès-méknas-boulmane","0812d74210.webp",1.53],
-["MA-07",0,"Rabat-Salé-Zemur-Zaer","Rabat-Salé-Zemmour-Zaër","d077cff5ec.svg",1.5]
+["MA-05",0,"Béni Mellal-Jenifra","Béni Mellal-Khénifra","0812d74210.webp",1.53],
+["MA-07",0,"Marrakech-Safi","","8c08a34808.svg",1.5]
 ],
 "MD": [
 ["MD-AN",0,"Anenii Noi","","cfd535cf9f.svg",1.5],

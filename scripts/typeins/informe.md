@@ -3,10 +3,10 @@
 Lo escribe `scripts/typeins/build.mjs` cada vez que genera `src/lib/typeins.default.json`. La lista es la del quiz de JetPunk [ALL First-Level Subdivisions of the World With a Map](https://www.jetpunk.com/user-quizzes/309965/all-first-level-subdivisions-of-the-world-with-a-map), de Vicky.
 
 - Respuestas en la lista: **4299** (2362 con type-ins propios).
-- Casan con una pieza del juego: **3437**, que son 3423 piezas distintas.
-- Type-ins que entran: **2440** (2046 patrones y 394 escritos tal cual), en 1816 piezas.
-- Piezas de varias palabras que dejan de tener siglas automáticas: **1036**.
-- Respuestas con type-ins que no casan con nada: **528**.
+- Casan con una pieza del juego: **3498**, que son 3484 piezas distintas.
+- Type-ins que entran: **2468** (2068 patrones y 400 escritos tal cual), en 1829 piezas.
+- Piezas de varias palabras que dejan de tener siglas automáticas: **1064**.
+- Respuestas con type-ins que no casan con nada: **515**.
 
 Una respuesta casa con las piezas de su país que se llaman igual (en español, en inglés o en la lengua local), o con la que tiene su mismo código si el nombre se parece. Lo que no casa suele ser una división que el juego no tiene: el mapa del juego es el de Natural Earth, y el quiz va más al día y a veces a otro nivel.
 
@@ -41,7 +41,6 @@ Solo los países donde algo no casa; la lista entera de lo que queda fuera está
 | Faroe Islands | 29 | 0 | Eiði, Eystur, Fámjin, Fuglafjørður, Fugloy, Hov, Húsavík, Hvalba, Hvannasund, Klaksvík, Kunoy, Kvívík… (29) |
 | Finland | 19 | 18 | Åland |
 | France | 24 | 20 | French Polynesia, Saint Pierre and Miquelon, Wallis and Futuna, New Caledonia |
-| Ghana | 16 | 9 | Ahafo, Bono, Bono East, North East, Oti, Savannah, Western North |
 | Greece | 8 | 3 | Aegean, Epirus and Western Macedonia, Macedonia and Thrace, Peloponnese, Western Greece and the Ionian, Thessaly and Central Greece |
 | Greenland | 5 | 3 | Avannaata, Qeqertalik |
 | Iceland | 61 | 1 | Akranes, Akureyri, Árborg, Árneshreppur, Ásahreppur, Bláskógabyggð, Bolungarvík, Borgarbyggð, Dalabyggð, Dalvíkurbyggð, Eyja- og Miklaholtshreppur, Eyjafjarðarsveit… (60) |
@@ -51,7 +50,6 @@ Solo los países donde algo no casa; la lista entera de lo que queda fuera está
 | Israel | 29 | 6 | Ariel, Beitar Illit, Ma'ale Adumim, Modi'in Illit, Alfei Menashe, Beit Aryeh-Ofarim, Beit El, Efrat, Elkana, Giv'at Ze'ev, Har Adar, Immanuel… (23) |
 | Ivory Coast | 14 | 8 | Abidjan, Gôh-Djiboua, Montagnes, Sassandra-Marahoué, Woroba, Yamoussoukro |
 | Kazakhstan | 21 | 16 | Shymkent, Baikonur (Odintsovsky, Moscow), Abai, Jetisu, Ulytau |
-| Kenya | 47 | 1 | Baringo, Bomet, Bungoma, Busia, Elgeyo-Marakwet, Embu, Garissa, Homa Bay, Isiolo, Kajiado, Kakamega, Kericho… (46) |
 | Kiribati | 24 | 0 | Abaiang, Abemama, Aranuka, Arorae, Banaba, Beru, Betio, Butaritari, Canton, Eutan, Kiritimati, Kuria… (24) |
 | Laos | 18 | 17 | Xaisomboun |
 | Latvia | 42 | 40 | Augšdaugava, South Kurzeme |
@@ -67,7 +65,7 @@ Solo los países donde algo no casa; la lista entera de lo que queda fuera está
 | Mauritius | 16 | 14 | Midlands, Seizieme Mille |
 | Moldova | 35 | 34 | Dubăsari |
 | Montenegro | 25 | 21 | Gusinje, Petnjica, Tuzi, Zeta |
-| Morocco | 12 | 2 | Béni Mellal-Khénifra, Casablanca-Settat, Dakhla-Oued Ed-Dahab, Drâa-Tafilalet, Fès-Meknès, Guelmim-Oued Noun, Laâyoune-Sakia El Hamra, Marrakesh-Safi, Rabat-Salé-Kénitra, Souss-Massa |
+| Morocco | 12 | 10 | Dakhla-Oued Ed-Dahab, Laâyoune-Sakia El Hamra |
 | Myanmar | 15 | 14 | Naypyidaw |
 | Namibia | 14 | 12 | Kavango East, Kavango West |
 | Nepal | 7 | 5 | Madhesh, Sudurpashchim |
@@ -134,16 +132,6 @@ Respuestas que no casan por el nombre, con la pieza a la que apuntaban su códig
 - Iceland · Vesturbyggð (`IS-VER`): ¿Vesturland (IS-3), Vestfirðir (IS-4)?
 - Ivory Coast · Sassandra-Marahoué (`CI-SM`): ¿Marahoué (CI-12)?
 - Madagascar · Vatovavy (`MG_Vat`): ¿Vatovavy-Fitovinany (MG-x5882)?
-- Morocco · Béni Mellal-Khénifra (`MA-05`): mismo código, otro nombre: Fez-Bulmán
-- Morocco · Casablanca-Settat (`MA-06`): mismo código, otro nombre: Mequinez-Tafilalet
-- Morocco · Dakhla-Oued Ed-Dahab (`MA-12`): mismo código, otro nombre: Tadla-Azilal
-- Morocco · Drâa-Tafilalet (`MA-08`): mismo código, otro nombre: Gran Casablanca
-- Morocco · Fès-Meknès (`MA-03`): mismo código, otro nombre: Taza-Alhucemas-Taunat
-- Morocco · Guelmim-Oued Noun (`MA-10`): mismo código, otro nombre: Dukala-Abda
-- Morocco · Laâyoune-Sakia El Hamra (`MA-11`): mismo código, otro nombre: Marrakech-Tensift-Al Hauz
-- Morocco · Marrakesh-Safi (`MA-07`): mismo código, otro nombre: Rabat-Salé-Zemur-Zaer
-- Morocco · Rabat-Salé-Kénitra (`MA-04`): mismo código, otro nombre: Oriental
-- Morocco · Souss-Massa (`MA-09`): mismo código, otro nombre: Chauía-Uardiga
 - Northern Cyprus · Gazimağusa (`NorCy_Ga`): ¿Famagusta (CY-04)?
 - Northern Cyprus · Lefkoşa (`NorCy_Leo`): ¿Nicosia (CY-01)?
 - Philippines · Negros Island (`PH-NIR`): ¿Negros Occidental (PH-NEC), Negros Oriental (PH-NER)?
@@ -362,7 +350,6 @@ Con asterisco, las respuestas que traían type-ins propios.
 - **Faroe Islands** (29): Eiði, Eystur, Fámjin\*, Fuglafjørður\*, Fugloy\*, Hov, Húsavík\*, Hvalba\*, Hvannasund\*, Klaksvík, Kunoy, Kvívík\*, Nes, Porkeri\*, Runavík, Sandur\*, Sjóvar, Skálavík\*, Skopun\*, Skúvoy\*, Sørvágur\*, Sumba\*, Sunda, Tórshavn\*, Tvøroyri\*, Vágar\*, Vágur\*, Vestmanna, Viðareiði\*
 - **Finland** (1): Åland\*
 - **France** (4): French Polynesia\*, Saint Pierre and Miquelon\*, Wallis and Futuna\*, New Caledonia
-- **Ghana** (7): Ahafo, Bono, Bono East, North East, Oti, Savannah, Western North\*
 - **Greece** (5): Aegean, Epirus and Western Macedonia\*, Macedonia and Thrace\*, Peloponnese, Western Greece and the Ionian\*, Thessaly and Central Greece\*
 - **Greenland** (2): Avannaata\*, Qeqertalik\*
 - **Iceland** (60): Akranes, Akureyri\*, Árborg\*, Árneshreppur\*, Ásahreppur\*, Bláskógabyggð\*, Bolungarvík, Borgarbyggð\*, Dalabyggð\*, Dalvíkurbyggð\*, Eyja- og Miklaholtshreppur\*, Eyjafjarðarsveit\*, Fjallabyggð\*, Fjarðabyggð\*, Fljótsdalshreppur\*, Flóahreppur\*, Garðabær\*, Grímsnes- og Grafningshreppur\*, Grindavíkurbær\*, Grundarfjarðarbær\*, Grýtubakkahreppur\*, Hafnarfjörður\*, Hörgársveit\*, Hornafjörður\*, Hrunamannahreppur\*, Húnabyggð\*, Húnaþing vestra\*, Hvalfjarðarsveit\*, Hveragerði, Ísafjarðarbær\*, Kaldrananeshreppur\*, Kjósarhreppur\*, Kópavogur\*, Langanesbyggð\*, Mosfellsbær\*, Múlaþing\*, Mýrdalshreppur\*, Norðurþing\*, Ölfus\*, Rangárþing eystra\*, Rangárþing ytra\*, Reykhólahreppur\*, Reykjanesbær\*, Seltjarnarnes, Skaftárhreppur\*, Skagafjörður\*, Skagaströnd\*, Skeiða- og Gnúpverjahreppur\*, Snæfellsbær\*, Strandabyggð\*, Stykkishólmur\*, Súðavíkurhreppur\*, Suðurnesjabær\*, Svalbarðsstrandarhreppur\*, Tjörneshreppur\*, Vestmannaeyjar\*, Vesturbyggð\*, Vogar\*, Vopnafjarðarhreppur\*, Þingeyjarsveit\*
@@ -372,7 +359,6 @@ Con asterisco, las respuestas que traían type-ins propios.
 - **Israel** (23): Ariel, Beitar Illit\*, Ma'ale Adumim\*, Modi'in Illit, Alfei Menashe\*, Beit Aryeh-Ofarim\*, Beit El\*, Efrat, Elkana\*, Giv'at Ze'ev, Har Adar, Immanuel\*, Karnei Shomron\*, Kedumim\*, Kiryat Arba\*, Ma'ale Efrayim\*, Oranit, Bik'at HaYarden\*, Gush Etzion\*, Har Hevron, Mateh Binyamin\*, Megilot\*, Shomron\*
 - **Ivory Coast** (6): Abidjan, Gôh-Djiboua\*, Montagnes\*, Sassandra-Marahoué\*, Woroba, Yamoussoukro
 - **Kazakhstan** (5): Shymkent\*, Baikonur (Odintsovsky, Moscow)\*, Abai\*, Jetisu\*, Ulytau
-- **Kenya** (46): Baringo, Bomet, Bungoma, Busia, Elgeyo-Marakwet\*, Embu, Garissa, Homa Bay\*, Isiolo, Kajiado, Kakamega, Kericho, Kiambu, Kilifi, Kirinyaga, Kisii, Kisumu, Kitui, Kwale, Laikipia, Lamu, Machakos, Makueni, Mandera, Marsabit, Meru, Migori, Mombasa, Murang'a, Nakuru, Nandi, Narok, Nyamira, Nyandarua, Nyeri, Samburu, Siaya, Taita–Taveta\*, Tana River, Tharaka-Nithi\*, Trans-Nzoia, Turkana, Uasin Gishu, Vihiga, Wajir, West Pokot
 - **Kiribati** (24): Abaiang\*, Abemama, Aranuka\*, Arorae, Banaba\*, Beru, Betio, Butaritari\*, Canton\*, Eutan\*, Kiritimati\*, Kuria\*, Maiana\*, Makin, Marakei\*, Nikunau\*, Nonouti, North Tabiteuea\*, Onotoa, South Tabiteuea\*, Tabuaeran\*, Tamana, Teinainano\*, Teraina\*
 - **Laos** (1): Xaisomboun
 - **Latvia** (2): Augšdaugava\*, South Kurzeme\*
@@ -388,7 +374,7 @@ Con asterisco, las respuestas que traían type-ins propios.
 - **Mauritius** (2): Midlands, Seizieme Mille
 - **Moldova** (1): Dubăsari\*
 - **Montenegro** (4): Gusinje, Petnjica, Tuzi, Zeta
-- **Morocco** (10): Béni Mellal-Khénifra\*, Casablanca-Settat\*, Dakhla-Oued Ed-Dahab\*, Drâa-Tafilalet\*, Fès-Meknès\*, Guelmim-Oued Noun\*, Laâyoune-Sakia El Hamra\*, Marrakesh-Safi\*, Rabat-Salé-Kénitra\*, Souss-Massa\*
+- **Morocco** (2): Dakhla-Oued Ed-Dahab\*, Laâyoune-Sakia El Hamra\*
 - **Myanmar** (1): Naypyidaw
 - **Namibia** (2): Kavango East, Kavango West
 - **Nepal** (2): Madhesh\*, Sudurpashchim\*

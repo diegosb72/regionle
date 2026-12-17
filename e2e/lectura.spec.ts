@@ -221,7 +221,7 @@ test.describe('the typeface for dyslexia', () => {
 test.describe('a larger letter on a phone', () => {
   test('fits the screen on every page, with everything turned on @movil', async ({ page }) => {
     await seed(page, { ...EVERYTHING, sel: { regions: ['ES'] } });
-    for (const route of ['/', '/regiones', '/fisica', '/cifras', '/banderas', '/banderas/regiones/ES', '/reto', '/progreso', '/configuracion', '/acerca']) {
+    for (const route of ['/', '/regiones', '/fisica', '/cifras', '/banderas', '/banderas/regiones/ES', '/reto', '/progreso', '/configuracion', '/acerca', '/historia']) {
       await open(page, route);
       await page.waitForFunction(() => document.fonts.check('16px "Lexend Variable"'));
       const wide = await page.evaluate(() => ({ page: document.documentElement.scrollWidth, screen: window.innerWidth }));

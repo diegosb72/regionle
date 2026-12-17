@@ -1292,7 +1292,7 @@ for (const pl of places) {
   const named = forced ? countries.find((c) => c.id === forced) : byA3.get(p.ADM0_A3);
   if (forced && !named) warn(`cities: no country ${forced} for ${p.NAME}`);
   const home = named && shapeOf.get(named.id);
-  let country = home && ((inBox(at, home.box) && geoContains(home.f, at)) || nearRings(at, home.rings) < 40) ? named : null;
+  let country = home && (P.CITY_HOME.has(`${p.NAME}|${p.ADM0_A3}`) || (inBox(at, home.box) && geoContains(home.f, at)) || nearRings(at, home.rings) < 40) ? named : null;
   if (!country) {
     const shape = locate(at, worldShapes, 60);
     country = shape ? countries.find((c) => c.id === shape.id) : null;

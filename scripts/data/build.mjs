@@ -26,6 +26,7 @@ import { geoArea, geoCentroid, geoAzimuthalEqualArea, geoLength } from 'd3-geo';
 import { geoStitch } from 'd3-geo-projection';
 import polylabel from 'polylabel';
 import * as C from './config.mjs';
+import { datosAt, replaceAdm1 } from './geoboundaries.mjs';
 import { norm, slug, similar, translates, cleanEs, cleanEn, cleanLocal, dropKind, shoelace, pointInRing, round, uniq } from './lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -58,8 +59,10 @@ const abs = (a) => (a < 0 ? ~a : a);
 // ===========================================================================
 // 1. Load
 // ===========================================================================
-const adm1 = readJson('ne_10m_admin_1_states_provinces_lakes.geojson').features;
-const adm1Solid = readJson('ne_10m_admin_1_states_provinces.geojson').features;
+// The divisions of Kenya, Ghana, Morocco and South Sudan are geoBoundaries' (scripts/data/geoboundaries.mjs).
+const GB_DIR = datosAt();
+const adm1 = replaceAdm1(readJson('ne_10m_admin_1_states_provinces_lakes.geojson').features, GB_DIR);
+const adm1Solid = replaceAdm1(readJson('ne_10m_admin_1_states_provinces.geojson').features, GB_DIR);
 const adm0 = readJson('ne_10m_admin_0_countries_lakes.geojson').features;
 const mapUnits = readJson('ne_10m_admin_0_map_units.geojson').features;
 const disputed = readJson('ne_10m_admin_0_disputed_areas.geojson').features;

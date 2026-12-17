@@ -2476,7 +2476,112 @@ const SOURCES = [
     needs: '113',
     run: countryTexts,
   },
+  {
+    id: 'wikidata-iso-3166-2',
+    file: 'wikidata/iso-3166-2.json',
+    from: 'Wikidata (https://www.wikidata.org)',
+    licence: 'CC0 1.0',
+    what: 'The ISO 3166-2 code (P300) of each first-level division of Kenya, Ghana, Morocco and South Sudan that Wikidata has, with its Wikidata entity (wd) and what it is (kind: P31), so that the divisions of geoBoundaries can be given their Wikidata entity by their code',
+    es: 'Códigos ISO 3166-2 de las divisiones de Kenia, Ghana, Marruecos y Sudán del Sur',
+    needs: '38',
+    run: wikidataIsoCodes,
+  },
+  {
+    id: 'geoboundaries-adm1',
+    file: 'geoboundaries/adm1.json',
+    from: 'geoBoundaries (https://www.geoboundaries.org), gbOpen',
+    licence: 'La de cada país, que su entrada dice: dominio público, CC0, CC BY, CC BY-SA u ODbL (nunca NC ni ND)',
+    what: 'The first-level divisions of Kenya, South Sudan, Ghana and Morocco as geoBoundaries (gbOpen) has them, each country as its own GeoJSON file (geoboundaries/<ISO>-ADM1.geojson, named by its blob SHA-1 in this file), with the year it represents, its licence and its source, as this file says. A country whose licence is not public domain, CC0, CC BY, CC BY-SA or ODbL is not kept, and the file says which ones were left out and why',
+    es: 'Divisiones de primer nivel de Kenia, Sudán del Sur, Ghana y Marruecos',
+    needs: '38',
+    run: geoBoundaries,
+  },
 ];
+
+/* ------------------------------------------------------------------ Wikidata codes */
+
+/** The countries whose first-level divisions the maps take from geoBoundaries, by their Wikidata entity. */
+const GB_WIKIDATA = { KE: 'Q114', GH: 'Q117', MA: 'Q1028', SS: 'Q958' };
+
+async function wikidataIsoCodes() {
+  const rows = await sparql(`SELECT ?item ?code ?kind WHERE {
+  VALUES ?country { ${Object.values(GB_WIKIDATA).map((q) => `wd:${q}`).join(' ')} }
+  ?item wdt:P17 ?country ; wdt:P300 ?code .
+  OPTIONAL { ?item wdt:P31 ?kind }
+}`);
+  const items = new Map();
+  for (const r of rows) {
+    const code = r.code?.value;
+    const wd = r.item?.value?.split('/').pop();
+    if (!code || !wd) continue;
+    const key = `${code}|${wd}`;
+    if (!items.has(key)) items.set(key, { code, wd, kind: [] });
+    const kind = r.kind?.value?.split('/').pop();
+    const got = items.get(key);
+    if (kind && !got.kind.includes(kind)) got.kind.push(kind);
+  }
+  const list = [...items.values()].sort((a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : 0));
+  const text = `${JSON.stringify({ v: 1, source: 'Wikidata (https://www.wikidata.org), CC0 1.0', items: list }, null, 1)}\n`;
+  const per = Object.keys(GB_WIKIDATA).map((c) => `${c} ${list.filter((x) => x.code.startsWith(`${c}-`)).length}`);
+  return { text, note: `${list.length} códigos (${per.join(', ')})` };
+}
+
+/* ------------------------------------------------------------------ geoBoundaries */
+
+/**
+ * The first-level divisions of the four countries whose maps of the game are out of date: Kenya (47 counties
+ * since 2013, where the game still has eight old provinces), Ghana (16 regions since 2019, where the game has
+ * ten), Morocco (12 regions) and South Sudan (10 states). geoBoundaries keeps each of them with its licence.
+ */
+const GB_COUNTRIES = ['KEN', 'SSD', 'GHA', 'MAR'];
+
+/**
+ * Whether a licence is one the project accepts: public domain, CC0, CC BY (any version, IGO included), CC BY-SA
+ * and the Open Database Licence (ODbL), which the owner accepted for the boundaries of Ghana and Morocco. Never
+ * NonCommercial or NoDerivatives.
+ */
+function licenceAccepted(licence) {
+  const s = licence.trim();
+  if (/noncommercial|non-commercial|\bnc\b|noderiv|no-deriv|\bnd\b/i.test(s)) return false;
+  return /^(cc0|public domain)/i.test(s) || /\bcreative commons attribution\b|\bcc[- ]by\b/i.test(s) || /open data commons open database|\bodbl\b/i.test(s);
+}
+
+async function geoBoundaries(source, keep) {
+  const countries = [];
+  const refused = [];
+  for (const iso of GB_COUNTRIES) {
+    const { body } = await request(`https://www.geoboundaries.org/api/current/gbOpen/${iso}/ADM1/`, { timeout: 60_000 });
+    const meta = JSON.parse(body.toString('utf8'));
+    const licence = String(meta.boundaryLicense ?? '').trim();
+    if (!licenceAccepted(licence)) {
+      refused.push({ iso, licence: licence || 'sin licencia' });
+      continue;
+    }
+    if (!meta.gjDownloadURL) throw new Error(`${iso}: geoBoundaries no dice dónde está su mapa`);
+    const { body: geo } = await request(meta.gjDownloadURL, { timeout: 180_000 });
+    const map = JSON.parse(geo.toString('utf8'));
+    if (map.type !== 'FeatureCollection' || !Array.isArray(map.features) || !map.features.length) {
+      throw new Error(`${iso}: el mapa no es una colección de divisiones`);
+    }
+    const file = `geoboundaries/${iso}-ADM1.geojson`;
+    keep(file, geo);
+    countries.push({
+      iso,
+      file,
+      blob: blobSha(geo),
+      licence,
+      year: meta.boundaryYearRepresented ?? null,
+      name: meta.boundaryName ?? null,
+      source: meta.boundarySource ?? null,
+      divisions: map.features.length,
+    });
+  }
+  // A country under a licence that is not accepted is not kept (and its file is not written): the rest are.
+  if (!countries.length) throw new Error(`ningún país con una licencia admitida: ${refused.map((r) => `${r.iso} (${r.licence})`).join(', ')}`);
+  const text = `${JSON.stringify({ v: 1, source: 'geoBoundaries (https://www.geoboundaries.org), gbOpen', countries, refused }, null, 1)}\n`;
+  const note = `${countries.map((c) => `${c.iso} ${c.divisions}`).join(', ')}${refused.length ? `; sin licencia admitida: ${refused.map((r) => r.iso).join(', ')}` : ''}`;
+  return { text, note };
+}
 
 /**
  * The places that the pending points of the roadmap would read from, each asked for something small: the
