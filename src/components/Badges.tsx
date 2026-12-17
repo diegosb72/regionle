@@ -22,8 +22,10 @@ import {
   Lock,
   Map as MapIcon,
   Medal,
+  Hourglass,
   Moon,
   MountainSnow,
+  MousePointerClick,
   PaintBucket,
   Pi,
   Shapes,
@@ -87,6 +89,8 @@ const ICONS: Record<string, LucideIcon> = {
   'egg-buho': Moon,
   'egg-konami': Gamepad2,
   'egg-siete': Eye,
+  'egg-logo': MousePointerClick,
+  'egg-viajero': Hourglass,
 };
 const iconOf = (id: string): LucideIcon => ICONS[id] ?? (id.startsWith('ct-') ? Globe : Award);
 
@@ -113,6 +117,8 @@ export function BadgeWatcher({ world }: { world: World }) {
   const earn = useStore((s) => s.earn);
   const [notice, setNotice] = useState<Badge[]>([]);
   const timer = useRef(0);
+  /** What was earned the last time, so that a secret earned by hand (a tap, a code) is announced too. */
+  const before = useRef<Record<string, number> | null>(null);
 
   useEffect(() => {
     const fresh = badges.filter((b) => isEarned(b) && !earned[b.id]);
@@ -122,6 +128,16 @@ export function BadgeWatcher({ world }: { world: World }) {
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setNotice([]), 7000);
   }, [badges, earned, earn]);
+  useEffect(() => {
+    const prev = before.current;
+    before.current = earned;
+    if (!prev) return;
+    const hand = badges.filter((b) => b.hidden && earned[b.id] && !prev[b.id]);
+    if (!hand.length) return;
+    setNotice(hand);
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setNotice([]), 7000);
+  }, [badges, earned]);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   if (!notice.length) return null;

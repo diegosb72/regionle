@@ -207,6 +207,8 @@ export function badgesOf(ctx: BadgeCtx): Badge[] {
   secret('egg-buho', L('Búho', 'Night owl'), L('Juega entre medianoche y las cinco de la mañana.', 'Play between midnight and five in the morning.'), hourOf((h) => h < 5));
   secret('egg-konami', L('Código secreto', 'Secret code'), L('Hay un código escondido en esta pantalla.', 'There is a code hidden on this screen.'), had['egg-konami'] ? 1 : 0);
   secret('egg-siete', L('Siete veces', 'Seven times'), L('Hay algo que se descubre tocando el nivel.', 'Something is found by tapping the level.'), had['egg-siete'] ? 1 : 0);
+  secret('egg-logo', L('Cinco toques', 'Five taps'), L('Toca el logo de la cabecera cinco veces seguidas.', 'Tap the logo in the header five times in a row.'), had['egg-logo'] ? 1 : 0);
+  secret('egg-viajero', L('Viajero del tiempo', 'Time traveller'), L('Mira en el visor de historia el mapa de 1000 y el de 1900.', 'Look at the history viewer on the map of 1000 and on the map of 1900.'), had['egg-viajero'] ? 1 : 0);
   return out;
 }
 

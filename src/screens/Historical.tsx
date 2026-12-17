@@ -1,9 +1,10 @@
 /** The maps of other times: who held the land in some years of the past, with a slider for the year and the credits the licence asks for. */
 import './historical.css';
 import { ExternalLink } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { L, getLang } from '../lib/i18n';
 import { CLIOPATRIA, HISTORY_YEARS, colourOf, loadHistoryMap, pathOf, type HistoryMap } from '../lib/historical';
+import { useStore } from '../lib/store';
 
 /** The year as people write it: before the Common Era, as «1200 a. C.» or «1200 BCE». */
 function yearText(y: number): string {
@@ -18,6 +19,13 @@ export function Historical() {
   const [map, setMap] = useState<HistoryMap | null>(null);
   const [failed, setFailed] = useState(false);
   const year = HISTORY_YEARS[at];
+  const earn = useStore((s) => s.earn);
+  // The two ends of the slider, seen on this visit: the secret of the time traveller.
+  const seen = useRef(new Set<number>());
+  useEffect(() => {
+    seen.current.add(year);
+    if (seen.current.has(HISTORY_YEARS[0]) && seen.current.has(HISTORY_YEARS[HISTORY_YEARS.length - 1])) earn(['egg-viajero']);
+  }, [year, earn]);
 
   useEffect(() => {
     let live = true;

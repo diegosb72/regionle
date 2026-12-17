@@ -256,6 +256,12 @@ describe('secrets and the newer achievements', () => {
     expect(earned(ctx({ earned: { 'egg-siete': NOW } }))).toContain('egg-siete');
   });
 
+  it('keeps the logo and the time traveller only once they are earned', () => {
+    expect(earned(ctx())).not.toContain('egg-logo');
+    expect(earned(ctx())).not.toContain('egg-viajero');
+    expect(earned(ctx({ earned: { 'egg-logo': NOW, 'egg-viajero': NOW } }))).toEqual(expect.arrayContaining(['egg-logo', 'egg-viajero']));
+  });
+
   it('counts a hundred different days, and the bigger games', () => {
     const days: Days = {};
     for (let i = 0; i < 100; i++) days[`2026-${String(1 + (i % 12)).padStart(2, '0')}-${String(1 + (i % 28)).padStart(2, '0')}-${i}`] = one;
