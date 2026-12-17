@@ -50,9 +50,20 @@ const THEME_NEXT: Record<Theme, Theme> = { auto: 'light', light: 'dark', dark: '
 const themeLabel = (theme: Theme): string => (theme === 'auto' ? L('Tema: automático', 'Theme: automatic') : theme === 'light' ? L('Tema: claro', 'Theme: light') : L('Tema: oscuro', 'Theme: dark'));
 const THEME_ICON = { auto: SunMoon, light: Sun, dark: Moon } as const;
 
+/** Five taps on the logo in a row (three seconds at most between them): a secret of the header. */
 function Logo() {
+  const earn = useStore((s) => s.earn);
+  const taps = useRef<number[]>([]);
+  const tap = () => {
+    const now = Date.now();
+    taps.current = [...taps.current.filter((t) => now - t < 3000), now];
+    if (taps.current.length >= 5) {
+      taps.current = [];
+      earn(['egg-logo']);
+    }
+  };
   return (
-    <svg className="logo" viewBox="0 0 32 32" aria-hidden="true">
+    <svg className="logo" viewBox="0 0 32 32" aria-hidden="true" onClick={tap}>
       <rect width="32" height="32" rx="8" className="logo-bg" />
       <path className="logo-a" d="M7 9.5 15 7v8.5L7 18z" />
       <path className="logo-b" d="M17 7l8 2.5V17l-8-1.5z" />

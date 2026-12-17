@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BADGE_GROUPS, EARTH_IDS, LEVEL_AT, POINTS, badgesOf, isEarned, levelOfPoints, pointsOf, type BadgeCtx } from './badges';
-import type { Days } from './days';
+import type { DayRec, Days } from './days';
 import type { SessionRec, Stat } from './store';
 import type { Index } from './types';
 
@@ -223,5 +223,50 @@ describe('levels', () => {
   it('are paid in right answers and achievements', () => {
     expect(pointsOf({}, 0)).toBe(0);
     expect(pointsOf({ ok: 12, warn: 3, q: 40 }, 2)).toBe(12 * POINTS.ok + 3 * POINTS.warn + 2 * POINTS.badge);
+  });
+});
+
+describe('secrets and the newer achievements', () => {
+  const one: DayRec = [1, 1, 1, 1, 0];
+  const at = (y: number, m: number, d: number, h = 12) => new Date(y, m - 1, d, h).getTime();
+
+  it('mark every secret as hidden, and no other achievement', () => {
+    for (const b of badgesOf(ctx())) {
+      expect(b.hidden === true, b.id).toBe(b.group === 'eggs');
+    }
+    expect(badgesOf(ctx()).filter((b) => b.group === 'eggs').length).toBeGreaterThanOrEqual(6);
+  });
+
+  it('earn the day secrets from the days kept, on the right day of any year', () => {
+    expect(earned(ctx({ days: { '2026-01-01': one } }))).toContain('egg-anio');
+    expect(earned(ctx({ days: { '2031-03-14': one } }))).toContain('egg-pi');
+    expect(earned(ctx({ days: { '2028-02-29': one } }))).toContain('egg-bisiesto');
+    expect(earned(ctx({ days: { '2026-02-28': one } }))).not.toContain('egg-bisiesto');
+    expect(earned(ctx({ days: { '2026-03-15': one } }))).not.toContain('egg-pi');
+  });
+
+  it('gives the night owl for a game played between midnight and five', () => {
+    expect(earned(ctx({ sessions: [{ ...session(10, 10), t: at(2026, 5, 2, 2) }] }))).toContain('egg-buho');
+    expect(earned(ctx({ sessions: [{ ...session(10, 10), t: at(2026, 5, 2, 9) }] }))).not.toContain('egg-buho');
+  });
+
+  it('keeps the two secrets of the progress page only once they are earned', () => {
+    expect(earned(ctx())).not.toContain('egg-konami');
+    expect(earned(ctx({ earned: { 'egg-konami': NOW } }))).toContain('egg-konami');
+    expect(earned(ctx({ earned: { 'egg-siete': NOW } }))).toContain('egg-siete');
+  });
+
+  it('keeps the logo and the time traveller only once they are earned', () => {
+    expect(earned(ctx())).not.toContain('egg-logo');
+    expect(earned(ctx())).not.toContain('egg-viajero');
+    expect(earned(ctx({ earned: { 'egg-logo': NOW, 'egg-viajero': NOW } }))).toEqual(expect.arrayContaining(['egg-logo', 'egg-viajero']));
+  });
+
+  it('counts a hundred different days, and the bigger games', () => {
+    const days: Days = {};
+    for (let i = 0; i < 100; i++) days[`2026-${String(1 + (i % 12)).padStart(2, '0')}-${String(1 + (i % 28)).padStart(2, '0')}-${i}`] = one;
+    expect(badge(ctx({ days }), 'days100').done).toBe(100);
+    expect(badge(ctx({ tot: { g: 250, q: 10000 } }), 'g250').done).toBe(250);
+    expect(badge(ctx({ tot: { g: 250, q: 10000 } }), 'q10000').done).toBe(10000);
   });
 });

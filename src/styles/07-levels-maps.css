@@ -680,3 +680,48 @@ body:has(.startbar) .toast {
     max-height: none;
   }
 }
+
+/* Achievements: the count of each group, the nearest one, the filter, and the secrets. */
+.badge-count {
+  font: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-3);
+  margin-inline-start: 6px;
+}
+.badge-next,
+.badge-found {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+}
+.badge-found {
+  color: var(--brand);
+  font-weight: 600;
+}
+.badge-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 6px;
+}
+.badge-filter-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-2);
+  font: 600 calc(var(--fs-13) * var(--fs))/1 var(--sans);
+  cursor: pointer;
+}
+.badge-filter-btn[aria-pressed='true'] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.badge.secret {
+  border-style: dashed;
+  background: transparent;
+}
+.badge.secret .badge-icon {
+  border-color: var(--line-2);
+}

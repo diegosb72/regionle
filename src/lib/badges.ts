@@ -24,7 +24,7 @@ export interface BadgeCtx {
   index: Index;
 }
 
-export type BadgeGroup = 'play' | 'daily' | 'know' | 'modes';
+export type BadgeGroup = 'play' | 'daily' | 'know' | 'modes' | 'eggs';
 
 export interface Badge {
   id: string;
@@ -34,12 +34,14 @@ export interface Badge {
   desc: string;
   done: number;
   goal: number;
+  /** A secret: shown as a question mark until it is earned (its name and what it asks are kept back). */
+  hidden?: boolean;
 }
 
 export const groupName = (g: BadgeGroup): string =>
-  g === 'play' ? L('Constancia', 'Keeping at it') : g === 'daily' ? L('Reto diario', 'Daily challenge') : g === 'know' ? L('Lo que sabes', 'What you know') : L('Modos de juego', 'Game modes');
+  g === 'play' ? L('Constancia', 'Keeping at it') : g === 'daily' ? L('Reto diario', 'Daily challenge') : g === 'know' ? L('Lo que sabes', 'What you know') : g === 'eggs' ? L('Secretos', 'Secrets') : L('Modos de juego', 'Game modes');
 
-export const BADGE_GROUPS: BadgeGroup[] = ['know', 'play', 'daily', 'modes'];
+export const BADGE_GROUPS: BadgeGroup[] = ['know', 'play', 'daily', 'modes', 'eggs'];
 
 /** The six continents and the five oceans, as the physical map calls them: the pieces of "Tierra y mar". */
 export const EARTH_IDS = ['c:europe', 'c:asia', 'c:africa', 'c:americas', 'c:oceania', 'c:antarctica', 's:atlantic-ocean', 's:pacific-ocean', 's:indian-ocean', 's:arctic-ocean', 's:southern-ocean'] as const;
@@ -168,6 +170,9 @@ export function badgesOf(ctx: BadgeCtx): Badge[] {
   add('perfect', 'play', L('Pleno', 'Full marks'), L('Termina una partida de 10 preguntas o más con todo a la primera.', 'Finish a game of 10 questions or more with everything right first time.'), perfect, 1);
   add('study7', 'play', L('Una semana sin faltar', 'A week without a miss'), L('Juega siete días seguidos.', 'Play seven days running.'), run, 7);
   add('study30', 'play', L('Un mes sin faltar', 'A month without a miss'), L('Juega treinta días seguidos.', 'Play thirty days running.'), run, 30);
+  add('g250', 'play', L('Incansable', 'Tireless'), L('Juega 250 partidas.', 'Play 250 games.'), tot.g ?? 0, 250);
+  add('q10000', 'play', L('Diez mil respuestas', 'Ten thousand answers'), L('Responde 10 000 preguntas.', 'Answer 10,000 questions.'), tot.q ?? 0, 10000);
+  add('days100', 'play', L('Cien días', 'A hundred days'), L('Juega en cien días distintos.', 'Play on a hundred different days.'), Object.keys(days).length, 100);
   add('goal10', 'play', L('Diez metas', 'Ten targets'), L('Cumple tu meta diaria diez días.', 'Meet your daily target on ten days.'), goalsMet(days), 10);
 
   add('streak3', 'daily', L('Tres días seguidos', 'Three days running'), L('Completa el reto diario tres días seguidos.', 'Complete the daily challenge three days running.'), streak, 3);
@@ -188,6 +193,22 @@ export function badgesOf(ctx: BadgeCtx): Badge[] {
   add('cards100', 'modes', L('Baraja gastada', 'A well-worn pack'), L('Pasa 100 tarjetas.', 'Go through 100 flashcards.'), tot.cards ?? 0, 100);
   add('mixfull', 'modes', L('De todo un poco', 'A bit of everything'), L('Termina un popurrí de 10 preguntas o más con todo a la primera.', 'Finish a medley of 10 questions or more with everything right first time.'), clean('mix'), 1);
   add('ear', 'modes', L('Buen oído', 'A good ear'), L('Termina un «Oye y señala» de 10 preguntas o más con todo a la primera.', 'Finish a “Listen and pin” of 10 questions or more with everything right first time.'), clean('listen'), 1);
+  // Secrets. Four are worked out from the days and games kept; two are earned by what is done on the
+  // progress page itself (see BadgeBoard), and are kept in the same list as the rest.
+  const playedOn = (md: string) => (Object.keys(days).some((k) => k.endsWith(md)) ? 1 : 0);
+  const hourOf = (h: (n: number) => boolean) => (sessions.some((r) => h(new Date(r.t).getHours())) ? 1 : 0);
+  const secret = (id: string, name: string, desc: string, done: number, goal = 1) => {
+    add(id, 'eggs', name, desc, done, goal);
+    out[out.length - 1].hidden = true;
+  };
+  secret('egg-anio', L('Año nuevo', 'New year'), L('Juega el 1 de enero.', 'Play on 1 January.'), playedOn('-01-01'));
+  secret('egg-pi', L('Día de Pi', 'Pi day'), L('Juega el 14 de marzo, el día del número pi.', 'Play on 14 March, pi day.'), playedOn('-03-14'));
+  secret('egg-bisiesto', L('Bisiesto', 'Leap day'), L('Juega el 29 de febrero.', 'Play on 29 February.'), playedOn('-02-29'));
+  secret('egg-buho', L('Búho', 'Night owl'), L('Juega entre medianoche y las cinco de la mañana.', 'Play between midnight and five in the morning.'), hourOf((h) => h < 5));
+  secret('egg-konami', L('Código secreto', 'Secret code'), L('Hay un código escondido en esta pantalla.', 'There is a code hidden on this screen.'), had['egg-konami'] ? 1 : 0);
+  secret('egg-siete', L('Siete veces', 'Seven times'), L('Hay algo que se descubre tocando el nivel.', 'Something is found by tapping the level.'), had['egg-siete'] ? 1 : 0);
+  secret('egg-logo', L('Cinco toques', 'Five taps'), L('Toca el logo de la cabecera cinco veces seguidas.', 'Tap the logo in the header five times in a row.'), had['egg-logo'] ? 1 : 0);
+  secret('egg-viajero', L('Viajero del tiempo', 'Time traveller'), L('Mira en el visor de historia el mapa de 1000 y el de 1900.', 'Look at the history viewer on the map of 1000 and on the map of 1900.'), had['egg-viajero'] ? 1 : 0);
   return out;
 }
 
