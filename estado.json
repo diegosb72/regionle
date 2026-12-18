@@ -1,6 +1,6 @@
 {
-  "when": "2026-12-16T12:23:38.632Z",
-  "from": "arena/baec5cdd-regionle@609b446",
+  "when": "2026-12-18T08:20:56.187Z",
+  "from": "main@6213141",
   "workflow": "same",
   "sources": [
     {
@@ -13,7 +13,7 @@
       "needs": "29",
       "ok": true,
       "bytes": 290803,
-      "blob": "dedb5a074dab12394c874973e0b29f44caba24ec",
+      "blob": "fca6a7177d3d87bd8a7637e5bf9fdc58b7e5f301",
       "note": "3937 de 4518 divisiones tienen cifra (3800 por su identificador, 3 por uno que cambió, 3 por la entidad que la sustituyó, 64 por su código ISO, 67 por su nombre)",
       "detail": {
         "divisions": 4518,
@@ -42,76 +42,7 @@
         "undone": [],
         "unnamed": []
       },
-      "ms": 173744
-    },
-    {
-      "id": "flags-regions",
-      "file": "flags/regions.json",
-      "from": "Wikidata (https://www.wikidata.org) y Wikimedia Commons (https://commons.wikimedia.org)",
-      "licence": "La de cada archivo, que su entrada dice: dominio público o una licencia libre",
-      "flags": true,
-      "what": "The flag of each division of the maps, at every level they have, by its id in the game. items: the Wikidata entity whose flag it is (wd), how it was found when it is not the one the game names (by: redirect or code; wikipedia when Wikidata gives no flag and the box of facts of its page of Wikipedia shows one, with the page under page; hand when the flag is one given in scripts/data/flags-hand.json, with the one the others gave under instead), the Commons file of the flag it flies today (file) and since when (from), other flags the entity gives as of today (also) and those it gives as past or less fit (old), the flag of the entity that carries its ISO 3166-2 code when that is another (other), and whether the entity is far smaller than the division (tiny). files: what Commons says of each file, by its title: SHA-1, bytes, MIME type, width and height, licence and its address, author, credit, whether it must be attributed, restrictions other than copyright, and its page; where the file is kept in this branch (kept); the 960 px picture that Wikimedia draws of it (picture), which stands for an original of more than 2 MB and goes with a drawing that has words in it (words); for a photograph, the drawing of the same flag that is kept in its place (drawn); and the categories of Commons it is in that speak of other times, of a proposal or of an invention, which may mean that it is not a flag that flies (marks). The files themselves are under flags/files, each named after its SHA-1.",
-      "es": "Banderas de las divisiones de los mapas",
-      "needs": "37",
-      "ok": true,
-      "bytes": 1266095,
-      "blob": "622c7e3bf897b8d0006fda1b1d594ab70d3ba670",
-      "note": "2373 de 4688 tienen bandera; 2364 archivos: 85 descargados (27.731 kB, con 1 imágenes), 2279 que ya estaban",
-      "detail": {
-        "asked": 4688,
-        "found": 2373,
-        "by": {
-          "id": 1927,
-          "wikipedia": 333,
-          "code": 108,
-          "hand": 3,
-          "redirect": 2
-        },
-        "doubted": {
-          "other": 13,
-          "tiny": 12
-        },
-        "files": {
-          "all": 2428,
-          "missing": 8,
-          "drawn": 64,
-          "words": 45,
-          "wanted": 2364,
-          "brought": 85,
-          "there": 2279,
-          "left": 0,
-          "pictures": 1,
-          "bytes": 27730510
-        },
-        "kinds": {
-          "svg": 1933,
-          "png": 348,
-          "gif": 100,
-          "jpg": 38,
-          "webp": 9
-        },
-        "licences": {
-          "Public domain": 1397,
-          "CC BY-SA 4.0": 431,
-          "CC BY-SA 3.0": 360,
-          "CC0": 164,
-          "CC BY-SA 2.5": 31,
-          "CC BY 4.0": 19,
-          "CC BY 3.0": 10,
-          "CC BY 2.5": 4,
-          "FAL": 3,
-          "Copyrighted free use": 2,
-          "?": 1,
-          "Attribution": 1,
-          "CC BY 2.0": 1,
-          "CC BY 2.5 ar": 1,
-          "CC BY-SA 1.0": 1,
-          "CC BY-SA 3.0 gr": 1,
-          "GFDL": 1
-        },
-        "undone": []
-      },
-      "ms": 334116
+      "ms": 170492
     }
   ],
   "reach": []
