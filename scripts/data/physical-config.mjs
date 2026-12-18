@@ -1279,6 +1279,16 @@ export const REGION_CAPITAL_EN = {
 export const CITY_NAMES = { Castello: 'Castellón de la Plana', 'Las Palmas': 'Las Palmas de Gran Canaria', Guaira: 'Salto del Guairá' };
 
 /**
+ * Cities that Natural Earth does not have, written by hand. A region can name one as its capital (REGION_CAPITALS),
+ * and the city is then taken from here. `u` is the unit it lies in, `k` its rank (as the classes of Natural Earth:
+ * 2 is a city of a country's capitals, 1 of a region's), `p` its population, and `ll` [longitude, latitude].
+ */
+export const CITY_ADD = [
+  // Béni Mellal: capital of the region of Béni Mellal-Khénifra (MA-05). Population from the 2014 census.
+  { i: 'manual-beni-mellal', country: 'MA', es: 'Béni Mellal', en: 'Beni Mellal', ll: [-6.3498, 32.3373], p: 192676, k: 1, u: 'MA-05', adm1: 'Béni Mellal-Khénifra', al: ['Beni Mellal'] },
+];
+
+/**
  * Labels of cities that Natural Earth has wrong, as "NAME|ADM0_A3" → what stands for its NAME_ES (`es`)
  * and its NAME_EN (`en`); `al` adds names that are accepted too. The label that is replaced is dropped:
  * it does not stay as another name of the city, because it is not one.

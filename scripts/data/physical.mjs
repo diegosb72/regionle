@@ -1338,6 +1338,21 @@ for (const pl of places) {
 }
 
 for (const k of Object.keys(P.CITY_FIX)) if (!cityFixed.has(k)) warn(`CITY_FIX: Natural Earth has no city "${k}"`);
+// Cities that Natural Earth does not have and a region needs as its capital: written by hand (CITY_ADD).
+for (const add of P.CITY_ADD) {
+  if (!byCountry.has(add.country)) byCountry.set(add.country, []);
+  byCountry.get(add.country).push({
+    i: add.i,
+    n: { es: add.es, en: add.en },
+    ll: add.ll,
+    p: add.p,
+    k: add.k,
+    u: add.u,
+    al: add.al ?? [],
+    raw: { cls: 'by hand', adm1: add.adm1, name: add.es, ascii: add.es },
+    at: add.ll,
+  });
+}
 
 // Natural Earth lists a few places twice, and gives a few others the identity of a bigger city of the
 // same country: its Wikidata id and its names (Pyongsan appears as Pyongyang, Maradi as Niamey in English).

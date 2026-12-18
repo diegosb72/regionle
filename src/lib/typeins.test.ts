@@ -484,7 +484,7 @@ describe('the lists of the settings', () => {
       expect(group.rows.map((r) => r.id).sort(), c.id).toEqual(cities.c[c.id].map((rec) => rec.i).sort());
       n += group.rows.length;
     }
-    expect(n).toBe(4538);
+    expect(n).toBe(4539);
   }, 60000);
 
   it('gives as examples initials that count', async () => {
