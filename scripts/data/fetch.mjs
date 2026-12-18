@@ -100,7 +100,9 @@ const FILES = [
   { ...WFB, file: 'oceans/xq.json', as: 'factbook-arctic.json', sha: '234d9150c79292c1820cbcdb6178b9938d4f537a' },
   { ...WFB, file: 'world/xx.json', as: 'factbook-world.json', sha: 'b39e033c35e78768f1e09e26d9c7394c52238535' },
   // The people of each division (scripts/data/population.mjs).
-  { ...OUTSIDE, file: 'wikidata/region-population.json', as: 'wikidata-region-population.json', sha: 'ffc738167dd3f24413fd636391709a5889b15602' },
+  // Kept at a later commit of `datos` than the others: it has the figures of Kenya's 47 counties and of Morocco's
+  // regions, which the data in public/data was built from. The older commit (9747b70) has eight of Kenya's 47.
+  { ...OUTSIDE, commit: 'e3c2335b02d3a7ff6ba7784f20c58df760dbb91c', file: 'wikidata/region-population.json', as: 'wikidata-region-population.json', sha: 'fca6a7177d3d87bd8a7637e5bf9fdc58b7e5f301' },
   // What The World Factbook says of each country (scripts/data/figures.mjs), each page under the code the book has for it.
   ...Object.values(PAGES).flatMap((pages) => pages.map(([file, sha]) => ({ ...WFB, file, as: `factbook/${path.basename(file)}`, sha }))),
   // The currency, the languages, the internet domain and the dialling code of each country (scripts/data/facts.mjs):
