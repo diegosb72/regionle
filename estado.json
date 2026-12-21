@@ -1,48 +1,132 @@
 {
-  "when": "2026-12-18T08:20:56.187Z",
-  "from": "main@6213141",
+  "when": "2026-12-21T13:39:00.046Z",
+  "from": "arena/8a02e2a6-regionle@c9a8e39",
   "workflow": "same",
   "sources": [
     {
-      "id": "wikidata-region-population",
-      "file": "wikidata/region-population.json",
-      "from": "Wikidata (https://www.wikidata.org)",
-      "licence": "CC0 1.0",
-      "what": "Population (P1082) of each division of the maps, by its id in the game: the Wikidata entity the figure is of (wd), how it was found when it is not the one the maps name (by: redirect, successor, code or name; with its English name), the area Wikidata gives it (km2), whether it says it is not where its map is (abroad), and its statements of best rank, the newest first, as [people, day]",
-      "es": "Población de las divisiones de los mapas",
-      "needs": "29",
+      "id": "countries",
+      "file": "countries/countries.json",
+      "from": "Wikidata (https://www.wikidata.org) y Wikipedia (https://www.wikipedia.org)",
+      "licence": "CC0 1.0 lo que dice Wikidata; CC BY-SA 4.0 las fichas de Wikipedia, cada una bajo el título de su página",
+      "what": "What Wikidata and Wikipedia say of each country of the game and of its flag. items, by the id of the country: its Wikidata entity (wd); what it is called in full (official, P1448), what it calls itself (native, P1705) and its motto (motto, P1451), each a list of [language, text]; its anthem (anthem, P85), how it is governed (government, P122) and its flag (flag, P163), each a list of entities; the file of its coat of arms in Commons (arms, P94); and its page in each Wikipedia (pages). Only statements of best rank that have not ended are told. flags, by the entity of the flag: the day it began with how exactly it is known (since, P571: [day, precision], 11 a day, 10 a month, 9 a year), its proportions as width to height (ratio, P2061), its colours (colours, P462) and who designed it (by, P287), each a list of entities, and its page in each Wikipedia (pages). names: the name in Spanish and in English of every entity named. boxes, by language:title: the box of facts that the page opens with, as it is written.",
+      "es": "Lo que Wikidata y Wikipedia dicen de cada país y de su bandera",
+      "needs": "113",
       "ok": true,
-      "bytes": 290803,
-      "blob": "fca6a7177d3d87bd8a7637e5bf9fdc58b7e5f301",
-      "note": "3937 de 4518 divisiones tienen cifra (3800 por su identificador, 3 por uno que cambió, 3 por la entidad que la sustituyó, 64 por su código ISO, 67 por su nombre)",
+      "bytes": 4140377,
+      "blob": "993995da94940c8d21e94f4db52773fb2e4a8bf7",
+      "note": "nombre oficial de 241 de 251 países, lema de 187, himno de 234, bandera de 243; 235 banderas con fecha; 974 fichas de Wikipedia",
       "detail": {
-        "divisions": 4518,
-        "found": 3937,
-        "by": {
-          "id": 3800,
-          "redirect": 3,
-          "successor": 3,
-          "code": 64,
-          "name": 67
-        },
-        "abroad": 0,
-        "doubted": 32,
-        "proposed": {
-          "redirect": 3,
-          "successor": 7,
-          "code": 82,
-          "name": 203
-        },
-        "refused": {
-          "redirect": 0,
-          "successor": 0,
-          "code": 6,
-          "name": 64
-        },
-        "undone": [],
-        "unnamed": []
+        "asked": 251,
+        "official": 241,
+        "motto": 187,
+        "anthem": 234,
+        "flag": 243,
+        "dated": 235,
+        "boxes": 974,
+        "undone": []
       },
-      "ms": 170492
+      "ms": 48352
+    },
+    {
+      "id": "texts",
+      "file": "countries/texts.json",
+      "from": "Wikipedia (https://www.wikipedia.org)",
+      "licence": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/): cada texto es de los autores de su página, que es la que le da nombre",
+      "what": "How Wikipedia begins to tell of each country of the game and of its flag: the opening of each page that the sheets of the countries lead to (public/data/profiles/<country>.json: read and readFlag), in Spanish and in English, as plain text. pages, by language:title, the title being the one the sheet names: the text (text), the revision of the page it was read from (rev) and, when that title leads to another page, the title of that one (title).",
+      "es": "Cómo empieza Wikipedia a hablar de cada país y de su bandera",
+      "needs": "113",
+      "ok": true,
+      "bytes": 1873373,
+      "blob": "3d1fc469356ca57baaeb38913aa63d272842e23a",
+      "note": "el comienzo de 970 de 970 páginas, de 249 fichas (en: 485, es: 485)",
+      "detail": {
+        "asked": 970,
+        "sheets": 249,
+        "read": 970,
+        "by": {
+          "en": 485,
+          "es": 485
+        },
+        "undone": []
+      },
+      "ms": 53812
+    },
+    {
+      "id": "photos",
+      "file": "photos/photos.json",
+      "from": "Wikimedia Commons (https://commons.wikimedia.org)",
+      "licence": "La de cada archivo, que su entrada dice: dominio público o una licencia libre",
+      "what": "The photographs that the sheets of the countries show, each a file of Commons that a sheet names (scripts/data/profiles/<country>.json), the one chosen for the head of a country nobody has written of (scripts/data/profiles-heads.json), or a further photograph in its gallery (scripts/data/profiles-gallery.json). items: the titles of those of each sheet, by the id of its country (photos). files: what Commons says of each file, by its title: SHA-1, bytes, MIME type, width and height of the original, licence and its address, author, credit, whether it must be attributed, restrictions other than copyright, and its page; and where the picture of it that Wikimedia draws, 1920 px wide, is kept in this branch (picture): the original is not brought. The pictures are under photos/files, each named after the SHA-1 of its original.",
+      "es": "Fotografías de las fichas de los países",
+      "needs": "113",
+      "ok": true,
+      "bytes": 162163,
+      "blob": "782f2d578433665eeadac3fa6f6b34b31644ce0f",
+      "note": "300 fotografías de 249 fichas: 300 traídas (199.547 kB)",
+      "detail": {
+        "asked": 300,
+        "found": 300,
+        "files": {
+          "all": 300,
+          "missing": 0,
+          "brought": 300,
+          "left": 0,
+          "bytes": 199547301
+        },
+        "licences": {
+          "CC BY-SA 4.0": 137,
+          "CC BY-SA 3.0": 59,
+          "CC BY 2.0": 25,
+          "CC BY-SA 2.0": 20,
+          "Public domain": 18,
+          "CC BY 3.0": 14,
+          "CC0": 12,
+          "CC BY 4.0": 7,
+          "CC BY-SA 2.5": 4,
+          "CC BY 2.5": 2,
+          "CC BY-SA 2.0 fr": 1,
+          "CC BY-SA 3.0 nl": 1
+        },
+        "undone": []
+      },
+      "ms": 211044
+    },
+    {
+      "id": "arms",
+      "file": "arms/arms.json",
+      "from": "Wikidata (https://www.wikidata.org) y Wikimedia Commons (https://commons.wikimedia.org)",
+      "licence": "Lo de Wikidata, CC0; cada imagen, la licencia que dice su entrada: dominio público o una licencia libre",
+      "what": "The coat of arms of each country of the game, or its emblem or its seal: the file Wikidata shows it with (P94) and the one that somebody chose for it by hand instead (scripts/data/profiles-fixes.json). items, by the id of the country: the files Wikidata names (files), in order of name, and the one chosen by hand (chosen). files: what Commons says of each file, by its title: SHA-1, bytes, MIME type, width and height of the original, licence and its address, author, credit, whether it must be attributed, restrictions other than copyright, and its page; and where the picture of it that Wikimedia draws, 330 px wide, is kept in this branch (picture): the original is not brought. The pictures are under arms/files, each named after the SHA-1 of its original.",
+      "es": "Escudo de cada país",
+      "needs": "113",
+      "ok": true,
+      "bytes": 129728,
+      "blob": "418331634054549747bee90be49523373e868257",
+      "note": "escudo de 239 de 251 países: 241 imágenes traídas (21.466 kB); 4 elegidos a mano",
+      "detail": {
+        "asked": 251,
+        "found": 239,
+        "files": {
+          "all": 241,
+          "missing": 0,
+          "brought": 241,
+          "left": 0,
+          "bytes": 21466305
+        },
+        "licences": {
+          "Public domain": 164,
+          "CC BY-SA 3.0": 40,
+          "CC BY-SA 4.0": 23,
+          "CC0": 8,
+          "Attribution": 2,
+          "CC BY 2.5": 1,
+          "CC BY 3.0": 1,
+          "CC BY 4.0": 1,
+          "OGL-om 1.0": 1
+        },
+        "undone": []
+      },
+      "ms": 128787
     }
   ],
   "reach": []
