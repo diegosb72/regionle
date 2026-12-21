@@ -194,10 +194,11 @@
   .nav {
     width: calc(100% + 28px);
     margin: 0 -14px;
-    padding: 0 8px 6px;
+    padding: 0 14px 6px;
+    justify-content: space-between;
   }
   .nav a {
-    flex: 1;
+    flex: 0 1 auto;
     text-align: center;
     padding: 7px 10px;
   }
@@ -226,7 +227,7 @@
 @media (max-width: 460px) {
   .nav {
     gap: 0;
-    padding: 0 6px 6px;
+    padding: 0 12px 6px;
   }
   .nav a {
     padding: 7px 2px;

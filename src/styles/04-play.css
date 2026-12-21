@@ -1824,6 +1824,14 @@
   .hl {
     grid-template-columns: 1fr;
   }
+  /* In one column the «vs» sits in the gap between the two cards, not over the flag of the first. */
+  .hl-vs {
+    position: relative;
+    top: auto;
+    left: auto;
+    justify-self: center;
+    margin: -15px 0;
+  }
   .hl .flag-xl,
   .pop > .pcard .flag-xl {
     width: 112px;
